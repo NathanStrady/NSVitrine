@@ -1,4 +1,4 @@
-import { content } from "@/content"
+import type { Dictionary } from "@/content"
 
 export type ParcoursItem = {
     title: string;
@@ -7,16 +7,15 @@ export type ParcoursItem = {
     logo?: string;
 };
 
-const t = content.parcours
-
-export const ParcoursAcademique: ParcoursItem[] = [
-    { ...t.academic.rubika, logo: "/images/rubika.png" },
-    { ...t.academic.but, logo: "/images/uphf.png" },
-    { ...t.academic.bac },
-]
-
-export const ParcoursPros: ParcoursItem[] = [
-    { ...t.pro.skfApprentice, logo: "/images/skf.png" },
-    { ...t.pro.skfTemp, logo: "/images/skf.png" },
-    { ...t.pro.skfIntern, logo: "/images/skf.png" },
-]
+export const createParcoursData = (t: Dictionary["parcours"]) => ({
+    academic: [
+        { ...t.academic.rubika, logo: "/images/rubika.png" },
+        { ...t.academic.but, logo: "/images/uphf.png" },
+        { ...t.academic.bac },
+    ] satisfies ParcoursItem[],
+    professional: [
+        { ...t.pro.skfApprentice, logo: "/images/skf.png" },
+        { ...t.pro.skfTemp, logo: "/images/skf.png" },
+        { ...t.pro.skfIntern, logo: "/images/skf.png" },
+    ] satisfies ParcoursItem[],
+})

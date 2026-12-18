@@ -23,7 +23,7 @@ const Reveal = ({children, initialX = 0, initialY = 0, duration = 0.5, delay = 0
     }, [isInView, controls]);
 
     return (
-        <motion.span
+        <motion.div
             ref={ref}
             initial="hidden"
             animate={controls}
@@ -38,7 +38,7 @@ const Reveal = ({children, initialX = 0, initialY = 0, duration = 0.5, delay = 0
             transition={{ duration, delay, ease: "easeOut" }}
         >
             {children}
-        </motion.span>
+        </motion.div>
     )
 }
 

@@ -3,13 +3,18 @@ import React from "react"
 type Props = React.PropsWithChildren<{
     text: string;
     highlightText: string,
+    eyebrow?: string,
 }>
 
-const SectionHeader = ({ text, highlightText }: Props) => {
+const SectionHeader = ({ text, highlightText, eyebrow = "Portfolio / selected work" }: Props) => {
     return (
-        <h2 className="text-[22px] md:text-[46px] font-bold px-20 text-center">
-            {text} {" "} <span className="highlight px-2 whitespace-nowrap"> {highlightText} </span>
-        </h2>
+        <div className="section-heading">
+            <span className="section-eyebrow">{eyebrow}</span>
+            <h2>
+                {text}{" "}
+                <span className="text-primary">{highlightText}</span>
+            </h2>
+        </div>
     );
 };
 

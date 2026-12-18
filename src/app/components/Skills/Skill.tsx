@@ -9,8 +9,8 @@ export type SkillProps = {
 
 const Skill = ({icon, name}: SkillProps) => {
     return (
-        <div className="h-full p-1 bg-gradient-to-r from-primary to-secondary rounded-lg zoom-animation">
-            <div className="flex h-full w-full items-center justify-center bg-card rounded-md p-2 gap-2">
+        <div className="h-full border-2 border-primary/40 bg-secondary p-[2px] zoom-animation">
+            <div className="flex h-full w-full items-center justify-center gap-2 bg-card p-2">
                 <Image
                     src={icon}
                     alt=""

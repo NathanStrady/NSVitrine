@@ -1,17 +1,28 @@
 'use client'
 
-import { useCallback, useEffect, useState } from 'react';
-
-const navItems = [
-    { name: "Home", id: "Home" },
-    { name: "Compétences", id: "Compétences" },
-    { name: "Parcours", id: "Parcours" },
-    { name: "Projets", id: "Projets" },
-];
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import Link from 'next/link';
+import {usePathname} from "next/navigation";
+import {useLanguage} from "@/contexts/MainProvider";
 
 export const Navbar = () => {
     const [activeSection, setActiveSection] = useState("Home");
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+    const pathname = usePathname();
+    const {content, lang, setLang} = useLanguage();
+    const navItems = useMemo(() => [
+        { name: content.ui.navigation.home, id: "Home" },
+        { name: content.ui.navigation.skills, id: "Compétences" },
+        { name: content.ui.navigation.pathway, id: "Parcours" },
+    ], [content.ui.navigation]);
+    const projectsActive = pathname === "/autres-projets"
+        || pathname.startsWith("/projets/")
+        || (pathname === "/" && activeSection === "Projets");
+
+    const toggleLanguage = () => {
+        setIsMobileMenuOpen(false);
+        setLang(lang === "fr" ? "en" : "fr");
+    };
 
     const toggleMobileMenu = () => setIsMobileMenuOpen((prev) => !prev);
 
@@ -39,27 +50,15 @@ export const Navbar = () => {
             { rootMargin: "-50% 0px -50% 0px", threshold: 0 }
         );
 
-        navItems.forEach(({ id }) => {
-            const el = document.getElementById(id);
+        ["Home", "Compétences", "Parcours", "Projets"].forEach((sectionId) => {
+            const el = document.getElementById(sectionId);
             if (el) observer.observe(el);
         });
 
-        // Fallback haut / bas de page
-        const onScroll = () => {
-            if (window.scrollY < 50) {
-                setActiveSection(navItems[0].id);
-            } else if (window.innerHeight + window.scrollY >= document.body.offsetHeight - 2) {
-                setActiveSection(navItems[navItems.length - 1].id);
-            }
-        };
-        window.addEventListener("scroll", onScroll, { passive: true });
-        onScroll();
-
         return () => {
             observer.disconnect();
-            window.removeEventListener("scroll", onScroll);
         };
-    }, []);
+    }, [pathname]);
 
     const scrollToSection = useCallback((sectionId: string) => {
         setIsMobileMenuOpen(false);
@@ -73,56 +72,121 @@ export const Navbar = () => {
     }, []);
 
     const itemClass = (id: string) =>
-        `cursor-pointer p-2 rounded-lg transition-colors duration-300 ${
-            activeSection === id
-                ? "text-white bg-primary font-bold"
-                : "text-white hover:text-primary"
+        `nav-link cursor-pointer rounded-md px-3 py-2 text-sm transition-colors duration-200 ${
+            pathname === "/" && activeSection === id
+                ? "nav-link-active font-semibold"
+                : "text-[var(--muted)] hover:text-foreground"
         }`;
 
     return (
-        <div className="bg-background text-foreground card-shadow w-full fixed top-0 z-50">
-            <nav className="bg-background max-w-10xl mx-auto p-6 flex items-center relative justify-between">
-                <p className="text-lg font-bold lg:text-xl">© Fait par Strady Nathan</p>
-                <button
-                    className="relative md:hidden ml-auto h-6 max-h-[40px] w-6 max-w-[40px] select-none rounded-lg text-center align-middle text-xs font-medium uppercase text-inherit transition-all hover:bg-transparent focus:bg-transparent active:bg-transparent disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none"
-                    onClick={toggleMobileMenu}
-                    type="button"
-                    aria-label="Ouvrir le menu"
-                    aria-expanded={isMobileMenuOpen}
-                >
-                    <span className="absolute transform -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2">
-                        <svg xmlns="http://www.w3.org/2000/svg" className="w-8 h-8" fill="none" stroke="currentColor" strokeWidth="2">
-                            <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-                        </svg>
-                    </span>
-                </button>
+        <div className="site-nav fixed inset-x-0 top-0 z-50 border-b border-[var(--line)]">
+            <nav className="mx-auto flex max-w-screen-xl items-center justify-between px-5 py-4 md:px-10 lg:px-12">
+                <Link href="/" className="flex items-center gap-3 text-sm font-bold tracking-wide md:text-base">
+                    <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-primary/30 bg-primary/10 text-primary">NS</span>
+                    <span>STRADY <span className="text-[var(--muted)]">/ PORTFOLIO</span></span>
+                </Link>
+                <div className="ml-auto flex items-center gap-2 lg:hidden">
+                    <button
+                        className="language-toggle"
+                        onClick={toggleLanguage}
+                        type="button"
+                        aria-label={`${content.ui.navigation.languageLabel}: ${lang === "fr" ? "English" : "Français"}`}
+                    >
+                        {lang === "fr" ? "EN" : "FR"}
+                    </button>
+                    <button
+                        className="relative h-10 w-10 border border-[var(--line)] text-foreground transition-colors hover:border-primary/50"
+                        onClick={toggleMobileMenu}
+                        type="button"
+                        aria-label={isMobileMenuOpen ? content.ui.navigation.closeMenu : content.ui.navigation.openMenu}
+                        aria-expanded={isMobileMenuOpen}
+                    >
+                        <span className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
+                            <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="2">
+                                <path strokeLinecap="round" strokeLinejoin="round" d={isMobileMenuOpen ? "M6 6l12 12M18 6L6 18" : "M4 6h16M4 12h16M4 18h16"} />
+                            </svg>
+                        </span>
+                    </button>
+                </div>
 
-                <div className="md:hidden">
+                <div className="lg:hidden">
                     <ul
-                        className={`bg-background w-full absolute top-full left-0 border-b -z-10 border-gray-200 flex flex-col items-center transition-transform duration-300 ease-in-out ${
-                            isMobileMenuOpen ? "translate-y-0" : "-translate-y-full"
+                        className={`site-nav-menu absolute left-0 top-full flex w-full flex-col items-center border-b border-[var(--line)] py-2 transition-all duration-200 ${
+                            isMobileMenuOpen ? "translate-y-0 opacity-100" : "-translate-y-2 pointer-events-none opacity-0"
                         }`}
                     >
                         {navItems.map((item) => (
-                            <li key={item.id} className="py-4">
-                                <div onClick={() => scrollToSection(item.id)} className={itemClass(item.id)}>
+                            <li key={item.id} className="py-2">
+                                <button onClick={() => scrollToSection(item.id)} className={itemClass(item.id)}>
                                     {item.name}
-                                </div>
+                                </button>
                             </li>
                         ))}
+                        <li className="py-2">
+                            <details className="projects-dropdown projects-dropdown-mobile">
+                                <summary className={`nav-link rounded-md px-3 py-2 text-sm transition-colors duration-200 ${projectsActive ? "nav-link-active font-semibold" : "text-[var(--muted)] hover:text-foreground"}`}>
+                                    {content.ui.navigation.projects}
+                                </summary>
+                                <div className="projects-dropdown-panel">
+                                    <Link href="/#Projets" className="projects-dropdown-link" onClick={(event) => {
+                                        setIsMobileMenuOpen(false);
+                                        const menu = event.currentTarget.closest("details");
+                                        if (menu) menu.open = false;
+                                    }}>
+                                        {content.ui.sections.featuredProjects}
+                                    </Link>
+                                    <Link href="/autres-projets" className="projects-dropdown-link" onClick={(event) => {
+                                        setIsMobileMenuOpen(false);
+                                        const menu = event.currentTarget.closest("details");
+                                        if (menu) menu.open = false;
+                                    }}>
+                                        {content.ui.sections.miscProjects}
+                                    </Link>
+                                </div>
+                            </details>
+                        </li>
                     </ul>
                 </div>
 
-                <div className="hidden md:block">
-                    <ul className="flex flex-row gap-2">
+                <div className="hidden items-center gap-3 lg:flex">
+                    <ul className="flex flex-row items-center gap-1">
                         {navItems.map((item) => (
-                            <li key={item.id} className="flex items-center p-3">
-                                <div onClick={() => scrollToSection(item.id)} className={itemClass(item.id)}>
+                            <li key={item.id}>
+                                <button onClick={() => scrollToSection(item.id)} className={itemClass(item.id)}>
                                     {item.name}
-                                </div>
+                                </button>
                             </li>
                         ))}
+                        <li>
+                            <details className="projects-dropdown">
+                                <summary className={`nav-link rounded-md px-3 py-2 text-sm transition-colors duration-200 ${projectsActive ? "nav-link-active font-semibold" : "text-[var(--muted)] hover:text-foreground"}`}>
+                                    {content.ui.navigation.projects}
+                                </summary>
+                                <div className="projects-dropdown-panel">
+                                    <Link href="/#Projets" className="projects-dropdown-link" onClick={(event) => {
+                                        const menu = event.currentTarget.closest("details");
+                                        if (menu) menu.open = false;
+                                    }}>
+                                        {content.ui.sections.featuredProjects}
+                                    </Link>
+                                    <Link href="/autres-projets" className="projects-dropdown-link" onClick={(event) => {
+                                        const menu = event.currentTarget.closest("details");
+                                        if (menu) menu.open = false;
+                                    }}>
+                                        {content.ui.sections.miscProjects}
+                                    </Link>
+                                </div>
+                            </details>
+                        </li>
                     </ul>
+                    <button
+                        className="language-toggle"
+                        onClick={toggleLanguage}
+                        type="button"
+                        aria-label={`${content.ui.navigation.languageLabel}: ${lang === "fr" ? "English" : "Français"}`}
+                    >
+                        {lang === "fr" ? "EN" : "FR"}
+                    </button>
                 </div>
             </nav>
         </div>

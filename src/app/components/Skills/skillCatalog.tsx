@@ -1,9 +1,7 @@
 import type { SkillProps } from "@/app/components/Skills/Skill";
-import { content } from "@/content";
+import type { Dictionary } from "@/content";
 
-const t = content.skills;
-
-export const skills = {
+export const createSkills = (t: Dictionary["skills"]) => ({
     csharp: { icon: "/icons/csharp-icon.svg", name: "CSharp" },
     cpp: { icon: "/icons/cpp-icon.png", name: "C++" },
     threeC: { icon: "/icons/gamepad.svg", name: "3C" },
@@ -25,4 +23,4 @@ export const skills = {
     vue: { icon: "/icons/vuejs-icon.svg", name: "VueJs" },
     javascript: { icon: "/icons/javascript-icon.svg", name: "Javascript" },
     sql: { icon: "/icons/sql-icon.svg", name: "SQL" },
-} satisfies Record<string, SkillProps>;
+} satisfies Record<string, SkillProps>);

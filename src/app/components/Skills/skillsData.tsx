@@ -1,16 +1,22 @@
-import { skills } from "./skillCatalog";
+import type { Dictionary } from "@/content";
+import type { createSkills } from "./skillCatalog";
 
-export const skillsGroupsData = [
+type Skills = ReturnType<typeof createSkills>
+
+export const createSkillsGroupsData = (
+    skills: Skills,
+    sections: Dictionary["ui"]["sections"],
+) => [
     {
-        title: "Hard-Skills",
+        title: sections.technicalSkills,
         skills: [skills.csharp, skills.cpp, skills.javascript, skills.vue, skills.threeC, skills.architecture, skills.systems],
     },
     {
-        title: "Soft-Skills",
+        title: sections.softSkills,
         skills: [skills.teamwork, skills.fastLearner, skills.autonomy, skills.curious],
     },
     {
-        title: "Outils Utilisés",
+        title: sections.toolsUsed,
         skills: [skills.unity, skills.unreal, skills.git, skills.perforce, skills.rider, skills.visualStudio],
     },
 ];

@@ -1,11 +1,11 @@
 export const contact = [
     {
-        name:"github",
+        name:"GitHub",
         src:"/icons/git-vcs-white.svg",
         link:"https://github.com/NathanStrady"
     },
     {
-        name:"linkedin",
+        name:"LinkedIn",
         src:"/icons/linkedin-outline-icon.svg",
         link:"https://www.linkedin.com/in/nathan-strady-911aab265/"
     }

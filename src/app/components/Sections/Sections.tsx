@@ -6,7 +6,7 @@ import Skills from "@/app/components/Skills/Skills";
 
 const Sections = () => {
     return (
-        <main className="flex flex-col gap-32 md:gap-48 lg:gap-64 w-full max-w-screen-xl mx-auto px-6 md:px-10 lg:px-12 pt-[200px] md:pt-48 pb-32 md:pb-48">
+        <main className="relative mx-auto flex w-full max-w-[1720px] flex-col gap-14 px-5 pb-24 pt-32 md:gap-20 md:px-12 md:pb-36 md:pt-40 2xl:px-20">
             <Me />
             <Skills />
             <Parcours />

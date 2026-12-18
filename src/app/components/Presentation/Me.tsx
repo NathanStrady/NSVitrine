@@ -1,79 +1,90 @@
+'use client'
+
 import React from "react"
 import Image from "next/image"
 import {madeWith} from "./madeWith"
 import Reveal from "@/app/components/Reveal/Reveal";
-import {content} from "@/content"
-
-const t = content.me
+import {useLanguage} from "@/contexts/MainProvider";
 
 const Me = () => {
+    const {content} = useLanguage();
+    const t = content.me;
+
     return (
-        <section className="relative flex flex-row items-center z-20 mx-auto md:gap-[37px]">
-            <div className="flex flex-col gap-[13px] items-center md:gap-[34px] md:my-[58px] md:items-start">
+        <section id="Home" className="relative z-20 mx-auto grid w-full items-center gap-12 md:grid-cols-[1.25fr_0.75fr] md:gap-16">
+            <div className="order-2 flex flex-col items-center gap-6 md:order-1 md:items-start">
                 <Reveal initialX={-25}>
-                    <h1 className="text-2xl/tight text-center font-semibold block md:text-[35px] md:text-start md:inline">
+                    <p className="hero-eyebrow text-center md:text-left">Game programmer · Unreal Engine</p>
+                </Reveal>
+                <Reveal initialX={-25}>
+                    <h1 className="max-w-3xl text-center text-[2.4rem] font-bold leading-[1.08] tracking-[-0.055em] md:text-left md:text-6xl lg:text-7xl">
                         {t.titleIntro}{" "}
-                        <span className="block text-[27px] highlight mt-2 md:text-[40px] md:inline md:mt-0">{t.titleHighlight}</span> :)
+                        <span className="text-primary">{t.titleHighlight}</span>
+                        <span className="text-primary">.</span>
                     </h1>
                 </Reveal>
-                <Reveal initialX={-40} delay={0.4}>
-                    <p className="text-center text-sm md:text-[20px] md:text-start md:mx-0 md:self-start">
+                <Reveal initialX={-40} delay={0.2}>
+                    <p className="max-w-2xl text-center text-base leading-7 text-[var(--muted)] md:text-left md:text-lg">
                         {t.subtitle}
                     </p>
                 </Reveal>
-                <div className="rounded-lg p-2 w-full">
-                    <Reveal delay={0.6}>
-                        <h2 className="text-2xl/tight text-center font-semibold">
-                            {t.madeWithTitle}
-                        </h2>
-                    </Reveal>
-                    <div className="flex flex-wrap justify-center items-center gap-[16px] md:gap-[37px]">
-                        {madeWith.map((item, i) => (
-                            <Reveal initialY={40} delay={i * 0.3} key={item.src}>
-                                <div className="bg-primary rounded-lg">
-                                    <Image
-                                        src={item.src}
-                                        alt={item.src}
-                                        width={128}
-                                        height={128}
-                                        className="p-[10px] min-w-[128px] h-[128px]"
-                                    />
-                                </div>
-                            </Reveal>
-                        ))}
-                        <Reveal initialY={40} delay={madeWith.length * 0.3}>
-                            <a
-                                className="infos-button flex font-normal p-2.5 gap-2.5"
-                                href="https://github.com/NathanStrady/NSVitrine/tree/main"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                            >
-                                {t.sourceCode}
-                                <Image className="w-8 h-8" src="/icons/git-vcs-color.svg" alt="" width={32} height={32} />
-                            </a>
-                        </Reveal>
+                <Reveal delay={0.35}>
+                    <div className="flex flex-wrap justify-center gap-3 md:justify-start">
+                        <a href="#Projets" className="infos-button">
+                            {content.ui.actions.exploreProjects}
+                            <span aria-hidden="true">↘</span>
+                        </a>
+                        <a
+                            className="inline-flex items-center gap-2 rounded-md border border-[var(--line)] bg-white/[0.03] px-4 py-3 text-base font-semibold transition-colors hover:border-primary/50 hover:bg-white/[0.06] md:text-lg"
+                            href="https://github.com/NathanStrady/NSVitrine/tree/main"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            {t.sourceCode}
+                            <Image src="/icons/github-outline-fill-icon.svg" alt="" width={22} height={22} />
+                        </a>
                     </div>
+                </Reveal>
+                <div className="w-full border-t border-[var(--line)] pt-5">
+                    <Reveal delay={0.5}>
+                        <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-3 md:justify-start">
+                            <span className="w-full text-center text-xs font-semibold uppercase tracking-[0.16em] text-[var(--muted)] md:w-auto md:text-left">
+                                {t.madeWithTitle}
+                            </span>
+                            {madeWith.map((item) => (
+                                <Image
+                                    key={item.src}
+                                    src={item.src}
+                                    alt=""
+                                    width={28}
+                                    height={28}
+                                    className="h-7 w-7 opacity-60 transition-opacity hover:opacity-100"
+                                />
+                            ))}
+                        </div>
+                    </Reveal>
                 </div>
             </div>
 
-            <div className="hidden md:block shrink-0">
-                <Reveal delay={1.5}>
-                    <div className="relative md:w-[300px] md:h-[300px] lg:w-[400px] lg:h-[417px] ease-in-out duration-300 hover:scale-110">
+            <div className="order-1 mx-auto md:order-2">
+                <Reveal delay={0.5}>
+                    <div className="relative h-[220px] w-[220px] transition-transform duration-500 hover:scale-[1.03] md:h-[320px] md:w-[320px] lg:h-[390px] lg:w-[390px]">
+                        <div className="hero-frame" />
                         <Image
                             src="/profile_card_circle.png"
                             alt=""
-                            width={420}
-                            height={430}
+                            width={390}
+                            height={390}
                             priority
-                            className="absolute bottom-12 right-12 md:w-[300px] md:h-[300px] lg:w-[420px] lg:h-[430px] -z-10"
+                            className="absolute inset-[-12px] -z-10 h-[calc(100%+24px)] w-[calc(100%+24px)] object-contain opacity-75"
                         />
                         <Image
                             src="/images/ns_rubika.jpg"
                             alt={t.photoAlt}
-                            width={400}
-                            height={417}
+                            width={390}
+                            height={390}
                             priority
-                            className="relative rounded-full object-cover md:w-[300px] md:h-[300px] lg:w-[400px] lg:h-[417px] mr-[7.7px] my-[6.5px]"
+                            className="relative h-full w-full rounded-full border border-white/10 object-cover p-2"
                         />
                     </div>
                 </Reveal>

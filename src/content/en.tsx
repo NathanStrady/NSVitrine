@@ -5,6 +5,56 @@ export const en: Dictionary = {
         title: "Strady Nathan",
         description: "Strady Nathan's portfolio",
     },
+    ui: {
+        navigation: {
+            home: "Home",
+            skills: "Skills",
+            pathway: "Experience",
+            projects: "Projects",
+            otherProjects: "Other projects",
+            languageLabel: "Language",
+            openMenu: "Open menu",
+            closeMenu: "Close menu",
+        },
+        sections: {
+            eyebrow: "Portfolio / selected work",
+            skillsTitle: "Skills",
+            pathwayTitle: "My journey",
+            academicPath: "Education",
+            professionalPath: "Professional",
+            projectsTitle: "Game development",
+            projectsHighlight: "projects",
+            featuredProjects: "Featured projects",
+            miscProjects: "Other projects",
+            technicalSkills: "Technical skills",
+            softSkills: "Soft skills",
+            toolsUsed: "Tools",
+        },
+        actions: {
+            exploreProjects: "Explore my projects",
+            moreInfo: "Explore project",
+            unsupportedVideo: "Your browser does not support video playback.",
+            viewOtherProjects: "View other projects",
+            previousMedia: "Previous media",
+            nextMedia: "Next media",
+        },
+        about: "About",
+        onlineStatus: "Portfolio online",
+        gallery: "Gallery",
+        workStudy: "Work placement",
+        backToProjects: "Back to projects",
+        otherProjectsDescription: "A selection of other projects, with a preview, the technologies used and a short description.",
+        mediaPreview: {
+            mainVideo: "Main video",
+            image: "Image",
+            video: "Video",
+            gif: "GIF",
+            placeholder: "Replace with media",
+        },
+        controlsRecommended: "Controller recommended",
+        controlsTitle: "Controls",
+        contentTitle: "Features",
+    },
     skills: {
         architecture: "Code Architecture",
         systems: "Systems",
@@ -15,11 +65,14 @@ export const en: Dictionary = {
     },
     projects: {
         descriptions: {
+            chasseurAurore: "Video game project developed with Unreal Engine and C++, using Perforce for version control.",
+            neuromancer: "Video game prototype developed with Unreal Engine and C++, using Perforce for version control.",
+            fenrir: "Video game prototype developed with Unreal Engine and C++.",
+            projectSky: "A 2D Unity platformer focused on physics and responsive movement.",
             superIsland:
-                "Project carried out in a team of two during semester 5 of the BUT Informatique degree. The goal was to develop a functional 3D platformer featuring collectibles and enemies.\n" +
-                "As our team was small, we used free assets to build the game's visuals.",
+                "A 3D platformer made by a two-person team during my computer science degree, featuring enemies, collectibles and interactive platforms.",
             secom:
-                "Web application developed for the SKF Aeroengine Valenciennes site. This project, carried out during my work-study placement, aimed to simplify the factory's processes by centralizing the data coming from the ERP used by the company.",
+                "Internal web application developed at SKF Aeroengine to centralize ERP data and simplify factory workflows.",
         },
     },
     parcours: {
@@ -72,5 +125,56 @@ export const en: Dictionary = {
         email: "Email",
         socials: "Socials",
         copyright: (year) => `© ${year} Made by Strady Nathan`,
+    },
+    projectDetails: {
+        superIsland: {
+            intro: [
+                "This project was completed as part of my BUT Informatique coursework, focusing on 3D programming. Two of us developed the game in just three weeks. It is not perfect, but we are proud of the result.",
+                "The goal was to create a 3D platformer with enemies and collectibles. You can try it out just above!",
+            ],
+            controls: [
+                { title: "Focus mode", desc: "Click the game window to enable focus mode, locking the mouse so you can move the camera more easily." },
+                { title: "Leave focus mode", desc: "Press Escape to leave this mode." },
+                { title: "Move", desc: "WASD / Left stick" },
+                { title: "Camera", desc: "Mouse / Right stick" },
+                { title: "Jump", desc: "Space / A" },
+                { title: "Menu (Move)", desc: "WASD / Left stick" },
+                { title: "Menu (Pause)", desc: "E / Start" },
+                { title: "Menu (Interact)", desc: "Enter / A" },
+            ],
+            features: [
+                { title: "The world", desc: "A vast level set across floating islands full of danger!" },
+                { title: "Collectibles & power-ups", desc: "Power-ups to improve your stats and coins to collect. Can you find all three hidden coins?" },
+                { title: "Platforms", desc: "Three types of platforms, each with unique effects." },
+            ],
+        },
+        projectSky: {
+            intro: [
+                "I worked on this project in my free time. The idea was to create a 2D platformer inspired by Super Meat Boy.",
+                "While discovering Unity, I developed my first game and focused on understanding the engine's physics. I worked on fluid movement, including features such as coyote time and a sense of momentum.",
+                "Overall, this project was a great starting point for learning Unity!",
+            ],
+            controls: [
+                { title: "Move", desc: "WASD / Left stick" },
+                { title: "Jump", desc: "Space / A" },
+                { title: "Menu (Move)", desc: "ZQSD / Left stick" },
+                { title: "Menu (Pause)", desc: "Escape / Start" },
+                { title: "Menu (Interact)", desc: "Enter / A" },
+            ],
+            features: [
+                { title: "Levels", desc: "Five levels to explore freely once unlocked!" },
+                { title: "Die & Retry", desc: "A satisfying and fun die-and-retry system!" },
+                { title: "Hazards", desc: "Traps such as spikes, saws, and more await you in the game." },
+            ],
+        },
+        secom: {
+            intro: [
+                "SECOM was developed during my third-year BUT Informatique work-study placement. It is a web-based toolbox for SKF Valenciennes.",
+                "It supports a range of operations, including:",
+                "Creating different forms (tracking, non-conformities, and more).",
+                "Centralizing information across departments.",
+                "Displaying ERP data efficiently.",
+            ],
+        },
     },
 }

@@ -1,55 +1,116 @@
+"use client"
+
 import React from "react"
+import Image from "next/image";
+import Link from "next/link";
 import Skill, { SkillProps } from "@/app/components/Skills/Skill";
+import {useLanguage} from "@/contexts/MainProvider";
 
 export type Project = {
     title: string;
     description: string;
     media: string;
     mediaType: "video" | "image" | "";
+    slug?: string;
+    mainImage?: string;
+    coverMedia?: string;
+    coverMediaType?: "video" | "image";
+    mainVideo?: string;
+    gallery?: Array<{
+        src: string
+        type: "image" | "gif" | "video"
+        alt: string
+    }>
     skills: SkillProps[];
     knowMore: string;
 };
 
-const ProjectCard = ({title, description, media, mediaType, skills, knowMore}: Project) => {
-    return (
-        <div className="px-8 py-6 w-full card card-shadow space-y-3">
-            <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-3">
-                <h2 className="projects-section-title">{title}</h2>
-                <div className="flex flex-wrap gap-3">
-                    {skills.map((skill) => (
-                        <Skill key={skill.name} {...skill} />
-                    ))}
-                </div>
-            </div>
+type ProjectCardProps = Project & {
+    variant?: "featured" | "grid"
+}
 
-            {media && (
-                <div className="py-6">
-                    {mediaType === "video" ? (
-                        <video controls className="w-full rounded-lg">
-                            <source src={media} />
-                            Votre navigateur ne supporte pas la lecture des vidéos.
-                        </video>
-                    ) : (
-                        <img src={media} alt={title} className="w-full object-cover rounded-lg" />
-                    )}
+const ProjectCard = ({title, description, media, mediaType, mainImage, skills, knowMore, variant}: ProjectCardProps) => {
+    const {content} = useLanguage();
+    const isSecondary = variant === "grid";
+    const mediaContent = media && (
+        <div className={`project-media${isSecondary ? " secondary-project-media" : ""}`}>
+            {mediaType === "video" ? (
+                <video
+                    controls={!isSecondary}
+                    autoPlay={isSecondary}
+                    loop={isSecondary}
+                    preload={isSecondary ? "auto" : "metadata"}
+                    muted={isSecondary}
+                    playsInline={isSecondary}
+                    className="w-full"
+                >
+                    <source src={media} />
+                    {content.ui.actions.unsupportedVideo}
+                </video>
+            ) : (
+                <Image src={media} alt={title} width={1200} height={800} />
+            )}
+        </div>
+    );
+
+    return (
+        <article className={isSecondary
+            ? "secondary-project-grid-item"
+            : "project-card card featured-project-card w-full p-5 md:p-7"}>
+            {variant === "featured" && (
+                <div className="featured-project-skills">
+                    {skills.map((skill) => <Skill key={skill.name} {...skill} />)}
                 </div>
             )}
 
-            <div className="space-y-2">
+            {variant === "featured" && (
+                mainImage ? (
+                    <div className="project-card-main-image">
+                        <Image src={mainImage} alt={title} fill sizes="(max-width: 768px) 100vw, 45vw" />
+                    </div>
+                ) : (
+                    <div className="project-placeholder" role="img" aria-label={`${title} — Unreal Engine and C++ project`}>
+                        <span className="project-placeholder-label">UNREAL ENGINE / C++</span>
+                        <span className="project-pixel-mark" aria-hidden="true" />
+                        <span className="project-placeholder-index">GAME PROJECT</span>
+                    </div>
+                )
+            )}
+
+            {!isSecondary && mediaContent}
+
+            <div className={isSecondary
+                ? "secondary-project-header"
+                : "project-card-header flex flex-col items-start justify-between gap-4 md:flex-row md:items-center"}>
+                <div className="flex items-center gap-3">
+                    <span className="h-2 w-2 bg-primary shadow-[0_0_12px_var(--primary)]" />
+                    <h2 className="projects-section-title">{title}</h2>
+                </div>
+            </div>
+
+            {isSecondary && mediaContent}
+
+            {isSecondary && (
+                <div className="secondary-project-skills flex flex-wrap gap-2">
+                    {skills.map((skill) => <Skill key={skill.name} {...skill} />)}
+                </div>
+            )}
+
+            {(description || (knowMore && !isSecondary)) && <div className={`project-description space-y-2${isSecondary ? " secondary-project-description" : ""}`}>
                 {description && (
-                    <div className="text-justify text-[15px] md:text-[20px] md:text-start md:mx-0 md:self-start">
+                    <div className="whitespace-pre-line text-sm leading-7 text-[var(--muted)] md:text-base">
                         {description}
                     </div>
                 )}
-                {knowMore && (
-                    <div className="flex justify-end pt-5">
-                        <a href={knowMore} className="infos-button flex items-center font-normal p-2.5 gap-2.5">
-                            En savoir plus
-                        </a>
+                {knowMore && !isSecondary && (
+                    <div className="flex justify-end pt-2">
+                        <Link href={knowMore} className="infos-button flex items-center font-normal p-2.5 gap-2.5">
+                            {content.ui.actions.moreInfo} <span aria-hidden="true">↗</span>
+                        </Link>
                     </div>
                 )}
-            </div>
-        </div>
+            </div>}
+        </article>
     )
 }
 
