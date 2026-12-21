@@ -12,9 +12,12 @@ export type Project = {
     media: string;
     mediaType: "video" | "image" | "";
     slug?: string;
+    sourceUrl?: string;
+    showDetailCategories?: boolean;
     mainImage?: string;
     coverMedia?: string;
     coverMediaType?: "video" | "image";
+    category?: "gameDevelopment" | "other";
     mainVideo?: string;
     gallery?: Array<{
         src: string
@@ -84,7 +87,11 @@ const ProjectCard = ({title, description, media, mediaType, mainImage, skills, k
                 : "project-card-header flex flex-col items-start justify-between gap-4 md:flex-row md:items-center"}>
                 <div className="flex items-center gap-3">
                     <span className="h-2 w-2 bg-primary shadow-[0_0_12px_var(--primary)]" />
-                    <h2 className="projects-section-title">{title}</h2>
+                    {isSecondary ? (
+                        <h3 className="projects-section-title">{title}</h3>
+                    ) : (
+                        <h2 className="projects-section-title">{title}</h2>
+                    )}
                 </div>
             </div>
 
@@ -96,15 +103,15 @@ const ProjectCard = ({title, description, media, mediaType, mainImage, skills, k
                 </div>
             )}
 
-            {(description || (knowMore && !isSecondary)) && <div className={`project-description space-y-2${isSecondary ? " secondary-project-description" : ""}`}>
+            {(description || (!isSecondary && knowMore)) && <div className={`project-description space-y-2${isSecondary ? " secondary-project-description" : ""}`}>
                 {description && (
                     <div className="whitespace-pre-line text-sm leading-7 text-[var(--muted)] md:text-base">
                         {description}
                     </div>
                 )}
-                {knowMore && !isSecondary && (
-                    <div className="flex justify-end pt-2">
-                        <Link href={knowMore} className="infos-button flex items-center font-normal p-2.5 gap-2.5">
+                {!isSecondary && knowMore && (
+                    <div className="flex flex-wrap justify-center gap-3 pt-2">
+                        <Link href={knowMore} className="infos-button flex items-center gap-2.5 p-2.5 font-normal">
                             {content.ui.actions.moreInfo} <span aria-hidden="true">↗</span>
                         </Link>
                     </div>

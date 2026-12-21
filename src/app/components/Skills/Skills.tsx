@@ -1,12 +1,10 @@
 'use client'
 
-import SectionContainer from "@/app/components/Sections/SectionContainer";
-import SectionHeader from "@/app/components/Sections/SectionHeader";
 import { createSkillsGroupsData } from "./skillsData"
 import {createSkills} from "./skillCatalog";
 import React from "react";
+import Skill from "@/app/components/Skills/Skill";
 import SkillsGroups from "@/app/components/Skills/SkillsGroup";
-import Reveal from "@/app/components/Reveal/Reveal";
 import {useLanguage} from "@/contexts/MainProvider";
 
 const Skills = () => {
@@ -15,18 +13,44 @@ const Skills = () => {
     const skillsGroupsData = createSkillsGroupsData(skills, content.ui.sections);
 
     return (
-        <SectionContainer id="Compétences">
-            <div className="flex w-full flex-col">
-                <SectionHeader text="" highlightText={content.ui.sections.skillsTitle} eyebrow={content.ui.sections.eyebrow} />
-                <div className="section-content p-2 space-y-5">
-                    {skillsGroupsData.map((item, i) => (
-                        <Reveal initialX={i % 2 === 0 ? -60 : 60} delay={i * 0.3} key={i}>
-                            <SkillsGroups title={item.title} skills={item.skills} />
-                        </Reveal>
-                    ))}
+        <div id="Compétences" className="flex flex-col gap-5">
+            <div className="skills-reference-layout">
+                <div className="skills-reference-tools">
+                    <SkillsGroups title={skillsGroupsData.software.title} skills={skillsGroupsData.software.skills} />
+                    <SkillsGroups
+                        title={skillsGroupsData.languagesAndFrameworks.title}
+                        skills={skillsGroupsData.languagesAndFrameworks.skills}
+                    />
                 </div>
+                <section className="skills-reference-group" aria-labelledby="skills-category-title">
+                    <h4 id="skills-category-title" className="skills-reference-title">
+                        {skillsGroupsData.skillsCategory.title}
+                    </h4>
+                    <div className="skills-reference-split">
+                        <section aria-labelledby="soft-skills-title">
+                            <h5 id="soft-skills-title" className="skills-reference-subtitle">
+                                {skillsGroupsData.skillsCategory.softSkillsTitle}
+                            </h5>
+                            <div className="skills-reference-items skills-reference-items-stacked">
+                                {skillsGroupsData.skillsCategory.softSkills.map((skill) => (
+                                    <Skill key={skill.name} {...skill} variant="skill" />
+                                ))}
+                            </div>
+                        </section>
+                        <section aria-labelledby="hard-skills-title">
+                            <h5 id="hard-skills-title" className="skills-reference-subtitle">
+                                {skillsGroupsData.skillsCategory.hardSkillsTitle}
+                            </h5>
+                            <div className="skills-reference-items skills-reference-items-stacked">
+                                {skillsGroupsData.skillsCategory.hardSkills.map((skill) => (
+                                    <Skill key={skill.name} {...skill} variant="skill" />
+                                ))}
+                            </div>
+                        </section>
+                    </div>
+                </section>
             </div>
-        </SectionContainer>
+        </div>
     )
 }
 

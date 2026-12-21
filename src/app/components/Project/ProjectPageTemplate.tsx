@@ -16,6 +16,7 @@ const ProjectPageTemplate = ({project}: Props) => {
     const coverMedia = project.coverMedia ?? project.media;
     const coverMediaType = project.coverMediaType ?? project.mediaType;
     const hasPrimaryMedia = Boolean(project.mainVideo || project.gallery?.length);
+    const categories = content.ui.projectDetailsCategories;
 
     return (
         <main className="simple-project-page">
@@ -61,11 +62,44 @@ const ProjectPageTemplate = ({project}: Props) => {
                     {project.skills.map((skill) => <Skill key={skill.name} {...skill} />)}
                 </div>
 
-                {project.description && (
+                {project.sourceUrl && (
+                    <div className="flex justify-center">
+                        <a
+                            href={project.sourceUrl}
+                            className="inline-flex items-center gap-2 font-bold text-[var(--primary)] underline underline-offset-[0.2em] transition-colors hover:text-[var(--foreground)]"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            {content.me.sourceCode}
+                            <span aria-hidden="true">↗</span>
+                        </a>
+                    </div>
+                )}
+
+                {project.showDetailCategories ? (
+                    <section className="project-detail-categories" aria-label={content.ui.contentTitle}>
+                        <article className="project-detail-category md:col-span-2">
+                            <h2>{categories.description}</h2>
+                            <p>{project.description}</p>
+                        </article>
+                        <article className="project-detail-category">
+                            <h2>{categories.collaborator}</h2>
+                            <p>{categories.toComplete}</p>
+                        </article>
+                        <article className="project-detail-category">
+                            <h2>{categories.contributions}</h2>
+                            <p>{categories.toComplete}</p>
+                        </article>
+                        <article className="project-detail-category md:col-span-2">
+                            <h2>{categories.personalNote}</h2>
+                            <p>{categories.toComplete}</p>
+                        </article>
+                    </section>
+                ) : project.description ? (
                     <p className="max-w-3xl text-base leading-7 text-[var(--muted)] md:text-lg">
                         {project.description}
                     </p>
-                )}
+                ) : null}
             </div>
         </main>
     );

@@ -15,6 +15,18 @@ const display = Oxanium({
 export const metadata: Metadata = {
     title: content.meta.title,
     description: content.meta.description,
+    openGraph: {
+        title: content.meta.title,
+        description: content.meta.description,
+        type: "website",
+        locale: CURRENT_LANG === "fr" ? "fr_FR" : "en_US",
+        siteName: "Nathan Strady — Portfolio",
+    },
+    twitter: {
+        card: "summary",
+        title: content.meta.title,
+        description: content.meta.description,
+    },
 };
 
 export default function RootLayout({children,}: Readonly<{ children: React.ReactNode; }>) {
@@ -24,8 +36,13 @@ export default function RootLayout({children,}: Readonly<{ children: React.React
             className={`${display.variable} antialiased dark`}
         >
         <MainProvider>
+            <a className="skip-link" href="#main-content">
+                {content.ui.navigation.skipToContent}
+            </a>
             <Navbar />
-            {children}
+            <div id="main-content" tabIndex={-1}>
+                {children}
+            </div>
             <Footer/>
         </MainProvider>
         </body>

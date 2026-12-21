@@ -13,6 +13,18 @@ export default function OtherProjectsPage() {
     const {content} = useLanguage();
     const skills = createSkills(content.skills);
     const projects = createProjectsData(content.projects, skills).misc;
+    const categories = [
+        {
+            id: "game-development",
+            title: content.ui.projectCategories.gameDevelopment,
+            projects: projects.filter((project) => project.category === "gameDevelopment"),
+        },
+        {
+            id: "other-projects",
+            title: content.ui.projectCategories.other,
+            projects: projects.filter((project) => project.category === "other"),
+        },
+    ];
 
     return (
         <div className="relative min-h-screen overflow-clip">
@@ -21,21 +33,36 @@ export default function OtherProjectsPage() {
                 <Link href="/#Projets" className="project-back-link mb-6 inline-block">
                     <span aria-hidden="true">←</span> {content.ui.backToProjects}
                 </Link>
-                <SectionHeader
-                    text={content.ui.sections.miscProjects}
-                    highlightText=""
-                    eyebrow={content.ui.sections.eyebrow}
-                />
-                <p className="mb-8 max-w-2xl text-[var(--muted)]">
-                    {content.ui.otherProjectsDescription}
-                </p>
-                <div className="secondary-project-grid">
-                    {projects.map((project, index) => (
-                        <Reveal initialY={30} delay={index * 0.1} key={project.title}>
-                            <Project {...project} variant="grid" />
-                        </Reveal>
-                    ))}
-                </div>
+                <Reveal initialY={20}>
+                    <>
+                        <SectionHeader
+                            text={content.ui.sections.miscProjects}
+                            highlightText=""
+                            eyebrow={content.ui.sections.eyebrow}
+                            level={1}
+                        />
+                        <p className="mb-8 max-w-2xl text-[var(--muted)]">
+                            {content.ui.otherProjectsDescription}
+                        </p>
+                    </>
+                </Reveal>
+                {categories.map((category, index) => category.projects.length > 0 && (
+                    <Reveal initialY={30} delay={index * 0.1} key={category.id}>
+                        <section
+                            className={`section-backdrop section-backdrop-tone-${index % 3 + 1} secondary-project-category`}
+                            aria-labelledby={`${category.id}-heading`}
+                        >
+                            <div className="project-group-heading">
+                                <h2 id={`${category.id}-heading`}>{category.title}</h2>
+                            </div>
+                            <div className="secondary-project-grid">
+                                {category.projects.map((project) => (
+                                    <Project key={project.title} {...project} variant="grid" />
+                                ))}
+                            </div>
+                        </section>
+                    </Reveal>
+                ))}
             </main>
         </div>
     );

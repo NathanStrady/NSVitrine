@@ -25,32 +25,31 @@ export const useLanguage = () => {
 
 export default function MainProvider({children}: PropsWithChildren) {
     const router = useRouter()
-    const [isClient, setIsClient] = useState(false);
     const [lang, setLang] = useState<Lang>(CURRENT_LANG)
 
     useEffect(() => {
         const storedLang = window.localStorage.getItem("portfolio-language")
         if (isSupportedLang(storedLang)) setLang(storedLang)
-        setIsClient(true)
     }, [])
 
     useEffect(() => {
-        if (!isClient) return
-
         const dictionary = getContent(lang)
         window.localStorage.setItem("portfolio-language", lang)
         document.documentElement.lang = lang
         document.title = dictionary.meta.title
         const description = document.querySelector('meta[name="description"]')
         description?.setAttribute("content", dictionary.meta.description)
-    }, [isClient, lang])
+        document.querySelector('meta[property="og:title"]')?.setAttribute("content", dictionary.meta.title)
+        document.querySelector('meta[property="og:description"]')?.setAttribute("content", dictionary.meta.description)
+        document.querySelector('meta[property="og:locale"]')?.setAttribute("content", lang === "fr" ? "fr_FR" : "en_US")
+        document.querySelector('meta[name="twitter:title"]')?.setAttribute("content", dictionary.meta.title)
+        document.querySelector('meta[name="twitter:description"]')?.setAttribute("content", dictionary.meta.description)
+    }, [lang])
 
     const languageContext = useMemo(
         () => ({lang, setLang, content: getContent(lang)}),
         [lang],
     )
-
-    if (!isClient) return null;
 
     return <LanguageContext.Provider value={languageContext}>
         <HeroUIProvider navigate={router.push}>

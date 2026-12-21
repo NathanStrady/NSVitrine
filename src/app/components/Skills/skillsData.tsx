@@ -6,17 +6,20 @@ type Skills = ReturnType<typeof createSkills>
 export const createSkillsGroupsData = (
     skills: Skills,
     sections: Dictionary["ui"]["sections"],
-) => [
-    {
-        title: sections.technicalSkills,
-        skills: [skills.csharp, skills.cpp, skills.javascript, skills.vue, skills.threeC, skills.architecture, skills.systems],
+) => ({
+    software: {
+        title: sections.software,
+        skills: [skills.unity, skills.unreal, skills.git, skills.perforce, skills.rider, skills.visualStudio, skills.webstorm],
     },
-    {
-        title: sections.softSkills,
-        skills: [skills.teamwork, skills.fastLearner, skills.autonomy, skills.curious],
+    skillsCategory: {
+        title: sections.skillsCategory,
+        softSkillsTitle: sections.softSkills,
+        softSkills: [skills.teamwork, skills.fastLearner, skills.autonomy, skills.curious],
+        hardSkillsTitle: sections.hardSkills,
+        hardSkills: [skills.ui, skills.threeC, skills.architecture, skills.systems],
     },
-    {
-        title: sections.toolsUsed,
-        skills: [skills.unity, skills.unreal, skills.git, skills.perforce, skills.rider, skills.visualStudio],
+    languagesAndFrameworks: {
+        title: sections.languagesAndFrameworks,
+        skills: [skills.csharp, skills.cpp, skills.javascript, skills.vue, skills.sql, skills.typescript, skills.nextjs],
     },
-];
+});

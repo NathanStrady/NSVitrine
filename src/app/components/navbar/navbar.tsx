@@ -12,13 +12,10 @@ export const Navbar = () => {
     const {content, lang, setLang} = useLanguage();
     const navItems = useMemo(() => [
         { name: content.ui.navigation.home, id: "Home" },
-        { name: content.ui.navigation.skills, id: "Compétences" },
+        { name: content.ui.navigation.projects, id: "Projets" },
         { name: content.ui.navigation.pathway, id: "Parcours" },
+        { name: content.ui.navigation.about, id: "About" },
     ], [content.ui.navigation]);
-    const projectsActive = pathname === "/autres-projets"
-        || pathname.startsWith("/projets/")
-        || (pathname === "/" && activeSection === "Projets");
-
     const toggleLanguage = () => {
         setIsMobileMenuOpen(false);
         setLang(lang === "fr" ? "en" : "fr");
@@ -37,26 +34,50 @@ export const Navbar = () => {
         }
     }, []);
 
-    // Scroll spy
+    useEffect(() => {
+        if (!isMobileMenuOpen) return;
+
+        const closeOnEscape = (event: KeyboardEvent) => {
+            if (event.key === "Escape") setIsMobileMenuOpen(false);
+        };
+
+        window.addEventListener("keydown", closeOnEscape);
+        return () => window.removeEventListener("keydown", closeOnEscape);
+    }, [isMobileMenuOpen]);
+
     useEffect(() => {
         if (window.location.pathname !== "/") return;
 
-        const observer = new IntersectionObserver(
-            (entries) => {
-                entries.forEach((entry) => {
-                    if (entry.isIntersecting) setActiveSection(entry.target.id);
-                });
-            },
-            { rootMargin: "-50% 0px -50% 0px", threshold: 0 }
-        );
+        const sectionIds = ["Home", "Projets", "Parcours", "About"];
+        let frame: number | null = null;
 
-        ["Home", "Compétences", "Parcours", "Projets"].forEach((sectionId) => {
-            const el = document.getElementById(sectionId);
-            if (el) observer.observe(el);
-        });
+        const updateActiveSection = () => {
+            if (frame !== null) return;
+
+            frame = window.requestAnimationFrame(() => {
+                frame = null;
+                const marker = window.innerHeight * 0.3;
+                let currentSection = sectionIds[0];
+
+                for (const sectionId of sectionIds) {
+                    const section = document.getElementById(sectionId);
+                    if (section && section.getBoundingClientRect().top <= marker) {
+                        currentSection = sectionId;
+                    }
+                }
+
+                setActiveSection((active) => active === currentSection ? active : currentSection);
+            });
+        };
+
+        updateActiveSection();
+        window.addEventListener("scroll", updateActiveSection, {passive: true});
+        window.addEventListener("resize", updateActiveSection);
 
         return () => {
-            observer.disconnect();
+            window.removeEventListener("scroll", updateActiveSection);
+            window.removeEventListener("resize", updateActiveSection);
+            if (frame !== null) window.cancelAnimationFrame(frame);
         };
     }, [pathname]);
 
@@ -80,10 +101,9 @@ export const Navbar = () => {
 
     return (
         <div className="site-nav fixed inset-x-0 top-0 z-50 border-b border-[var(--line)]">
-            <nav className="mx-auto flex max-w-screen-xl items-center justify-between px-5 py-4 md:px-10 lg:px-12">
-                <Link href="/" className="flex items-center gap-3 text-sm font-bold tracking-wide md:text-base">
-                    <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-primary/30 bg-primary/10 text-primary">NS</span>
-                    <span>STRADY <span className="text-[var(--muted)]">/ PORTFOLIO</span></span>
+            <nav aria-label={content.ui.navigation.navigationLabel} className="mx-auto flex max-w-screen-xl items-center justify-between px-5 py-4 md:px-10 lg:px-12">
+                <Link href="/" className="flex items-center gap-3 text-lg font-bold tracking-wide md:text-xl">
+                    <span>Nathan Strady</span>
                 </Link>
                 <div className="ml-auto flex items-center gap-2 lg:hidden">
                     <button
@@ -98,6 +118,7 @@ export const Navbar = () => {
                         className="relative h-10 w-10 border border-[var(--line)] text-foreground transition-colors hover:border-primary/50"
                         onClick={toggleMobileMenu}
                         type="button"
+                        aria-controls="mobile-navigation"
                         aria-label={isMobileMenuOpen ? content.ui.navigation.closeMenu : content.ui.navigation.openMenu}
                         aria-expanded={isMobileMenuOpen}
                     >
@@ -111,6 +132,9 @@ export const Navbar = () => {
 
                 <div className="lg:hidden">
                     <ul
+                        id="mobile-navigation"
+                        aria-hidden={!isMobileMenuOpen}
+                        inert={!isMobileMenuOpen}
                         className={`site-nav-menu absolute left-0 top-full flex w-full flex-col items-center border-b border-[var(--line)] py-2 transition-all duration-200 ${
                             isMobileMenuOpen ? "translate-y-0 opacity-100" : "-translate-y-2 pointer-events-none opacity-0"
                         }`}
@@ -122,29 +146,6 @@ export const Navbar = () => {
                                 </button>
                             </li>
                         ))}
-                        <li className="py-2">
-                            <details className="projects-dropdown projects-dropdown-mobile">
-                                <summary className={`nav-link rounded-md px-3 py-2 text-sm transition-colors duration-200 ${projectsActive ? "nav-link-active font-semibold" : "text-[var(--muted)] hover:text-foreground"}`}>
-                                    {content.ui.navigation.projects}
-                                </summary>
-                                <div className="projects-dropdown-panel">
-                                    <Link href="/#Projets" className="projects-dropdown-link" onClick={(event) => {
-                                        setIsMobileMenuOpen(false);
-                                        const menu = event.currentTarget.closest("details");
-                                        if (menu) menu.open = false;
-                                    }}>
-                                        {content.ui.sections.featuredProjects}
-                                    </Link>
-                                    <Link href="/autres-projets" className="projects-dropdown-link" onClick={(event) => {
-                                        setIsMobileMenuOpen(false);
-                                        const menu = event.currentTarget.closest("details");
-                                        if (menu) menu.open = false;
-                                    }}>
-                                        {content.ui.sections.miscProjects}
-                                    </Link>
-                                </div>
-                            </details>
-                        </li>
                     </ul>
                 </div>
 
@@ -157,27 +158,6 @@ export const Navbar = () => {
                                 </button>
                             </li>
                         ))}
-                        <li>
-                            <details className="projects-dropdown">
-                                <summary className={`nav-link rounded-md px-3 py-2 text-sm transition-colors duration-200 ${projectsActive ? "nav-link-active font-semibold" : "text-[var(--muted)] hover:text-foreground"}`}>
-                                    {content.ui.navigation.projects}
-                                </summary>
-                                <div className="projects-dropdown-panel">
-                                    <Link href="/#Projets" className="projects-dropdown-link" onClick={(event) => {
-                                        const menu = event.currentTarget.closest("details");
-                                        if (menu) menu.open = false;
-                                    }}>
-                                        {content.ui.sections.featuredProjects}
-                                    </Link>
-                                    <Link href="/autres-projets" className="projects-dropdown-link" onClick={(event) => {
-                                        const menu = event.currentTarget.closest("details");
-                                        if (menu) menu.open = false;
-                                    }}>
-                                        {content.ui.sections.miscProjects}
-                                    </Link>
-                                </div>
-                            </details>
-                        </li>
                     </ul>
                     <button
                         className="language-toggle"

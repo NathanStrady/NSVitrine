@@ -17,13 +17,15 @@ export type Dictionary = {
     ui: {
         navigation: {
             home: string
-            skills: string
             pathway: string
             projects: string
+            about: string
             otherProjects: string
             languageLabel: string
             openMenu: string
             closeMenu: string
+            navigationLabel: string
+            skipToContent: string
         }
         sections: {
             eyebrow: string
@@ -35,24 +37,39 @@ export type Dictionary = {
             projectsHighlight: string
             featuredProjects: string
             miscProjects: string
-            technicalSkills: string
+            software: string
+            skillsCategory: string
+            languagesAndFrameworks: string
             softSkills: string
-            toolsUsed: string
+            hardSkills: string
         }
         actions: {
-            exploreProjects: string
             moreInfo: string
             unsupportedVideo: string
             viewOtherProjects: string
+            moreProjects: string
             previousMedia: string
             nextMedia: string
         }
+        currentProject: string
+        currentProjectGifPlaceholder: string
         about: string
         onlineStatus: string
         gallery: string
         workStudy: string
         backToProjects: string
         otherProjectsDescription: string
+        projectCategories: {
+            gameDevelopment: string
+            other: string
+        }
+        projectDetailsCategories: {
+            description: string
+            collaborator: string
+            contributions: string
+            personalNote: string
+            toComplete: string
+        }
         mediaPreview: {
             mainVideo: string
             image: string
@@ -65,12 +82,16 @@ export type Dictionary = {
         contentTitle: string
     }
     me: {
-        titleIntro: string
-        titleHighlight: string
+        fullName: string
+        role: string
         subtitle: string
-        madeWithTitle: string
         sourceCode: string
         photoAlt: string
+        portfolioTechStack: string
+        portfolioDeployment: string
+        downloadCv: string
+        cvUnavailable: string
+        contactMe: string
     },
     projects: {
         descriptions: {
@@ -86,7 +107,6 @@ export type Dictionary = {
         academic: {
             rubika: ParcoursText
             but: ParcoursText
-            bac: ParcoursText
         }
         pro: {
             skfApprentice: ParcoursText

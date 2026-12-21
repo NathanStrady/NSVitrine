@@ -2,8 +2,9 @@ import type { SkillProps } from "@/app/components/Skills/Skill";
 import type { Dictionary } from "@/content";
 
 export const createSkills = (t: Dictionary["skills"]) => ({
-    csharp: { icon: "/icons/csharp-icon.svg", name: "CSharp" },
+    csharp: { icon: "/icons/csharp-icon.svg", name: "C#" },
     cpp: { icon: "/icons/cpp-icon.png", name: "C++" },
+    ui: { icon: "/icons/ui-icon.svg", name: "UI" },
     threeC: { icon: "/icons/gamepad.svg", name: "3C" },
     architecture: { icon: "/icons/architecture.svg", name: t.architecture },
     systems: { icon: "/icons/gear.svg", name: t.systems },
@@ -19,8 +20,11 @@ export const createSkills = (t: Dictionary["skills"]) => ({
     perforce: { icon: "/icons/Logo-perforce-icon-reg.svg", name: "Perforce" },
     rider: { icon: "/icons/ryder-icon.svg", name: "Rider" },
     visualStudio: { icon: "/icons/visual-icon.svg", name: "Visual Studio" },
+    webstorm: { icon: "/icons/webstorm-icon.svg", name: "WebStorm" },
 
-    vue: { icon: "/icons/vuejs-icon.svg", name: "VueJs" },
-    javascript: { icon: "/icons/javascript-icon.svg", name: "Javascript" },
+    vue: { icon: "/icons/vuejs-icon.svg", name: "Vue.js" },
+    javascript: { icon: "/icons/javascript-icon.svg", name: "JavaScript" },
     sql: { icon: "/icons/sql-icon.svg", name: "SQL" },
+    typescript: { icon: "/icons/typescript-icon.svg", name: "TypeScript" },
+    nextjs: { icon: "/icons/nextjs-icon.svg", name: "Next.js" },
 } satisfies Record<string, SkillProps>);

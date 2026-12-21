@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 ::-webkit-scrollbar {
-    width: 5px;
+    width: 8px;
 }
 
 ::-webkit-scrollbar-track {
@@ -11,10 +11,10 @@
 }
 
 ::-webkit-scrollbar-thumb {
-    background: var(--background);
-    border-radius: 5px;
+    background: var(--secondary);
+    border-radius: 8px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-    background: var(--background);
+    background: var(--primary);
 }

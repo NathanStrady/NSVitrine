@@ -16,22 +16,32 @@ const Projects = () => {
     const projectsData = createProjectsData(content.projects, skills);
 
     return (
-        <SectionContainer id="Projets">
+        <SectionContainer id="Projets" tone={2}>
             <div className="flex w-full flex-col">
-                <SectionHeader text={content.ui.sections.projectsTitle} highlightText={content.ui.sections.projectsHighlight} eyebrow={content.ui.sections.eyebrow}/>
-                <div className="project-group-heading">
-                    <h3>{content.ui.sections.featuredProjects}</h3>
-                </div>
-                <div className="project-featured-list">
-                    {projectsData.featured.map((project, i) => (
-                        <Reveal initialY={35} delay={i * 0.12} key={project.title}>
-                            <Project {...project} variant="featured" />
-                        </Reveal>
-                    ))}
-                </div>
+                <Reveal initialY={35}>
+                    <>
+                        <SectionHeader
+                            text={content.ui.sections.projectsTitle}
+                            highlightText={content.ui.sections.projectsHighlight}
+                            eyebrow={content.ui.sections.eyebrow}
+                        />
+                        <div className="project-group-heading">
+                            <h3>{content.ui.sections.featuredProjects}</h3>
+                        </div>
+                        <div className="project-featured-list">
+                            {projectsData.featured.map((project) => (
+                                <Project key={project.title} {...project} variant="featured" />
+                            ))}
+                        </div>
+                    </>
+                </Reveal>
                 <div className="mt-10 flex justify-center border-t border-[var(--line)] pt-8">
-                    <Link href="/autres-projets" className="infos-button">
-                        {content.ui.actions.viewOtherProjects}
+                    <Link
+                        href="/autres-projets"
+                        className="infos-button"
+                        aria-label={content.ui.actions.viewOtherProjects}
+                    >
+                        {content.ui.actions.moreProjects}
                         <span aria-hidden="true">↗</span>
                     </Link>
                 </div>

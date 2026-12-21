@@ -1,26 +1,23 @@
 import React from "react"
 import Skill from "@/app/components/Skills/Skill";
-
-type SkillType = {
-    icon: string;
-    name: string;
-};
+import type { SkillProps } from "@/app/components/Skills/Skill";
 
 type Props = {
     title: string;
-    skills: SkillType[];
+    skills: SkillProps[];
+    variant?: "tool" | "skill";
 };
 
-const SkillsGroups: React.FC<Props> = ({ title, skills }) => {
+const SkillsGroups: React.FC<Props> = ({ title, skills, variant = "tool" }) => {
     return (
-        <div className="px-8 py-6 card card-shadow">
-            <h1 className="skills-section-title">{title}</h1>
-            <div className="skills-section-row">
-                {skills.map((h_skill, id) => (
-                    <Skill key={id} icon={h_skill.icon} name={h_skill.name} />
+        <section className="skills-reference-group">
+            <h4 className="skills-reference-title">{title}</h4>
+            <div className={`skills-reference-items skills-reference-items-${variant}`}>
+                {skills.map((skill) => (
+                    <Skill key={skill.name} {...skill} variant={variant} />
                 ))}
             </div>
-        </div>
+        </section>
     );
 };
 
