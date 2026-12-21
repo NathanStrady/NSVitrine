@@ -15,7 +15,7 @@ const ProjectPageTemplate = ({project}: Props) => {
     const {content} = useLanguage();
     const coverMedia = project.coverMedia ?? project.media;
     const coverMediaType = project.coverMediaType ?? project.mediaType;
-    const hasPrimaryMedia = Boolean(project.mainVideo || project.gallery?.length);
+    const hasProjectGallery = Boolean(project.mainVideo || project.gallery?.length);
     const categories = content.ui.projectDetailsCategories;
 
     return (
@@ -32,23 +32,22 @@ const ProjectPageTemplate = ({project}: Props) => {
                     </p>
                 )}
 
-                {project.slug && (project.mainVideo || project.gallery?.length || !coverMedia) ? (
+                {project.slug && hasProjectGallery ? (
                     <ProjectMediaGallery
                         title={project.title}
                         mainVideo={project.mainVideo}
                         gallery={project.gallery ?? []}
-                        previewPlaceholder={!hasPrimaryMedia}
                     />
                 ) : coverMedia ? (
                     <div className="project-media simple-project-image">
                         {coverMediaType === "video" ? (
                             <video
-                                aria-label={`${project.title} — project preview`}
+                                aria-label={`${project.title} — ${content.ui.mediaPreview.mainVideo}`}
                                 autoPlay={false}
-                                controls={false}
+                                controls
                                 muted
                                 playsInline
-                                preload="auto"
+                                preload="metadata"
                             >
                                 <source src={coverMedia} />
                             </video>
@@ -57,10 +56,9 @@ const ProjectPageTemplate = ({project}: Props) => {
                         )}
                     </div>
                 ) : (
-                    <div className="project-placeholder project-detail-placeholder" role="img" aria-label={`${project.title} — Unreal Engine and C++ project`}>
-                        <span className="project-placeholder-label">UNREAL ENGINE / C++</span>
+                    <div className="project-placeholder project-detail-placeholder" role="img" aria-label={`${project.title} — ${content.ui.mediaPreview.noGameplayMedia}`}>
+                        <span className="project-placeholder-label">{content.ui.mediaPreview.noGameplayMedia}</span>
                         <span className="project-pixel-mark" aria-hidden="true" />
-                        <span className="project-placeholder-index">GAME PROJECT</span>
                     </div>
                 )}
 
@@ -84,26 +82,14 @@ const ProjectPageTemplate = ({project}: Props) => {
 
                 {project.showDetailCategories ? (
                     <section className="project-detail-categories" aria-label={content.ui.contentTitle}>
-                        <article className="project-detail-category md:col-span-2">
+                        <article className="project-detail-category">
                             <h2>{categories.description}</h2>
                             <p>{project.description}</p>
                         </article>
-                        <article className="project-detail-category">
+                        {project.teamSize !== undefined && <article className="project-detail-category">
                             <h2>{categories.collaborator}</h2>
-                            <p>
-                                {project.teamSize !== undefined
-                                    ? categories.teamSize(project.teamSize)
-                                    : categories.toComplete}
-                            </p>
-                        </article>
-                        <article className="project-detail-category">
-                            <h2>{categories.contributions}</h2>
-                            <p>{categories.toComplete}</p>
-                        </article>
-                        <article className="project-detail-category md:col-span-2">
-                            <h2>{categories.personalNote}</h2>
-                            <p>{categories.toComplete}</p>
-                        </article>
+                            <p>{categories.teamSize(project.teamSize)}</p>
+                        </article>}
                     </section>
                 ) : project.description ? (
                     <p className="max-w-3xl text-base leading-7 text-[var(--muted)] md:text-lg">

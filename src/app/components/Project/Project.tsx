@@ -62,9 +62,17 @@ const ProjectCard = ({title, description, media, mediaType, mainImage, skills, k
         <article className={isSecondary
             ? "secondary-project-grid-item"
             : "project-card card featured-project-card w-full p-5 md:p-7"}>
-            {variant === "featured" && (
-                <div className="featured-project-skills">
-                    {skills.map((skill) => <Skill key={skill.name} {...skill} />)}
+            {!isSecondary && (
+                <div className="project-card-header featured-project-heading">
+                    <div className="flex flex-col items-start gap-1">
+                        {year && <p className="project-year">{year}</p>}
+                        <h2 className="projects-section-title">{title}</h2>
+                        {teamSize !== undefined && (
+                            <p className="project-meta">
+                                {content.ui.projectDetailsCategories.teamSize(teamSize)}
+                            </p>
+                        )}
+                    </div>
                 </div>
             )}
 
@@ -74,40 +82,34 @@ const ProjectCard = ({title, description, media, mediaType, mainImage, skills, k
                         <Image src={mainImage} alt={title} fill sizes="(max-width: 768px) 100vw, 45vw" />
                     </div>
                 ) : (
-                    <div className="project-placeholder" role="img" aria-label={`${title} — Unreal Engine and C++ project`}>
-                        <span className="project-placeholder-label">UNREAL ENGINE / C++</span>
+                    <div className="project-placeholder" role="img" aria-label={`${title} — ${content.ui.mediaPreview.noGameplayMedia}`}>
+                        <span className="project-placeholder-label">{content.ui.mediaPreview.noGameplayMedia}</span>
                         <span className="project-pixel-mark" aria-hidden="true" />
-                        <span className="project-placeholder-index">GAME PROJECT</span>
                     </div>
                 )
             )}
 
             {!isSecondary && mediaContent}
 
-            <div className={isSecondary
-                ? "secondary-project-header"
-                : "project-card-header flex flex-col items-start justify-between gap-4 md:flex-row md:items-center"}>
+            {isSecondary && <div className="secondary-project-header">
                 <div className="flex flex-col items-center gap-1">
                     {year && <p className="project-year">{year}</p>}
                     <div className="flex items-center gap-3">
-                        {isSecondary ? (
-                            <h3 className="projects-section-title">{title}</h3>
-                        ) : (
-                            <h2 className="projects-section-title">{title}</h2>
-                        )}
+                        <h3 className="projects-section-title">{title}</h3>
                     </div>
-                    {!isSecondary && teamSize !== undefined && (
-                        <p className="project-meta">
-                            {content.ui.projectDetailsCategories.teamSize(teamSize)}
-                        </p>
-                    )}
                 </div>
-            </div>
+            </div>}
 
             {isSecondary && mediaContent}
 
             {isSecondary && (
                 <div className="secondary-project-skills flex flex-wrap gap-2">
+                    {skills.map((skill) => <Skill key={skill.name} {...skill} />)}
+                </div>
+            )}
+
+            {!isSecondary && (
+                <div className="featured-project-skills">
                     {skills.map((skill) => <Skill key={skill.name} {...skill} />)}
                 </div>
             )}

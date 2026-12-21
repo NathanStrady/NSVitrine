@@ -50,8 +50,6 @@ export type Dictionary = {
             previousMedia: string
             nextMedia: string
         }
-        currentProject: string
-        currentProjectGifPlaceholder: string
         about: string
         onlineStatus: string
         gallery: string
@@ -66,16 +64,10 @@ export type Dictionary = {
             description: string
             collaborator: string
             teamSize: (count: number) => string
-            contributions: string
-            personalNote: string
-            toComplete: string
         }
         mediaPreview: {
             mainVideo: string
-            image: string
-            video: string
-            gif: string
-            placeholder: string
+            noGameplayMedia: string
         }
         controlsRecommended: string
         controlsTitle: string
@@ -85,10 +77,16 @@ export type Dictionary = {
         fullName: string
         role: string
         subtitle: string
+        heroIntro: string
+        influences: {
+            title: string
+            tacticalTitle: string
+            tacticalGames: string[]
+            jrpgTitle: string
+            jrpgGames: string[]
+        }
         sourceCode: string
         photoAlt: string
-        portfolioTechStack: string
-        portfolioDeployment: string
         downloadCv: string
         cvUnavailable: string
         contactMe: string
