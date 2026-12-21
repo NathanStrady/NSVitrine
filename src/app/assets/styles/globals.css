@@ -214,18 +214,18 @@ h3 {
 }
 
 .site-nav {
-  --foreground: #222222;
-  --primary: #222222;
-  --secondary: #555555;
-  --muted: #555555;
-  --line: transparent;
+  --foreground: #ffffff;
+  --primary: #ffffff;
+  --secondary: #d0d0d0;
+  --muted: #d0d0d0;
+  --line: rgba(255, 255, 255, 0.2);
   color: var(--foreground);
   border-color: var(--line);
-  background: transparent;
-  box-shadow: none;
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
-  transition: color 200ms ease;
+  background: #000000;
+  box-shadow: 0 0.25rem 1rem rgba(0, 0, 0, 0.16);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  transition: background-color 200ms ease, box-shadow 200ms ease;
 }
 
 .skip-link {
@@ -1465,10 +1465,6 @@ h3,
 }
 
 .site-nav.site-nav-over-dark-section {
-  --foreground: #ffffff;
-  --primary: #ffffff;
-  --secondary: #d0d0d0;
-  --muted: #d0d0d0;
   border-color: transparent;
   background: transparent;
   box-shadow: none;
