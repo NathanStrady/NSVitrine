@@ -7,16 +7,18 @@ import {createSkills} from "@/app/components/Skills/skillCatalog";
 import SectionHeader from "@/app/components/Sections/SectionHeader";
 import Reveal from "@/app/components/Reveal/Reveal";
 import {useLanguage} from "@/contexts/MainProvider";
+import ProjectSkyShowcase from "@/app/components/Project/ProjectSkyShowcase";
 
 export default function OtherProjectsPage() {
     const {content} = useLanguage();
     const skills = createSkills(content.skills);
     const projects = createProjectsData(content.projects, skills).misc;
+    const featuredProject = projects.find((project) => project.slug === "project-sky");
     const categories = [
         {
             id: "game-development",
             title: content.ui.projectCategories.gameDevelopment,
-            projects: projects.filter((project) => project.category === "gameDevelopment"),
+            projects: projects.filter((project) => project.category === "gameDevelopment" && project.slug !== "project-sky"),
         },
         {
             id: "other-projects",
@@ -47,6 +49,12 @@ export default function OtherProjectsPage() {
                         </Reveal>
                     </div>
                 </section>
+                {featuredProject && (
+                    <ProjectSkyShowcase
+                        project={featuredProject}
+                        favoriteLabel={content.ui.favoriteProject}
+                    />
+                )}
                 {categories.map((category, index) => category.projects.length > 0 && (
                     <Reveal initialY={30} delay={index * 0.1} key={category.id}>
                         <section

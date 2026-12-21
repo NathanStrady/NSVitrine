@@ -47,6 +47,7 @@ export const en: Dictionary = {
         workStudy: "Work placement",
         backToProjects: "Back to projects",
         otherProjectsDescription: "A selection of other projects, with a preview, the technologies used and a short description.",
+        favoriteProject: "My favorite project",
         projectCategories: {
             gameDevelopment: "Game development",
             other: "Other software projects",

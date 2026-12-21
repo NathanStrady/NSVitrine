@@ -47,6 +47,7 @@ export const fr: Dictionary = {
         workStudy: "Alternance",
         backToProjects: "Retour aux projets",
         otherProjectsDescription: "Une sélection d'autres réalisations, avec un aperçu, les technologies utilisées et une courte description.",
+        favoriteProject: "Mon projet préféré",
         projectCategories: {
             gameDevelopment: "Développement de jeux vidéo",
             other: "Autres projets informatiques",
