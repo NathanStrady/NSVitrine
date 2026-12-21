@@ -9,6 +9,7 @@ const CurrentProjectHero = () => {
     return (
         <section
             id="Home"
+            data-nav-theme="dark"
             className="section-backdrop section-backdrop-tone-1 current-project-hero"
         >
             <GameplayVideoBackground />

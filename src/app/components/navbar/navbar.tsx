@@ -6,10 +6,12 @@ import {usePathname} from "next/navigation";
 import {useLanguage} from "@/contexts/MainProvider";
 
 export const Navbar = () => {
+    const pathname = usePathname();
     const [activeSection, setActiveSection] = useState("Home");
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-    const [isOverVideoHero, setIsOverVideoHero] = useState(false);
-    const pathname = usePathname();
+    const [isOverDarkSection, setIsOverDarkSection] = useState(
+        pathname === "/" || pathname === "/autres-projets",
+    );
     const {content, lang, setLang} = useLanguage();
     const navItems = useMemo(() => [
         { name: content.ui.navigation.home, id: "Home" },
@@ -83,18 +85,18 @@ export const Navbar = () => {
     }, [pathname]);
 
     useEffect(() => {
-        if (pathname !== "/autres-projets") {
-            setIsOverVideoHero(false);
-            return;
-        }
+        const darkSections = document.querySelectorAll("[data-nav-theme='dark']");
+        const intersectingSections = new Set<Element>();
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) intersectingSections.add(entry.target);
+                else intersectingSections.delete(entry.target);
+            });
+            setIsOverDarkSection(intersectingSections.size > 0);
+        }, {rootMargin: "-72px 0px 0px 0px"});
 
-        const videoHero = document.getElementById("other-projects-video-hero");
-        if (!videoHero) return;
-
-        const observer = new IntersectionObserver(([entry]) => {
-            setIsOverVideoHero(entry.isIntersecting);
-        });
-        observer.observe(videoHero);
+        darkSections.forEach((section) => observer.observe(section));
+        if (darkSections.length === 0) setIsOverDarkSection(false);
 
         return () => observer.disconnect();
     }, [pathname]);
@@ -118,7 +120,7 @@ export const Navbar = () => {
         }`;
 
     return (
-        <div className={`site-nav fixed inset-x-0 top-0 z-50 border-b border-[var(--line)]${isOverVideoHero ? " site-nav-over-video" : ""}`}>
+        <div className={`site-nav fixed inset-x-0 top-0 z-50 border-b border-[var(--line)]${isOverDarkSection ? " site-nav-over-dark-section" : ""}`}>
             <nav aria-label={content.ui.navigation.navigationLabel} className="mx-auto flex max-w-screen-xl items-center justify-between px-5 py-4 md:px-10 lg:px-12">
                 <Link href="/" className="flex items-center gap-3 text-lg font-bold tracking-wide md:text-xl">
                     <span>Nathan Strady</span>

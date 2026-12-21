@@ -214,18 +214,18 @@ h3 {
 }
 
 .site-nav {
-  --foreground: #ffffff;
-  --primary: #ffffff;
-  --secondary: #d0d0d0;
-  --muted: #d0d0d0;
-  --line: rgba(255, 255, 255, 0.2);
+  --foreground: #222222;
+  --primary: #222222;
+  --secondary: #555555;
+  --muted: #555555;
+  --line: transparent;
   color: var(--foreground);
   border-color: var(--line);
-  background: #000000;
-  box-shadow: 0 0.25rem 1rem rgba(0, 0, 0, 0.16);
-  -webkit-backdrop-filter: blur(20px);
-  backdrop-filter: blur(20px);
-  transition: background-color 200ms ease, box-shadow 200ms ease;
+  background: transparent;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  transition: color 200ms ease;
 }
 
 .skip-link {
@@ -233,6 +233,11 @@ h3 {
 }
 
 .site-nav-menu {
+  --foreground: #ffffff;
+  --primary: #ffffff;
+  --muted: #d0d0d0;
+  --line: rgba(255, 255, 255, 0.2);
+  color: var(--foreground);
   border-color: var(--line);
   background: #000000;
   -webkit-backdrop-filter: blur(20px);
@@ -1459,15 +1464,11 @@ h3,
   letter-spacing: -0.045em;
 }
 
-.site-nav {
-  border-color: var(--line);
-  background: #000000;
-  box-shadow: 0 0.25rem 1rem rgba(0, 0, 0, 0.16);
-  -webkit-backdrop-filter: blur(16px);
-  backdrop-filter: blur(16px);
-}
-
-.site-nav.site-nav-over-video {
+.site-nav.site-nav-over-dark-section {
+  --foreground: #ffffff;
+  --primary: #ffffff;
+  --secondary: #d0d0d0;
+  --muted: #d0d0d0;
   border-color: transparent;
   background: transparent;
   box-shadow: none;
@@ -1499,14 +1500,14 @@ h3,
 }
 
 .site-nav .language-toggle {
-  border-color: rgba(255, 255, 255, 0.55);
-  color: #ffffff;
+  border-color: currentColor;
+  color: var(--foreground);
   background: transparent;
 }
 
 .site-nav .language-toggle:hover {
-  border-color: #ffffff;
-  background: rgba(255, 255, 255, 0.12);
+  border-color: currentColor;
+  background: rgba(127, 127, 127, 0.15);
 }
 
 .project-card {
