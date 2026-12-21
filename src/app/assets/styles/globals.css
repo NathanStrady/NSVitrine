@@ -191,36 +191,6 @@ h3 {
   padding: clamp(1.25rem, 3vw, 2.5rem) 0;
 }
 
-.portrait-orbit {
-  position: relative;
-  isolation: isolate;
-}
-
-.portrait-orbit::before {
-  position: absolute;
-  z-index: -1;
-  inset: -1rem;
-  border: 1px solid rgba(0, 0, 0, 0.32);
-  border-radius: 46%;
-  transform: rotate(-8deg);
-  content: "";
-  pointer-events: none;
-}
-
-.portrait-orbit::after {
-  position: absolute;
-  top: 5%;
-  right: 8%;
-  width: 0.7rem;
-  height: 0.7rem;
-  border: 3px solid var(--background);
-  border-radius: 50%;
-  background: var(--primary);
-  box-shadow: 0 0 1.25rem rgba(0, 0, 0, 0.34);
-  content: "";
-  pointer-events: none;
-}
-
 .section-eyebrow,
 .hero-eyebrow {
   color: var(--primary);
@@ -1742,25 +1712,6 @@ h3,
 .footer-contact-link:hover {
   border-color: var(--primary);
   color: var(--primary);
-}
-
-.portrait-orbit::before {
-  inset: -0.65rem;
-  border-color: rgba(0, 0, 0, 0.45);
-  border-radius: 0.2rem;
-  box-shadow: none;
-  transform: none;
-}
-
-.portrait-orbit::after {
-  border-radius: 0;
-  background: var(--primary);
-  box-shadow: none;
-}
-
-.portrait-orbit > div {
-  border-color: var(--line);
-  border-radius: 0.2rem !important;
 }
 
 .cv-download-button,
