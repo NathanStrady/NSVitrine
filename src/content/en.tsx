@@ -119,7 +119,9 @@ export const en: Dictionary = {
         },
     },
     me: {
-        fullName: "Nathan Strady",
+        fullName: "Nathan STRADY",
+        heroGreeting: "Hi, I'm",
+        heroRoleLeadIn: "and I'm a",
         role: "Gameplay Programmer",
         subtitle: "I grew up playing strategy games like StarCraft II and JRPGs from the Tales series; the depth of their systems led me to focus on designing and implementing gameplay systems. After earning a BUT in Computer Science at the IUT de Maubeuge, I’m now specializing in game programming at Rubika, where I work in C++ with Unreal Engine.",
         sourceCode: "View source code",

@@ -119,7 +119,9 @@ export const fr: Dictionary = {
         },
     },
     me: {
-        fullName: "Nathan Strady",
+        fullName: "Nathan STRADY",
+        heroGreeting: "Salut, je suis",
+        heroRoleLeadIn: "et je suis",
         role: "Gameplay Programmer",
         subtitle: "J’ai grandi avec les jeux de stratégie comme StarCraft II et les JRPG de la série Tales of ; la profondeur de leurs systèmes m’a orienté vers leur conception et leur implémentation. Diplômé du BUT Informatique à l’IUT de Maubeuge, je poursuis aujourd’hui ma spécialisation en programmation de jeux vidéo à Rubika, où je travaille en C++ avec Unreal Engine.",
         sourceCode: "Voir le code source",

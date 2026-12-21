@@ -1351,11 +1351,11 @@ h3,
 .current-project-hero {
   position: relative;
   display: flex;
-  min-height: min(42rem, calc(100svh - 5rem));
+  min-height: 100svh;
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  padding: clamp(2.5rem, 8vw, 6rem);
+  padding: clamp(1rem, 5vw, 5rem);
   border-bottom: 1px solid rgba(255, 255, 255, 0.2);
   background: #262626;
 }
@@ -1401,10 +1401,18 @@ h3,
   text-align: center;
 }
 
+.hero-greeting {
+  margin-bottom: 0.7rem;
+  color: #ffffff;
+  font-size: clamp(1rem, 2vw, 1.4rem);
+  letter-spacing: 0.04em;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
+}
+
 .current-project-hero h1 {
   max-width: 100%;
   color: #ffffff;
-  font-size: clamp(3.25rem, 10vw, 7.25rem);
+  font-size: clamp(2rem, 8.5vw, 7rem);
   font-weight: 600;
   letter-spacing: -0.055em;
   line-height: 0.98;
@@ -1413,12 +1421,14 @@ h3,
 }
 
 .hero-role {
-  margin-top: 0.8rem;
+  max-width: 90vw;
+  margin: 0.8rem auto 0;
   color: #ffffff;
-  font-size: clamp(1rem, 2.2vw, 1.5rem);
+  font-size: clamp(0.875rem, 2.2vw, 1.5rem);
   font-weight: 700;
   letter-spacing: 0.075em;
   text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
+  text-wrap: balance;
 }
 
 @media (prefers-reduced-motion: reduce) {

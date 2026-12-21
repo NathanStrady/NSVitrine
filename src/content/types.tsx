@@ -75,6 +75,8 @@ export type Dictionary = {
     }
     me: {
         fullName: string
+        heroGreeting: string
+        heroRoleLeadIn: string
         role: string
         subtitle: string
         sourceCode: string

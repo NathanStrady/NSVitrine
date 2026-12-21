@@ -67,8 +67,11 @@ const CurrentProjectHero = () => {
             )}
             <div className="hero-media-overlay" aria-hidden="true" />
             <div className="hero-identity">
-                <h1>{content.me.fullName.split(/\s+/)[0]}</h1>
-                <p className="hero-role">{content.me.role}</p>
+                <p className="hero-greeting">{content.me.heroGreeting}</p>
+                <h1>{content.me.fullName}</h1>
+                <p className="hero-role">
+                    {content.me.heroRoleLeadIn} {content.me.role}
+                </p>
             </div>
         </section>
     );
