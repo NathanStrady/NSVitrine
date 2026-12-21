@@ -18,7 +18,7 @@ export default function OtherProjectsPage() {
         {
             id: "game-development",
             title: content.ui.projectCategories.gameDevelopment,
-            projects: projects.filter((project) => project.category === "gameDevelopment" && project.slug !== "project-sky"),
+            projects: projects.filter((project) => project.category === "gameDevelopment"),
         },
         {
             id: "other-projects",
