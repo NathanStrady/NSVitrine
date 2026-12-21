@@ -7,7 +7,7 @@ import {createSkills} from "@/app/components/Skills/skillCatalog";
 import SectionHeader from "@/app/components/Sections/SectionHeader";
 import Reveal from "@/app/components/Reveal/Reveal";
 import {useLanguage} from "@/contexts/MainProvider";
-import ProjectSkyShowcase from "@/app/components/Project/ProjectSkyShowcase";
+import GameplayVideoBackground from "@/app/components/Presentation/GameplayVideoBackground";
 
 export default function OtherProjectsPage() {
     const {content} = useLanguage();
@@ -29,9 +29,12 @@ export default function OtherProjectsPage() {
 
     return (
         <div className="relative min-h-screen overflow-clip">
-            <main className="min-h-screen pt-32 md:pt-40">
-                <section className="section-backdrop section-backdrop-tone-1">
-                    <div className="mx-auto w-full max-w-[1920px] px-5 md:px-10 2xl:px-16">
+            <main className="min-h-screen">
+                <section className="other-projects-hero">
+                    {featuredProject && (
+                        <GameplayVideoBackground src={featuredProject.media} poster={null} />
+                    )}
+                    <div className="other-projects-hero-content px-5 md:px-10 2xl:px-16">
                         <Link href="/#Projets" className="project-back-link mb-6 inline-block">
                             <span aria-hidden="true">←</span> {content.ui.backToProjects}
                         </Link>
@@ -42,19 +45,13 @@ export default function OtherProjectsPage() {
                                     highlightText=""
                                     level={1}
                                 />
-                                <p className="mb-8 max-w-2xl text-[var(--muted)]">
+                                <p className="mb-8 max-w-2xl">
                                     {content.ui.otherProjectsDescription}
                                 </p>
                             </>
                         </Reveal>
                     </div>
                 </section>
-                {featuredProject && (
-                    <ProjectSkyShowcase
-                        project={featuredProject}
-                        favoriteLabel={content.ui.favoriteProject}
-                    />
-                )}
                 {categories.map((category, index) => category.projects.length > 0 && (
                     <Reveal initialY={30} delay={index * 0.1} key={category.id}>
                         <section

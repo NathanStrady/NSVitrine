@@ -56,7 +56,6 @@ export type Dictionary = {
         workStudy: string
         backToProjects: string
         otherProjectsDescription: string
-        favoriteProject: string
         projectCategories: {
             gameDevelopment: string
             other: string
