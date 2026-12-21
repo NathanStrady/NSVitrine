@@ -30,7 +30,7 @@ export default function OtherProjectsPage() {
     return (
         <div className="relative min-h-screen overflow-clip">
             <main className="min-h-screen">
-                <section className="other-projects-hero">
+                <section id="other-projects-video-hero" className="other-projects-hero">
                     {featuredProject && (
                         <GameplayVideoBackground src={featuredProject.media} poster={null} />
                     )}
