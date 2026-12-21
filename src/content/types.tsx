@@ -50,6 +50,8 @@ export type Dictionary = {
             previousMedia: string
             nextMedia: string
         }
+        currentProject: string
+        currentProjectGifPlaceholder: string
         about: string
         onlineStatus: string
         gallery: string
@@ -77,16 +79,10 @@ export type Dictionary = {
         fullName: string
         role: string
         subtitle: string
-        heroIntro: string
-        influences: {
-            title: string
-            groups: {
-                title: string
-                games: string[]
-            }[]
-        }
         sourceCode: string
         photoAlt: string
+        portfolioTechStack: string
+        portfolioDeployment: string
         downloadCv: string
         cvUnavailable: string
         contactMe: string
