@@ -4,13 +4,14 @@ import React from "react"
 import Image from "next/image";
 import Link from "next/link";
 import Skill, { SkillProps } from "@/app/components/Skills/Skill";
+import ProjectMedia, {type ProjectMediaType} from "@/app/components/Project/ProjectMedia";
 import {useLanguage} from "@/contexts/MainProvider";
 
 export type Project = {
     title: string;
     description: string;
     media: string;
-    mediaType: "video" | "image" | "";
+    mediaType: ProjectMediaType;
     slug?: string;
     sourceUrl?: string;
     year?: number;
@@ -37,24 +38,25 @@ type ProjectCardProps = Project & {
 const ProjectCard = ({title, description, media, mediaType, mainImage, skills, knowMore, year, teamSize, variant}: ProjectCardProps) => {
     const {content} = useLanguage();
     const isSecondary = variant === "grid";
+    const renderedSkills = skills.map((skill) => <Skill key={skill.name} {...skill} />);
     const mediaContent = media && (
         <div className={`project-media${isSecondary ? " secondary-project-media" : ""}`}>
-            {mediaType === "video" ? (
-                <video
-                    controls={!isSecondary}
-                    autoPlay={isSecondary}
-                    loop={isSecondary}
-                    preload={isSecondary ? "auto" : "metadata"}
-                    muted={isSecondary}
-                    playsInline={isSecondary}
-                    className="w-full"
-                >
-                    <source src={media} />
-                    {content.ui.actions.unsupportedVideo}
-                </video>
-            ) : (
-                <Image src={media} alt={title} width={1200} height={800} />
-            )}
+            <ProjectMedia
+                src={media}
+                type={mediaType}
+                alt={title}
+                videoProps={{
+                    controls: !isSecondary,
+                    autoPlay: isSecondary,
+                    loop: isSecondary,
+                    preload: isSecondary ? "auto" : "metadata",
+                    muted: isSecondary,
+                    playsInline: isSecondary,
+                    className: "w-full",
+                }}
+                imageProps={{width: 1200, height: 800}}
+                unsupportedVideo={content.ui.actions.unsupportedVideo}
+            />
         </div>
     );
 
@@ -104,13 +106,13 @@ const ProjectCard = ({title, description, media, mediaType, mainImage, skills, k
 
             {isSecondary && (
                 <div className="secondary-project-skills flex flex-wrap gap-2">
-                    {skills.map((skill) => <Skill key={skill.name} {...skill} />)}
+                    {renderedSkills}
                 </div>
             )}
 
             {!isSecondary && (
                 <div className="featured-project-skills">
-                    {skills.map((skill) => <Skill key={skill.name} {...skill} />)}
+                    {renderedSkills}
                 </div>
             )}
 

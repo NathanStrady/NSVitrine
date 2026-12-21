@@ -124,10 +124,10 @@ export const en: Dictionary = {
         heroIntro: "I build gameplay systems with C++ and Unreal Engine, guided by a love of tactical games and JRPGs.",
         influences: {
             title: "Games that shaped my taste",
-            tacticalTitle: "Tactical games",
-            tacticalGames: ["Fire Emblem", "XCOM", "The Last Spell"],
-            jrpgTitle: "JRPGs",
-            jrpgGames: ["Trails", "Final Fantasy", "Tales of"],
+            groups: [
+                {title: "Tactical games", games: ["Fire Emblem", "XCOM", "The Last Spell"]},
+                {title: "JRPGs", games: ["Trails", "Final Fantasy", "Tales of"]},
+            ],
         },
         subtitle: "I grew up playing strategy games like StarCraft II and JRPGs from the Tales series. I’m also a fan of tactical games like Fire Emblem, XCOM and The Last Spell, and JRPGs like Trails and Final Fantasy. The depth of their systems led me to focus on designing and implementing gameplay systems. After earning a BUT in Computer Science at the IUT de Maubeuge, I’m now specializing in game programming at Rubika, where I work in C++ with Unreal Engine.",
         sourceCode: "View source code",

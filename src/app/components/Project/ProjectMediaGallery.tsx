@@ -2,9 +2,9 @@
 
 import {useState} from "react";
 import {AnimatePresence, motion, useReducedMotion} from "framer-motion";
-import Image from "next/image";
 import {useLanguage} from "@/contexts/MainProvider";
 import type {Project} from "@/app/components/Project/Project";
+import ProjectMedia from "@/app/components/Project/ProjectMedia";
 
 type Props = {
     title: string
@@ -37,20 +37,21 @@ const ProjectMediaGallery = ({title, mainVideo, gallery}: Props) => {
                 layout
             >
                 <div className="project-media project-gallery-item">
-                    {item.type === "video" ? (
-                        <video autoPlay loop muted playsInline preload="metadata" aria-label={item.alt || title}>
-                            <source src={item.src} />
-                            {content.ui.actions.unsupportedVideo}
-                        </video>
-                    ) : (
-                        <Image
-                            src={item.src}
-                            alt={item.alt || title}
-                            fill
-                            sizes="(max-width: 768px) 33vw, 15vw"
-                            unoptimized={item.type === "gif"}
-                        />
-                    )}
+                    <ProjectMedia
+                        src={item.src}
+                        type={item.type}
+                        alt={item.alt || title}
+                        videoProps={{
+                            autoPlay: true,
+                            loop: true,
+                            muted: true,
+                            playsInline: true,
+                            preload: "metadata",
+                            "aria-label": item.alt || title,
+                        }}
+                        imageProps={{fill: true, sizes: "(max-width: 768px) 33vw, 15vw"}}
+                        unsupportedVideo={content.ui.actions.unsupportedVideo}
+                    />
                 </div>
                 <figcaption className="project-gallery-caption">
                     <span>{item.alt || title}</span>

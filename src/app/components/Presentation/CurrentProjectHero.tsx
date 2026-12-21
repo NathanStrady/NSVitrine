@@ -33,18 +33,14 @@ const CurrentProjectHero = () => {
                     <p className="influence-board-index">01 / 02</p>
                     <h2 id="influence-board-title">{influences.title}</h2>
                     <div className="influence-groups">
-                        <div className="influence-group">
-                            <h3>{influences.tacticalTitle}</h3>
-                            <ul>
-                                {influences.tacticalGames.map((game) => <li key={game}>{game}</li>)}
-                            </ul>
-                        </div>
-                        <div className="influence-group">
-                            <h3>{influences.jrpgTitle}</h3>
-                            <ul>
-                                {influences.jrpgGames.map((game) => <li key={game}>{game}</li>)}
-                            </ul>
-                        </div>
+                        {influences.groups.map((group) => (
+                            <div className="influence-group" key={group.title}>
+                                <h3>{group.title}</h3>
+                                <ul>
+                                    {group.games.map((game) => <li key={game}>{game}</li>)}
+                                </ul>
+                            </div>
+                        ))}
                     </div>
                 </section>
             </Reveal>

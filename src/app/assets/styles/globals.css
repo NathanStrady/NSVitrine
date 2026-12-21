@@ -20,20 +20,6 @@
   --section-blue-3: #e7e2d7;
 }
 
-.dark {
-  --background: #f3f0e7;
-  --foreground: #242a25;
-  --primary: #97432e;
-  --secondary: #49685b;
-  --darkCard: #e9e4d9;
-  --card: #fbf9f2;
-  --muted: #59655d;
-  --line: rgba(42, 50, 43, 0.2);
-  --section-blue-1: #f3f0e7;
-  --section-blue-2: #ede9df;
-  --section-blue-3: #e7e2d7;
-}
-
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 6rem;

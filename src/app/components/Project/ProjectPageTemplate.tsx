@@ -1,9 +1,9 @@
 'use client'
 
-import Image from "next/image";
 import Link from "next/link";
 import Skill from "@/app/components/Skills/Skill";
 import ProjectMediaGallery from "@/app/components/Project/ProjectMediaGallery";
+import ProjectMedia from "@/app/components/Project/ProjectMedia";
 import type {Project} from "@/app/components/Project/Project";
 import {useLanguage} from "@/contexts/MainProvider";
 
@@ -40,20 +40,20 @@ const ProjectPageTemplate = ({project}: Props) => {
                     />
                 ) : coverMedia ? (
                     <div className="project-media simple-project-image">
-                        {coverMediaType === "video" ? (
-                            <video
-                                aria-label={`${project.title} — ${content.ui.mediaPreview.mainVideo}`}
-                                autoPlay={false}
-                                controls
-                                muted
-                                playsInline
-                                preload="metadata"
-                            >
-                                <source src={coverMedia} />
-                            </video>
-                        ) : (
-                            <Image src={coverMedia} alt={project.title} width={1600} height={900} priority />
-                        )}
+                        <ProjectMedia
+                            src={coverMedia}
+                            type={coverMediaType}
+                            alt={project.title}
+                            videoProps={{
+                                "aria-label": `${project.title} — ${content.ui.mediaPreview.mainVideo}`,
+                                autoPlay: false,
+                                controls: true,
+                                muted: true,
+                                playsInline: true,
+                                preload: "metadata",
+                            }}
+                            imageProps={{width: 1600, height: 900, priority: true}}
+                        />
                     </div>
                 ) : (
                     <div className="project-placeholder project-detail-placeholder" role="img" aria-label={`${project.title} — ${content.ui.mediaPreview.noGameplayMedia}`}>

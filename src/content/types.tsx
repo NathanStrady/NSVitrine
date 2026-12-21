@@ -80,10 +80,10 @@ export type Dictionary = {
         heroIntro: string
         influences: {
             title: string
-            tacticalTitle: string
-            tacticalGames: string[]
-            jrpgTitle: string
-            jrpgGames: string[]
+            groups: {
+                title: string
+                games: string[]
+            }[]
         }
         sourceCode: string
         photoAlt: string
