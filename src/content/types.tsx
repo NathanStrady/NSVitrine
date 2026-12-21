@@ -62,7 +62,10 @@ export type Dictionary = {
         }
         projectDetailsCategories: {
             description: string
-            collaborator: string
+            collaborators: string
+            personalContributions: string
+            personalNote: string
+            emptyPrompt: string
             teamSize: (count: number) => string
         }
         mediaPreview: {

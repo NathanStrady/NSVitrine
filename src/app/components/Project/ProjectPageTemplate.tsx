@@ -26,7 +26,7 @@ const ProjectPageTemplate = ({project}: Props) => {
                 </Link>
                 {project.year && <p className="project-year">{project.year}</p>}
                 <h1 className="text-3xl font-bold tracking-tight md:text-5xl">{project.title}</h1>
-                {project.teamSize !== undefined && (
+                {!project.showDetailCategories && project.teamSize !== undefined && (
                     <p className="project-meta">
                         {content.ui.projectDetailsCategories.teamSize(project.teamSize)}
                     </p>
@@ -86,10 +86,21 @@ const ProjectPageTemplate = ({project}: Props) => {
                             <h2>{categories.description}</h2>
                             <p>{project.description}</p>
                         </article>
-                        {project.teamSize !== undefined && <article className="project-detail-category">
-                            <h2>{categories.collaborator}</h2>
-                            <p>{categories.teamSize(project.teamSize)}</p>
-                        </article>}
+                        <article className="project-detail-category">
+                            <h2>{categories.collaborators}</h2>
+                            {project.teamSize !== undefined && <p>{categories.teamSize(project.teamSize)}</p>}
+                            {project.collaborators
+                                ? <p>{project.collaborators}</p>
+                                : <p>{categories.emptyPrompt}</p>}
+                        </article>
+                        <article className="project-detail-category">
+                            <h2>{categories.personalContributions}</h2>
+                            <p>{project.personalContributions || categories.emptyPrompt}</p>
+                        </article>
+                        <article className="project-detail-category">
+                            <h2>{categories.personalNote}</h2>
+                            <p>{project.personalNote || categories.emptyPrompt}</p>
+                        </article>
                     </section>
                 ) : project.description ? (
                     <p className="max-w-3xl text-base leading-7 text-[var(--muted)] md:text-lg">

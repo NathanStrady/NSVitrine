@@ -53,7 +53,10 @@ export const fr: Dictionary = {
         },
         projectDetailsCategories: {
             description: "Description du projet",
-            collaborator: "Collaborateur",
+            collaborators: "Collaborateurs",
+            personalContributions: "Contributions personnelles",
+            personalNote: "Note personnelle",
+            emptyPrompt: "À compléter",
             teamSize: (count) => `${count} ${count > 1 ? "personnes" : "personne"}`,
         },
         mediaPreview: {

@@ -16,6 +16,9 @@ export type Project = {
     sourceUrl?: string;
     year?: number;
     teamSize?: number;
+    collaborators?: string;
+    personalContributions?: string;
+    personalNote?: string;
     showDetailCategories?: boolean;
     mainImage?: string;
     coverMedia?: string;
