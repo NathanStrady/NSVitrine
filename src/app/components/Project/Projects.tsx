@@ -23,7 +23,6 @@ const Projects = () => {
                         <SectionHeader
                             text={content.ui.sections.projectsTitle}
                             highlightText={content.ui.sections.projectsHighlight}
-                            eyebrow={content.ui.sections.eyebrow}
                         />
                         <div className="project-group-heading">
                             <h3>{content.ui.sections.featuredProjects}</h3>

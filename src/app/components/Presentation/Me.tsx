@@ -20,7 +20,6 @@ const Me = () => {
                         <SectionHeader
                             text={content.ui.about}
                             highlightText=""
-                            eyebrow={content.ui.sections.eyebrow}
                         />
                         <div className="grid items-center gap-10 md:grid-cols-[1.2fr_0.8fr] md:gap-16">
                             <div className="order-2 flex flex-col items-center gap-6 text-center md:order-1 md:items-start md:text-left">
@@ -45,17 +44,19 @@ const Me = () => {
                                 </div>
                             </div>
                             <div className="order-1 mx-auto md:order-2">
-                                <div className="relative h-48 w-48 overflow-hidden rounded-full border border-white/10 md:h-56 md:w-56 lg:h-64 lg:w-64">
-                                    <Image
-                                        src="/images/ns_rubika.jpg"
-                                        alt={t.photoAlt}
-                                        width={2015}
-                                        height={2224}
-                                        quality={90}
-                                        priority
-                                        sizes="(max-width: 768px) 192px, (max-width: 1024px) 224px, 256px"
-                                        className="h-full w-full object-cover object-[center_35%]"
-                                    />
+                                <div className="portrait-orbit h-48 w-48 md:h-56 md:w-56 lg:h-64 lg:w-64">
+                                    <div className="relative h-full w-full overflow-hidden rounded-full border border-white/10">
+                                        <Image
+                                            src="/images/ns_rubika.jpg"
+                                            alt={t.photoAlt}
+                                            width={2015}
+                                            height={2224}
+                                            quality={90}
+                                            priority
+                                            sizes="(max-width: 768px) 192px, (max-width: 1024px) 224px, 256px"
+                                            className="h-full w-full object-cover object-[center_35%]"
+                                        />
+                                    </div>
                                 </div>
                             </div>
                         </div>

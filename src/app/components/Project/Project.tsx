@@ -13,6 +13,8 @@ export type Project = {
     mediaType: "video" | "image" | "";
     slug?: string;
     sourceUrl?: string;
+    year?: number;
+    teamSize?: number;
     showDetailCategories?: boolean;
     mainImage?: string;
     coverMedia?: string;
@@ -32,7 +34,7 @@ type ProjectCardProps = Project & {
     variant?: "featured" | "grid"
 }
 
-const ProjectCard = ({title, description, media, mediaType, mainImage, skills, knowMore, variant}: ProjectCardProps) => {
+const ProjectCard = ({title, description, media, mediaType, mainImage, skills, knowMore, year, teamSize, variant}: ProjectCardProps) => {
     const {content} = useLanguage();
     const isSecondary = variant === "grid";
     const mediaContent = media && (
@@ -85,12 +87,19 @@ const ProjectCard = ({title, description, media, mediaType, mainImage, skills, k
             <div className={isSecondary
                 ? "secondary-project-header"
                 : "project-card-header flex flex-col items-start justify-between gap-4 md:flex-row md:items-center"}>
-                <div className="flex items-center gap-3">
-                    <span className="h-2 w-2 bg-primary shadow-[0_0_12px_var(--primary)]" />
-                    {isSecondary ? (
-                        <h3 className="projects-section-title">{title}</h3>
-                    ) : (
-                        <h2 className="projects-section-title">{title}</h2>
+                <div className="flex flex-col items-center gap-1">
+                    {year && <p className="project-year">{year}</p>}
+                    <div className="flex items-center gap-3">
+                        {isSecondary ? (
+                            <h3 className="projects-section-title">{title}</h3>
+                        ) : (
+                            <h2 className="projects-section-title">{title}</h2>
+                        )}
+                    </div>
+                    {!isSecondary && teamSize !== undefined && (
+                        <p className="project-meta">
+                            {content.ui.projectDetailsCategories.teamSize(teamSize)}
+                        </p>
                     )}
                 </div>
             </div>

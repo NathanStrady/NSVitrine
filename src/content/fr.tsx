@@ -19,11 +19,10 @@ export const fr: Dictionary = {
             skipToContent: "Aller au contenu principal",
         },
         sections: {
-            eyebrow: "Portfolio / sélection",
             skillsTitle: "Compétences",
             pathwayTitle: "Parcours",
             academicPath: "Éducation",
-            professionalPath: "Pro",
+            professionalPath: "Professionnel",
             projectsTitle: "Mes projets",
             projectsHighlight: "",
             featuredProjects: "Projets principaux",
@@ -57,6 +56,7 @@ export const fr: Dictionary = {
         projectDetailsCategories: {
             description: "Description du projet",
             collaborator: "Collaborateur",
+            teamSize: (count) => `${count} ${count > 1 ? "personnes" : "personne"}`,
             contributions: "Contributions",
             personalNote: "Remarque perso",
             toComplete: "À compléter",
@@ -73,12 +73,15 @@ export const fr: Dictionary = {
         contentTitle: "Contenu",
     },
     skills: {
-        architecture: "Architecture de Code",
-        systems: "Systèmes",
+        systemArchitecture: "Programmation système et architecture",
+        gameplay3C: "Programmation 3C",
+        debugging: "Débogage",
+        integration: "Intégration d’assets",
         teamwork: "Esprit d'équipe",
         fastLearner: "Apprend Vite",
         autonomy: "Autodidacte",
         curious: "Curieux",
+        flexible: "Flexible",
     },
     projects: {
         descriptions: {

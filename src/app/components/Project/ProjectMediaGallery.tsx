@@ -1,6 +1,7 @@
 'use client'
 
 import {useState} from "react";
+import {AnimatePresence, motion, useReducedMotion} from "framer-motion";
 import Image from "next/image";
 import {useLanguage} from "@/contexts/MainProvider";
 import type {Project} from "@/app/components/Project/Project";
@@ -27,6 +28,8 @@ const visibleItems = <T,>(items: T[], startIndex: number) =>
 const ProjectMediaGallery = ({title, mainVideo, gallery, previewPlaceholder = false}: Props) => {
     const {content} = useLanguage();
     const [activeIndex, setActiveIndex] = useState(0);
+    const prefersReducedMotion = useReducedMotion();
+    const slideTransition = {duration: prefersReducedMotion ? 0 : 0.3, ease: "easeOut" as const};
     const samples: PreviewMedia[] = [
         {type: "image", label: content.ui.mediaPreview.image},
         {type: "video", label: content.ui.mediaPreview.video},
@@ -37,19 +40,35 @@ const ProjectMediaGallery = ({title, mainVideo, gallery, previewPlaceholder = fa
     const itemCount = previewPlaceholder ? samples.length : gallery.length;
     const slides = previewPlaceholder
         ? visibleItems<PreviewMedia>(samples, activeIndex).map(({item, index}) => (
-            <figure className="project-gallery-slide" key={`placeholder-${index}`}>
+            <motion.figure
+                className="project-gallery-slide"
+                key={`placeholder-${index}`}
+                initial={prefersReducedMotion ? false : {opacity: 0, x: 20}}
+                animate={{opacity: 1, x: 0}}
+                exit={prefersReducedMotion ? undefined : {opacity: 0, x: -20}}
+                transition={slideTransition}
+                layout
+            >
                 <div className={`project-gallery-item project-preview-thumbnail project-preview-thumbnail-${index + 1}`}>
                     <span className="project-placeholder-label">{item.label} {String(index + 1).padStart(2, "0")}</span>
                     <span className="project-preview-pixels" aria-hidden="true" />
                     <span className="project-placeholder-index">{content.ui.mediaPreview.placeholder}</span>
                 </div>
-            </figure>
+            </motion.figure>
         ))
         : visibleItems<GalleryMedia>(gallery, activeIndex).map(({item, index}) => (
-            <figure className="project-gallery-slide" key={`${item.src}-${index}`}>
+            <motion.figure
+                className="project-gallery-slide"
+                key={item.src}
+                initial={prefersReducedMotion ? false : {opacity: 0, x: 20}}
+                animate={{opacity: 1, x: 0}}
+                exit={prefersReducedMotion ? undefined : {opacity: 0, x: -20}}
+                transition={slideTransition}
+                layout
+            >
                 <div className="project-media project-gallery-item">
                     {item.type === "video" ? (
-                        <video controls preload="metadata" aria-label={item.alt || title}>
+                        <video autoPlay loop muted playsInline preload="metadata" aria-label={item.alt || title}>
                             <source src={item.src} />
                             {content.ui.actions.unsupportedVideo}
                         </video>
@@ -67,7 +86,7 @@ const ProjectMediaGallery = ({title, mainVideo, gallery, previewPlaceholder = fa
                     <span>{item.alt || title}</span>
                     <span>{index + 1}</span>
                 </figcaption>
-            </figure>
+            </motion.figure>
         ));
 
     const move = (offset: number) => {
@@ -116,7 +135,11 @@ const ProjectMediaGallery = ({title, mainVideo, gallery, previewPlaceholder = fa
                             </div>
                         )}
                     </div>
-                    <div className="project-gallery-track" aria-live="polite">{slides}</div>
+                    <div className="project-gallery-track" aria-live="polite">
+                        <AnimatePresence initial={false} mode="popLayout">
+                            {slides}
+                        </AnimatePresence>
+                    </div>
                 </div>
             )}
         </div>

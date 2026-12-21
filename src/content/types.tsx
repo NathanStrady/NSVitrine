@@ -28,7 +28,6 @@ export type Dictionary = {
             skipToContent: string
         }
         sections: {
-            eyebrow: string
             skillsTitle: string
             pathwayTitle: string
             academicPath: string
@@ -66,6 +65,7 @@ export type Dictionary = {
         projectDetailsCategories: {
             description: string
             collaborator: string
+            teamSize: (count: number) => string
             contributions: string
             personalNote: string
             toComplete: string
@@ -115,12 +115,15 @@ export type Dictionary = {
         }
     },
     skills: {
-        architecture: string
-        systems: string
+        systemArchitecture: string
+        gameplay3C: string
+        debugging: string
+        integration: string
         teamwork: string
         fastLearner: string
         autonomy: string
         curious: string
+        flexible: string
     },
     footer: {
         title: string

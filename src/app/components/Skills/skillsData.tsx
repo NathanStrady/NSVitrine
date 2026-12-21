@@ -14,12 +14,12 @@ export const createSkillsGroupsData = (
     skillsCategory: {
         title: sections.skillsCategory,
         softSkillsTitle: sections.softSkills,
-        softSkills: [skills.teamwork, skills.fastLearner, skills.autonomy, skills.curious],
+        softSkills: [skills.teamwork, skills.fastLearner, skills.autonomy, skills.curious, skills.flexible],
         hardSkillsTitle: sections.hardSkills,
-        hardSkills: [skills.ui, skills.threeC, skills.architecture, skills.systems],
+        hardSkills: [skills.ui, skills.threeC, skills.systemArchitecture, skills.debugging, skills.integration],
     },
     languagesAndFrameworks: {
         title: sections.languagesAndFrameworks,
-        skills: [skills.csharp, skills.cpp, skills.javascript, skills.vue, skills.sql, skills.typescript, skills.nextjs],
+        skills: [skills.csharp, skills.cpp, skills.blueprints, skills.javascript, skills.vue, skills.sql, skills.typescript, skills.nextjs],
     },
 });

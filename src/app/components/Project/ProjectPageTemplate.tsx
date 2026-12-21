@@ -20,11 +20,17 @@ const ProjectPageTemplate = ({project}: Props) => {
 
     return (
         <main className="simple-project-page">
-            <div className="mx-auto flex w-full max-w-5xl flex-col gap-6 px-5 pb-24 pt-32 md:px-10 md:pt-40">
+            <div className="mx-auto flex w-full max-w-[1920px] flex-col gap-6 px-5 pb-24 pt-32 md:px-10 md:pt-40 2xl:px-16">
                 <Link href="/#Projets" className="project-back-link">
                     <span aria-hidden="true">←</span> {content.ui.backToProjects}
                 </Link>
+                {project.year && <p className="project-year">{project.year}</p>}
                 <h1 className="text-3xl font-bold tracking-tight md:text-5xl">{project.title}</h1>
+                {project.teamSize !== undefined && (
+                    <p className="project-meta">
+                        {content.ui.projectDetailsCategories.teamSize(project.teamSize)}
+                    </p>
+                )}
 
                 {project.slug && (project.mainVideo || project.gallery?.length || !coverMedia) ? (
                     <ProjectMediaGallery
@@ -84,7 +90,11 @@ const ProjectPageTemplate = ({project}: Props) => {
                         </article>
                         <article className="project-detail-category">
                             <h2>{categories.collaborator}</h2>
-                            <p>{categories.toComplete}</p>
+                            <p>
+                                {project.teamSize !== undefined
+                                    ? categories.teamSize(project.teamSize)
+                                    : categories.toComplete}
+                            </p>
                         </article>
                         <article className="project-detail-category">
                             <h2>{categories.contributions}</h2>

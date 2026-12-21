@@ -29,7 +29,6 @@ const Parcours = () => {
                         <SectionHeader
                             text={content.ui.sections.pathwayTitle}
                             highlightText=""
-                            eyebrow={content.ui.sections.eyebrow}
                         />
                         <div className="experience-panel">
                             <div className="experience-tabs" role="group" aria-label={content.ui.sections.pathwayTitle}>

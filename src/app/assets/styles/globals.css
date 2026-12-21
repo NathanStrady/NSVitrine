@@ -204,6 +204,32 @@ h3 {
   padding: clamp(1.25rem, 3vw, 2.5rem);
 }
 
+.portrait-orbit {
+  position: relative;
+}
+
+.portrait-orbit::before {
+  position: absolute;
+  inset: -0.55rem;
+  border: 1px solid rgba(120, 202, 255, 0.55);
+  border-radius: 50%;
+  content: "";
+  pointer-events: none;
+}
+
+.portrait-orbit::after {
+  position: absolute;
+  top: 5%;
+  right: 8%;
+  width: 0.7rem;
+  height: 0.7rem;
+  border: 2px solid var(--background);
+  border-radius: 50%;
+  background: var(--secondary);
+  content: "";
+  pointer-events: none;
+}
+
 .section-eyebrow,
 .hero-eyebrow {
   color: var(--primary);
@@ -492,9 +518,11 @@ h3 {
 .project-primary-media {
   grid-area: art;
   display: flex;
+  width: 100%;
   min-width: 0;
   flex-direction: column;
   gap: 0.75rem;
+  margin-inline: auto;
 }
 
 .project-primary-video video {
@@ -803,6 +831,7 @@ h3 {
 .experience-tabs {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 0.65rem;
   margin-bottom: 1.5rem;
 }
@@ -978,6 +1007,12 @@ h3 {
   min-width: 0;
 }
 
+.portfolio-skill-item-text-only {
+  justify-content: flex-start;
+  color: var(--foreground);
+  font-weight: 500;
+}
+
 .portfolio-skill-icon {
   width: 1.9rem;
   height: 1.9rem;
@@ -1011,6 +1046,22 @@ h3 {
 
 .featured-project-card .project-card-header > div {
   justify-content: center;
+}
+
+.project-meta {
+  display: flex;
+  justify-content: center;
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.project-year {
+  color: var(--primary);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-align: center;
 }
 
 .secondary-project-header > div {

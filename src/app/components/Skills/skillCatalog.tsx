@@ -4,15 +4,18 @@ import type { Dictionary } from "@/content";
 export const createSkills = (t: Dictionary["skills"]) => ({
     csharp: { icon: "/icons/csharp-icon.svg", name: "C#" },
     cpp: { icon: "/icons/cpp-icon.png", name: "C++" },
-    ui: { icon: "/icons/ui-icon.svg", name: "UI" },
-    threeC: { icon: "/icons/gamepad.svg", name: "3C" },
-    architecture: { icon: "/icons/architecture.svg", name: t.architecture },
-    systems: { icon: "/icons/gear.svg", name: t.systems },
+    ui: { name: "UI" },
+    blueprints: { name: "Blueprints" },
+    threeC: { icon: "/icons/gamepad.svg", name: t.gameplay3C },
+    systemArchitecture: { icon: "/icons/architecture.svg", name: t.systemArchitecture },
+    debugging: { name: t.debugging },
+    integration: { name: t.integration },
 
     teamwork: { icon: "/icons/teamwork-icon.svg", name: t.teamwork },
     fastLearner: { icon: "/icons/fast-learner-icon.png", name: t.fastLearner },
     autonomy: { icon: "/icons/autonomy-icon.png", name: t.autonomy },
     curious: { icon: "/icons/curious.png", name: t.curious },
+    flexible: { name: t.flexible },
 
     unity: { icon: "/icons/unity-icon.svg", name: "Unity" },
     unreal: { icon: "/icons/unreal-engine-icon.svg", name: "Unreal Engine" },
