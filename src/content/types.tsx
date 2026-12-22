@@ -71,6 +71,10 @@ export type Dictionary = {
         mediaPreview: {
             mainVideo: string
             noGameplayMedia: string
+            image: string
+            video: string
+            gif: string
+            placeholder: string
         }
         controlsRecommended: string
         controlsTitle: string

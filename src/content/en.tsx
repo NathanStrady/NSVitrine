@@ -62,6 +62,10 @@ export const en: Dictionary = {
         mediaPreview: {
             mainVideo: "Main video",
             noGameplayMedia: "No gameplay capture linked",
+            image: "Image",
+            video: "Video",
+            gif: "GIF",
+            placeholder: "Replace with media",
         },
         controlsRecommended: "Controller recommended",
         controlsTitle: "Controls",

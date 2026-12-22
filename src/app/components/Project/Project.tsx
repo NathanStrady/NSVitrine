@@ -1,7 +1,6 @@
 "use client"
 
 import React from "react"
-import Image from "next/image";
 import Link from "next/link";
 import Skill, { SkillProps } from "@/app/components/Skills/Skill";
 import ProjectMedia, {type ProjectMediaType} from "@/app/components/Project/ProjectMedia";
@@ -22,7 +21,7 @@ export type Project = {
     showDetailCategories?: boolean;
     mainImage?: string;
     coverMedia?: string;
-    coverMediaType?: "video" | "image";
+    coverMediaType?: "video" | "image" | "gif";
     category?: "gameDevelopment" | "other";
     mainVideo?: string;
     gallery?: Array<{
@@ -38,11 +37,38 @@ type ProjectCardProps = Project & {
     variant?: "featured" | "grid"
 }
 
-const ProjectCard = ({title, description, media, mediaType, mainImage, skills, knowMore, year, teamSize, variant}: ProjectCardProps) => {
+const ProjectCard = ({
+    title,
+    description,
+    media,
+    mediaType,
+    mainImage,
+    coverMedia,
+    coverMediaType,
+    mainVideo,
+    skills,
+    knowMore,
+    year,
+    teamSize,
+    variant,
+}: ProjectCardProps) => {
     const {content} = useLanguage();
     const isSecondary = variant === "grid";
     const renderedSkills = skills.map((skill) => <Skill key={skill.name} {...skill} />);
-    const mediaContent = media && (
+    const backgroundMedia = mainVideo
+        ? {src: mainVideo, type: "video" as const}
+        : media && mediaType === "video"
+            ? {src: media, type: "video" as const}
+            : coverMedia && coverMediaType === "video"
+                ? {src: coverMedia, type: "video" as const}
+                : mainImage
+                    ? {src: mainImage, type: "image" as const}
+                    : media && (mediaType === "image" || mediaType === "gif")
+                        ? {src: media, type: mediaType}
+                        : coverMedia && (coverMediaType === "image" || coverMediaType === "gif")
+                            ? {src: coverMedia, type: coverMediaType}
+                            : undefined;
+    const mediaContent = isSecondary && media && (
         <div className={`project-media${isSecondary ? " secondary-project-media" : ""}`}>
             <ProjectMedia
                 src={media}
@@ -63,11 +89,34 @@ const ProjectCard = ({title, description, media, mediaType, mainImage, skills, k
         </div>
     );
 
-    return (
-        <article className={isSecondary
-            ? "secondary-project-grid-item"
-            : "project-card card featured-project-card w-full p-5 md:p-7"}>
-            {!isSecondary && (
+    if (!isSecondary) {
+        const featuredCard = (
+            <article className="project-card card featured-project-card">
+                <div className="featured-project-background" aria-hidden="true">
+                    {backgroundMedia && (
+                        <ProjectMedia
+                            src={backgroundMedia.src}
+                            type={backgroundMedia.type}
+                            alt=""
+                            videoProps={{
+                                autoPlay: true,
+                                loop: true,
+                                muted: true,
+                                playsInline: true,
+                                preload: "metadata",
+                                tabIndex: -1,
+                            }}
+                            imageProps={{fill: true, sizes: "(max-width: 639px) 100vw, (max-width: 1099px) 50vw, 33vw"}}
+                            unsupportedVideo={content.ui.actions.unsupportedVideo}
+                        />
+                    )}
+                    <div className="featured-project-overlay" />
+                </div>
+
+                <div className="featured-project-skills">
+                    {renderedSkills}
+                </div>
+
                 <div className="project-card-header featured-project-heading">
                     <div className="flex flex-col items-start gap-1">
                         {year && <p className="project-year">{year}</p>}
@@ -79,60 +128,44 @@ const ProjectCard = ({title, description, media, mediaType, mainImage, skills, k
                         )}
                     </div>
                 </div>
-            )}
+            </article>
+        );
 
-            {variant === "featured" && (
-                mainImage ? (
-                    <div className="project-card-main-image">
-                        <Image src={mainImage} alt={title} fill sizes="(max-width: 768px) 100vw, 45vw" />
-                    </div>
-                ) : (
-                    <div className="project-placeholder" role="img" aria-label={`${title} — ${content.ui.mediaPreview.noGameplayMedia}`}>
-                        <span className="project-placeholder-label">{content.ui.mediaPreview.noGameplayMedia}</span>
-                        <span className="project-pixel-mark" aria-hidden="true" />
-                    </div>
-                )
-            )}
+        return knowMore ? (
+            <Link
+                href={knowMore}
+                className="featured-project-card-link"
+                aria-label={title}
+            >
+                {featuredCard}
+            </Link>
+        ) : featuredCard;
+    }
 
-            {!isSecondary && mediaContent}
-
-            {isSecondary && <div className="secondary-project-header">
+    return (
+        <article className="secondary-project-grid-item">
+            <div className="secondary-project-header">
                 <div className="flex flex-col items-center gap-1">
                     {year && <p className="project-year">{year}</p>}
                     <div className="flex items-center gap-3">
                         <h3 className="projects-section-title">{title}</h3>
                     </div>
                 </div>
-            </div>}
+            </div>
 
-            {isSecondary && mediaContent}
+            {mediaContent}
 
-            {isSecondary && (
-                <div className="secondary-project-skills flex flex-wrap gap-2">
-                    {renderedSkills}
-                </div>
-            )}
+            <div className="secondary-project-skills flex flex-wrap gap-2">
+                {renderedSkills}
+            </div>
 
-            {!isSecondary && (
-                <div className="featured-project-skills">
-                    {renderedSkills}
-                </div>
-            )}
-
-            {(description || (!isSecondary && knowMore)) && <div className={`project-description space-y-2${isSecondary ? " secondary-project-description" : ""}`}>
-                {description && (
+            {description && (
+                <div className="project-description space-y-2 secondary-project-description">
                     <div className="whitespace-pre-line text-sm leading-7 text-[var(--muted)] md:text-base">
                         {description}
                     </div>
-                )}
-                {!isSecondary && knowMore && (
-                    <div className="flex flex-wrap justify-center gap-3 pt-2">
-                        <Link href={knowMore} className="infos-button flex items-center gap-2.5 p-2.5 font-normal">
-                            {content.ui.actions.moreInfo} <span aria-hidden="true">↗</span>
-                        </Link>
-                    </div>
-                )}
-            </div>}
+                </div>
+            )}
         </article>
     )
 }

@@ -1,11 +1,11 @@
 import Image, {type ImageProps} from "next/image";
 import type {ReactNode, VideoHTMLAttributes} from "react";
 
-export type ProjectMediaType = "video" | "image" | "";
+export type ProjectMediaType = "video" | "image" | "gif" | "";
 
 type Props = {
     src: string
-    type: ProjectMediaType | "gif"
+    type: ProjectMediaType
     alt: string
     videoProps?: VideoHTMLAttributes<HTMLVideoElement>
     imageProps?: Omit<ImageProps, "src" | "alt">

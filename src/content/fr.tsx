@@ -62,6 +62,10 @@ export const fr: Dictionary = {
         mediaPreview: {
             mainVideo: "Vidéo principale",
             noGameplayMedia: "Aucun extrait de gameplay lié",
+            image: "Image",
+            video: "Vidéo",
+            gif: "GIF",
+            placeholder: "Aperçu à remplacer",
         },
         controlsRecommended: "Manette conseillée",
         controlsTitle: "Commandes",

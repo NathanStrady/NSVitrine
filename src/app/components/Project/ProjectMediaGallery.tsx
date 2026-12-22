@@ -10,9 +10,13 @@ type Props = {
     title: string
     mainVideo?: string
     gallery: NonNullable<Project["gallery"]>
+    previewPlaceholder?: boolean
 }
 
 type GalleryMedia = NonNullable<Project["gallery"]>[number]
+type PreviewMediaType = "image" | "video" | "gif"
+
+const previewMediaTypes: PreviewMediaType[] = ["image", "video", "gif", "image", "video"];
 
 const visibleItems = <T,>(items: T[], startIndex: number) =>
     Array.from({length: Math.min(3, items.length)}, (_, offset) => {
@@ -20,45 +24,76 @@ const visibleItems = <T,>(items: T[], startIndex: number) =>
         return {item: items[index], index};
     });
 
-const ProjectMediaGallery = ({title, mainVideo, gallery}: Props) => {
+const ProjectMediaGallery = ({title, mainVideo, gallery, previewPlaceholder = false}: Props) => {
     const {content} = useLanguage();
     const [activeIndex, setActiveIndex] = useState(0);
     const prefersReducedMotion = useReducedMotion();
     const slideTransition = {duration: prefersReducedMotion ? 0 : 0.3, ease: "easeOut" as const};
-    const itemCount = gallery.length;
-    const slides = visibleItems<GalleryMedia>(gallery, activeIndex).map(({item, index}) => (
+    const showPreviewPlaceholder = previewPlaceholder && !mainVideo && gallery.length === 0;
+    const itemCount = showPreviewPlaceholder ? previewMediaTypes.length : gallery.length;
+    const visibleGallery = showPreviewPlaceholder
+        ? visibleItems(previewMediaTypes, activeIndex).map(({item, index}) => ({
+            kind: "preview" as const,
+            type: item,
+            index,
+        }))
+        : visibleItems<GalleryMedia>(gallery, activeIndex).map(({item, index}) => ({
+            kind: "media" as const,
+            media: item,
+            index,
+        }));
+    const slides = visibleGallery.map((item) => {
+        const typeLabel = item.kind === "preview" ? content.ui.mediaPreview[item.type] : undefined;
+        const alt = item.kind === "preview"
+            ? `${typeLabel} — ${content.ui.mediaPreview.placeholder}`
+            : item.media.alt || title;
+        const key = item.kind === "preview" ? `${item.type}-${item.index}` : item.media.src;
+
+        return (
             <motion.figure
                 className="project-gallery-slide"
-                key={item.src}
+                key={key}
                 initial={prefersReducedMotion ? false : {opacity: 0, x: 20}}
                 animate={{opacity: 1, x: 0}}
                 exit={prefersReducedMotion ? undefined : {opacity: 0, x: -20}}
                 transition={slideTransition}
                 layout
             >
-                <div className="project-media project-gallery-item">
-                    <ProjectMedia
-                        src={item.src}
-                        type={item.type}
-                        alt={item.alt || title}
-                        videoProps={{
-                            autoPlay: true,
-                            loop: true,
-                            muted: true,
-                            playsInline: true,
-                            preload: "metadata",
-                            "aria-label": item.alt || title,
-                        }}
-                        imageProps={{fill: true, sizes: "(max-width: 768px) 33vw, 15vw"}}
-                        unsupportedVideo={content.ui.actions.unsupportedVideo}
-                    />
-                </div>
+                {item.kind === "preview" ? (
+                    <div
+                        className={`project-preview-thumbnail project-preview-thumbnail-${(item.index % 3) + 1}`}
+                        role="img"
+                        aria-label={alt}
+                    >
+                        <span>{typeLabel}</span>
+                        <span>{content.ui.mediaPreview.placeholder}</span>
+                    </div>
+                ) : (
+                    <div className="project-media project-gallery-item">
+                        <ProjectMedia
+                            src={item.media.src}
+                            type={item.media.type}
+                            alt={item.media.alt || title}
+                            videoProps={{
+                                autoPlay: true,
+                                loop: true,
+                                muted: true,
+                                playsInline: true,
+                                preload: "metadata",
+                                "aria-label": item.media.alt || title,
+                            }}
+                            imageProps={{fill: true, sizes: "(max-width: 768px) 33vw, 15vw"}}
+                            unsupportedVideo={content.ui.actions.unsupportedVideo}
+                        />
+                    </div>
+                )}
                 <figcaption className="project-gallery-caption">
-                    <span>{item.alt || title}</span>
-                    <span>{index + 1}</span>
+                    <span>{item.kind === "preview" ? typeLabel : item.media.alt || title}</span>
+                    <span>{item.index + 1}</span>
                 </figcaption>
             </motion.figure>
-        ));
+        );
+    });
 
     const move = (offset: number) => {
         setActiveIndex((current) => (current + offset + itemCount) % itemCount);
@@ -66,7 +101,17 @@ const ProjectMediaGallery = ({title, mainVideo, gallery}: Props) => {
 
     return (
         <div className="project-primary-media">
-            {mainVideo ? (
+            {showPreviewPlaceholder ? (
+                <div
+                    className="project-preview-main relative"
+                    role="img"
+                    aria-label={`${title} — ${content.ui.mediaPreview.mainVideo} — ${content.ui.mediaPreview.placeholder}`}
+                >
+                    <span className="project-placeholder-label">{content.ui.mediaPreview.mainVideo}</span>
+                    <span className="project-preview-play" aria-hidden="true" />
+                    <span className="project-placeholder-index">{content.ui.mediaPreview.placeholder}</span>
+                </div>
+            ) : mainVideo ? (
                 <div className="project-media project-primary-video">
                     <video controls preload="metadata">
                         <source src={mainVideo} />

@@ -15,8 +15,9 @@ const ProjectPageTemplate = ({project}: Props) => {
     const {content} = useLanguage();
     const coverMedia = project.coverMedia ?? project.media;
     const coverMediaType = project.coverMediaType ?? project.mediaType;
+    const hasPrimaryMedia = Boolean(project.mainVideo || project.gallery?.length);
     const shouldShowMediaGallery = Boolean(
-        project.showDetailCategories || project.mainVideo || project.gallery?.length,
+        project.showDetailCategories || hasPrimaryMedia,
     );
     const categories = content.ui.projectDetailsCategories;
 
@@ -39,6 +40,7 @@ const ProjectPageTemplate = ({project}: Props) => {
                         title={project.title}
                         mainVideo={project.mainVideo}
                         gallery={project.gallery ?? []}
+                        previewPlaceholder={Boolean(project.showDetailCategories && !hasPrimaryMedia)}
                     />
                 ) : coverMedia ? (
                     <div className="project-media simple-project-image">
