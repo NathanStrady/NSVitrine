@@ -2081,3 +2081,15 @@ body {
   border-color: rgba(41, 40, 32, 0.12);
   box-shadow: 0 0.35rem 1.5rem rgba(41, 40, 32, 0.12);
 }
+.site-nav.site-nav-over-dark-section {
+  --foreground: #fffefa;
+  --primary: #e0b94f;
+  --muted: rgba(255, 254, 250, 0.78);
+  --line: rgba(255, 254, 250, 0.24);
+  color: var(--foreground);
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
