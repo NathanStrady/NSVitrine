@@ -12,7 +12,7 @@ const Skills = () => {
     const skillsGroupsData = createSkillsGroupsData(skills, content.ui.sections);
 
     return (
-        <div id="CompÃƒÂ©tences" className="flex flex-col gap-5">
+        <div id="Skills" className="flex flex-col gap-5">
             <div className="skills-reference-layout">
                 <SkillsGroups
                     title={skillsGroupsData.skillsCategory.title}
