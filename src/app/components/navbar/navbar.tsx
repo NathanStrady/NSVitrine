@@ -16,7 +16,6 @@ export const Navbar = () => {
     const navItems = useMemo(() => [
         { name: content.ui.navigation.home, id: "Home" },
         { name: content.ui.navigation.projects, id: "Projets" },
-        { name: content.ui.navigation.pathway, id: "Parcours" },
         { name: content.ui.navigation.about, id: "About" },
     ], [content.ui.navigation]);
     const toggleLanguage = () => {
@@ -51,7 +50,7 @@ export const Navbar = () => {
     useEffect(() => {
         if (window.location.pathname !== "/") return;
 
-        const sectionIds = ["Home", "Projets", "Parcours", "About"];
+        const sectionIds = ["Home", "Projets", "About"];
         let frame: number | null = null;
 
         const updateActiveSection = () => {
