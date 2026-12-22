@@ -1104,23 +1104,24 @@ h3 {
 }
 
 .project-detail-categories {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
 }
 
 .project-detail-category {
-  border: 1px solid var(--line);
-  border-radius: 0.8rem;
-  padding: 1.25rem;
-  background: rgba(255, 255, 255, 0.025);
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  background: transparent;
 }
 
 .project-detail-category h2 {
-  margin-bottom: 0.6rem;
+  margin-bottom: 0.75rem;
   color: var(--foreground);
-  font-size: 1rem;
+  font-size: clamp(1.375rem, 2.2vw, 1.75rem);
   font-weight: 700;
+  line-height: 1.2;
 }
 
 .project-detail-category p {
@@ -1672,8 +1673,7 @@ h3,
 }
 
 .experience-card,
-.secondary-project-grid-item,
-.project-detail-category {
+.secondary-project-grid-item {
   border-radius: 0.2rem;
   background: var(--card);
 }
@@ -1709,10 +1709,6 @@ h3,
 
 .project-back-link:hover {
   color: var(--primary);
-}
-
-.project-detail-category {
-  border-radius: 0.2rem;
 }
 
 .project-gallery-arrow,
