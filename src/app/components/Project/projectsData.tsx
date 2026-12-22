@@ -12,7 +12,7 @@ export const createProjectsData = (t: Dictionary["projects"], skills: Skills) =>
             media: "",
             mediaType: "",
             mainImage: "/images/chasseur-aurore-card.jpg",
-            mainVideo: "/videos/ChasseurAurore/CA_Proto.mp4",
+            mainVideo: "/videos/ChasseurAurore/CA_Proto_2.mp4",
             gallery: [],
             slug: "le-chasseur-d-aurore",
             sourceUrl: "https://github.com/NathanStrady/ChasseurAurore_SourceCode",
