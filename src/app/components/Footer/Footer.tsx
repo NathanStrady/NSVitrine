@@ -5,8 +5,6 @@ import Image from "next/image";
 import {contact} from "./contactMe"
 import {useLanguage} from "@/contexts/MainProvider";
 
-const PHONE_DISPLAY = "06 16 37 62 30"
-const PHONE_HREF = "tel:+33616376230"
 const EMAIL = "nathan.strady.tra@gmail.com"
 
 const Footer = () => {
@@ -26,10 +24,6 @@ const Footer = () => {
 
                 <div className="footer-inline-content">
                     <section className="footer-contact-list" aria-label={t.title}>
-                        <a href={PHONE_HREF} className="footer-contact-link">
-                            <span className="footer-subtitle">{t.phone}</span>
-                            <span>{PHONE_DISPLAY}</span>
-                        </a>
                         <a href={`mailto:${EMAIL}`} className="footer-contact-link">
                             <span className="footer-subtitle">{t.email}</span>
                             <span className="break-all">{EMAIL}</span>
