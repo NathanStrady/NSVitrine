@@ -65,7 +65,7 @@ const ProjectCard = ({
         const observer = new IntersectionObserver(([entry]) => {
             setMediaVisible(entry.isIntersecting);
             if (!entry.isIntersecting) videoRef.current?.pause();
-        }, {rootMargin: "120px"});
+        }, {rootMargin: "0px"});
         observer.observe(element);
         return () => observer.disconnect();
     }, []);
