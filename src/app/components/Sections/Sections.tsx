@@ -10,8 +10,8 @@ const Sections = () => {
             <CurrentProjectHero />
             <div className="mx-auto flex w-full max-w-[1920px] flex-col px-5 md:px-10 2xl:px-16">
                 <ProjectIntro />
-                <Parcours />
                 <Me />
+                <Parcours />
             </div>
         </main>
     )
