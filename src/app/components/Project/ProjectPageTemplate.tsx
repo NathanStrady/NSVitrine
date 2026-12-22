@@ -84,10 +84,10 @@ const ProjectPageTemplate = ({project}: Props) => {
 
                 {project.showDetailCategories ? (
                     <section className="project-detail-categories" aria-label={content.ui.contentTitle}>
-                        <article className="project-detail-category">
+                        {(project.teamSize !== undefined || project.collaborators) && <article className="project-detail-category">
                             <h2>{categories.description}</h2>
                             <p>{project.description}</p>
-                        </article>
+                        </article>}
                         <article className="project-detail-category">
                             <h2>{categories.collaborators}</h2>
                             {project.teamSize !== undefined && <p>{categories.teamSize(project.teamSize)}</p>}

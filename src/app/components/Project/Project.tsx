@@ -9,6 +9,7 @@ import {useReducedMotion} from "framer-motion";
 
 export type Project = {
     title: string;
+    featured?: boolean;
     description: string;
     media: string;
     mediaType: ProjectMediaType;
@@ -40,6 +41,7 @@ type ProjectCardProps = Project & {
 
 const ProjectCard = ({
     title,
+    featured,
     description,
     media,
     mediaType,
@@ -54,12 +56,16 @@ const ProjectCard = ({
     variant,
 }: ProjectCardProps) => {
     const mediaRef = useRef<HTMLDivElement>(null);
+    const videoRef = useRef<HTMLVideoElement>(null);
     const [mediaVisible, setMediaVisible] = useState(false);
     const prefersReducedMotion = useReducedMotion();
     useEffect(() => {
         const element = mediaRef.current;
         if (!element || !("IntersectionObserver" in window)) { setMediaVisible(true); return; }
-        const observer = new IntersectionObserver(([entry]) => setMediaVisible(entry.isIntersecting), {rootMargin: "120px"});
+        const observer = new IntersectionObserver(([entry]) => {
+            setMediaVisible(entry.isIntersecting);
+            if (!entry.isIntersecting) videoRef.current?.pause();
+        }, {rootMargin: "120px"});
         observer.observe(element);
         return () => observer.disconnect();
     }, []);
@@ -102,14 +108,15 @@ const ProjectCard = ({
 
     if (!isSecondary) {
         const featuredCard = (
-            <article className="project-card card featured-project-card">
+            <article className={`project-card card featured-project-card${featured ? " is-flagship" : ""}`}>
                 <div className="featured-project-background" ref={mediaRef} aria-hidden="true">
-                    {backgroundMedia && !(prefersReducedMotion && backgroundMedia.type === "video") && (
+                    {backgroundMedia && ((prefersReducedMotion && backgroundMedia.type === "video") ? mainImage && <ProjectMedia src={mainImage} type="image" alt="" imageProps={{fill: true, sizes: "100vw"}} /> : (
                         <ProjectMedia
                             src={backgroundMedia.src}
                             type={backgroundMedia.type}
                             alt=""
                             videoProps={{
+                                ref: videoRef,
                                 autoPlay: mediaVisible && !prefersReducedMotion,
                                 loop: true,
                                 muted: true,
@@ -120,13 +127,15 @@ const ProjectCard = ({
                             imageProps={{fill: true, sizes: "(max-width: 639px) 100vw, (max-width: 1099px) 50vw, 33vw"}}
                             unsupportedVideo={content.ui.actions.unsupportedVideo}
                         />
-                    )}
+                    ))}
                     <div className="featured-project-overlay" />
                 </div>
 
                 <div className="featured-project-skills">
                     {renderedSkills}
                 </div>
+
+                {description && <p className="featured-project-description">{description}</p>}
 
                 <div className="project-card-header featured-project-heading">
                     <div className="flex flex-col items-start gap-1">

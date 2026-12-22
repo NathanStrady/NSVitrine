@@ -84,7 +84,7 @@ export const fr: Dictionary = {
     },
     projects: {
         descriptions: {
-            chasseurAurore: "Projet de jeu vidéo développé sous Unreal Engine en C++, avec Perforce pour la gestion de version.",
+            chasseurAurore: "Un train cherche à fuir une nuit dangereuse remplie de monstres jusqu'à l'aurore.",
             neuromancer: "Prototype de jeu vidéo développé sous Unreal Engine en C++, avec Perforce pour la gestion de version.",
             fenrir: "Prototype de jeu vidéo développé sous Unreal Engine en C++.",
             projectSky: "Jeu de plateforme 2D réalisé sous Unity, axé sur la physique et la fluidité des déplacements.",
