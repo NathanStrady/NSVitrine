@@ -1874,15 +1874,12 @@ a {
   .project-featured-list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .featured-project-card.is-flagship { min-height: 36rem; }
 }
 
 @media (min-width: 1100px) {
   .project-featured-list {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
-  .featured-project-card-link:has(.is-flagship) { grid-column: span 2; }
-  .featured-project-card.is-flagship { min-height: 38rem; }
 }
 
 .featured-project-description { position: relative; z-index: 2; max-width: 42rem; color: rgba(255,255,255,.86); line-height: 1.6; }
@@ -2062,4 +2059,25 @@ body {
   .hero-identity {
     padding-top: 3rem;
   }
+}
+/* Warm gold navigation ties the folio together while keeping its content neutral. */
+.site-nav,
+.site-nav.site-nav-over-dark-section,
+.site-nav-menu {
+  --foreground: #292820;
+  --primary: #5b4310;
+  --secondary: #43350f;
+  --muted: #43350f;
+  --line: rgba(41, 40, 32, 0.22);
+  color: var(--foreground);
+  background: #d7ad4c;
+}
+
+.site-nav {
+  box-shadow: 0 0.35rem 1.5rem rgba(41, 40, 32, 0.12);
+}
+
+.site-nav.site-nav-over-dark-section {
+  border-color: rgba(41, 40, 32, 0.12);
+  box-shadow: 0 0.35rem 1.5rem rgba(41, 40, 32, 0.12);
 }

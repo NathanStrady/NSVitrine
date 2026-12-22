@@ -8,7 +8,6 @@ export const createProjectsData = (t: Dictionary["projects"], skills: Skills) =>
     featured: [
         {
             title: "Le Chasseur d'Aurore",
-            featured: true,
             description: t.descriptions.chasseurAurore,
             media: "",
             mediaType: "",

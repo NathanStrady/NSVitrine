@@ -9,7 +9,6 @@ import {useReducedMotion} from "framer-motion";
 
 export type Project = {
     title: string;
-    featured?: boolean;
     description: string;
     media: string;
     mediaType: ProjectMediaType;
@@ -41,7 +40,6 @@ type ProjectCardProps = Project & {
 
 const ProjectCard = ({
     title,
-    featured,
     description,
     media,
     mediaType,
@@ -108,7 +106,7 @@ const ProjectCard = ({
 
     if (!isSecondary) {
         const featuredCard = (
-            <article className={`project-card card featured-project-card${featured ? " is-flagship" : ""}`}>
+            <article className="project-card card featured-project-card">
                 <div className="featured-project-background" ref={mediaRef} aria-hidden="true">
                     {backgroundMedia && ((prefersReducedMotion && backgroundMedia.type === "video") ? mainImage && <ProjectMedia src={mainImage} type="image" alt="" imageProps={{fill: true, sizes: "100vw"}} /> : (
                         <ProjectMedia
