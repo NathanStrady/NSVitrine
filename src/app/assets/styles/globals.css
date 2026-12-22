@@ -1900,3 +1900,161 @@ a {
     scroll-behavior: auto;
   }
 }
+
+/* Portfolio direction: neutral editorial surfaces with one aurora-gold accent. */
+:root {
+  --font-display: Georgia, 'Times New Roman', serif;
+  --background: #f7f6f1;
+  --foreground: #292820;
+  --primary: #765a16;
+  --secondary: #68665d;
+  --darkCard: #ebe9e1;
+  --card: #fffefa;
+  --muted: #65635b;
+  --line: #dedbd1;
+  --section-blue-1: #f7f6f1;
+  --section-blue-2: #efeee8;
+  --section-blue-3: #f7f6f1;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Georgia, 'Times New Roman', serif;
+}
+
+.section-backdrop {
+  --background: #f7f6f1;
+  --foreground: #292820;
+  --primary: #765a16;
+  --secondary: #68665d;
+  --card: #fffefa;
+  --muted: #65635b;
+  --line: #dedbd1;
+}
+
+.section-backdrop-tone-1::before,
+.section-backdrop-tone-3::before {
+  background-color: #f7f6f1;
+}
+
+.section-backdrop-tone-2::before {
+  background-color: #efeee8;
+}
+
+.site-nav {
+  --foreground: #292820;
+  --primary: #765a16;
+  --secondary: #68665d;
+  --muted: #65635b;
+  --line: #dedbd1;
+  color: var(--foreground);
+  background: rgba(247, 246, 241, 0.94);
+  box-shadow: 0 0.35rem 1.5rem rgba(41, 40, 32, 0.07);
+}
+
+.site-nav.site-nav-over-dark-section {
+  --foreground: #fffefa;
+  --primary: #e0b94f;
+  --muted: rgba(255, 254, 250, 0.78);
+  --line: rgba(255, 254, 250, 0.24);
+}
+
+.site-nav-menu {
+  --foreground: #292820;
+  --primary: #765a16;
+  --muted: #65635b;
+  --line: #dedbd1;
+  color: var(--foreground);
+  background: #f7f6f1;
+}
+
+.language-toggle {
+  border-color: var(--line);
+  color: var(--foreground);
+  background: transparent;
+}
+
+.language-toggle:hover {
+  border-color: var(--primary);
+  background: rgba(118, 90, 22, 0.08);
+}
+
+.current-project-hero {
+  justify-content: flex-start;
+  min-height: min(100svh, 58rem);
+  border-bottom-color: rgba(224, 185, 79, 0.42);
+  background: #1c1b17;
+}
+
+.gameplay-video-overlay {
+  background: linear-gradient(90deg, rgba(20, 19, 16, 0.76), rgba(20, 19, 16, 0.25) 74%), linear-gradient(0deg, rgba(20, 19, 16, 0.32), transparent 58%);
+}
+
+.hero-identity {
+  width: min(100%, 74rem);
+  margin-inline: auto;
+  text-align: left;
+}
+
+.hero-greeting {
+  color: #e0b94f;
+  font-size: clamp(0.9rem, 1.2vw, 1.1rem);
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-shadow: none;
+}
+
+.current-project-hero h1 {
+  max-width: 13ch;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(3.2rem, 10vw, 8rem);
+  font-weight: 500;
+  letter-spacing: -0.065em;
+  line-height: 0.92;
+  text-shadow: none;
+}
+
+.hero-role {
+  max-width: 34rem;
+  margin: 1.4rem 0 0;
+  color: rgba(255, 254, 250, 0.88);
+  font-size: clamp(1rem, 2vw, 1.4rem);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  text-shadow: none;
+}
+
+.section-eyebrow,
+.hero-eyebrow {
+  color: var(--primary);
+}
+
+.section-heading h1,
+.section-heading h2,
+.section-heading h3 {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-weight: 500;
+}
+
+.infos-button {
+  border-color: var(--foreground);
+  color: var(--background);
+  background: var(--foreground);
+}
+
+.infos-button:hover {
+  border-color: var(--primary);
+  background: var(--primary);
+}
+
+@media (max-width: 639px) {
+  .current-project-hero {
+    min-height: 82svh;
+  }
+
+  .hero-identity {
+    padding-top: 3rem;
+  }
+}
