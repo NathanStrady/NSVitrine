@@ -1,5 +1,5 @@
 import Image, {type ImageProps} from "next/image";
-import type {ReactNode, VideoHTMLAttributes} from "react";
+import type {ReactNode, Ref, VideoHTMLAttributes} from "react";
 
 export type ProjectMediaType = "video" | "image" | "gif" | "";
 
@@ -10,11 +10,12 @@ type Props = {
     videoProps?: VideoHTMLAttributes<HTMLVideoElement>
     imageProps?: Omit<ImageProps, "src" | "alt">
     unsupportedVideo?: ReactNode
+    videoRef?: Ref<HTMLVideoElement>
 }
 
-const ProjectMedia = ({src, type, alt, videoProps, imageProps, unsupportedVideo}: Props) => (
+const ProjectMedia = ({src, type, alt, videoProps, imageProps, unsupportedVideo, videoRef}: Props) => (
     type === "video" ? (
-        <video {...videoProps}>
+        <video {...videoProps} ref={videoRef}>
             <source src={src} />
             {unsupportedVideo}
         </video>
