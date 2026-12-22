@@ -2093,3 +2093,18 @@ body {
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
 }
+/* Shared gold treatment for primary headings. */
+.section-heading h1,
+.section-heading h2,
+.section-heading h3,
+.projects-section-title,
+.simple-project-page h1,
+.site-footer h2 {
+  color: #765a16;
+}
+
+.current-project-hero h1,
+.other-projects-hero .section-heading h1,
+.featured-project-card .projects-section-title {
+  color: #e0b94f;
+}
