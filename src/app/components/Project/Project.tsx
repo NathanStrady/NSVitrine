@@ -116,6 +116,7 @@ const ProjectCard = ({
                             alt=""
                             videoProps={{
                                 autoPlay: mediaVisible && !prefersReducedMotion,
+                                poster: mainImage || undefined,
                                 loop: true,
                                 muted: true,
                                 playsInline: true,
