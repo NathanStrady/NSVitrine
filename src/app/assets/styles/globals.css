@@ -2109,7 +2109,10 @@ body {
   color: #e0b94f;
 }
 .current-project-hero h1,
-.site-footer h2,
 .featured-project-card .projects-section-title {
   color: #fffefa;
+}
+
+.site-footer h2 {
+  color: #000000;
 }
