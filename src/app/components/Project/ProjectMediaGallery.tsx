@@ -73,6 +73,17 @@ const ProjectMediaGallery = ({title, mainVideo, gallery}: Props) => {
                         {content.ui.actions.unsupportedVideo}
                     </video>
                 </div>
+            ) : itemCount === 0 ? (
+                <div
+                    className="project-placeholder project-detail-placeholder"
+                    role="img"
+                    aria-label={`${title} — ${content.ui.mediaPreview.noGameplayMedia}`}
+                >
+                    <span className="project-placeholder-label">
+                        {content.ui.mediaPreview.noGameplayMedia}
+                    </span>
+                    <span className="project-pixel-mark" aria-hidden="true" />
+                </div>
             ) : null}
 
             {itemCount > 0 && (

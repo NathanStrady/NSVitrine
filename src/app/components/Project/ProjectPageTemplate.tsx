@@ -15,7 +15,9 @@ const ProjectPageTemplate = ({project}: Props) => {
     const {content} = useLanguage();
     const coverMedia = project.coverMedia ?? project.media;
     const coverMediaType = project.coverMediaType ?? project.mediaType;
-    const hasProjectGallery = Boolean(project.mainVideo || project.gallery?.length);
+    const shouldShowMediaGallery = Boolean(
+        project.showDetailCategories || project.mainVideo || project.gallery?.length,
+    );
     const categories = content.ui.projectDetailsCategories;
 
     return (
@@ -32,7 +34,7 @@ const ProjectPageTemplate = ({project}: Props) => {
                     </p>
                 )}
 
-                {project.slug && hasProjectGallery ? (
+                {project.slug && shouldShowMediaGallery ? (
                     <ProjectMediaGallery
                         title={project.title}
                         mainVideo={project.mainVideo}
