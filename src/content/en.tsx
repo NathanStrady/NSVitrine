@@ -84,7 +84,7 @@ export const en: Dictionary = {
     },
     projects: {
         descriptions: {
-            chasseurAurore: "A train seeks to flee a dangerous night filled with monsters until dawn.",
+            chasseurAurore: "A train seeks to flee a dangerous night filled with monsters until dawn. Developed with Unreal Engine and C++, using Perforce for version control.",
             neuromancer: "Video game prototype developed with Unreal Engine and C++, using Perforce for version control.",
             fenrir: "Video game prototype developed with Unreal Engine and C++.",
             projectSky: "A 2D Unity platformer focused on physics and responsive movement.",

@@ -112,11 +112,11 @@ const ProjectCard = ({
                 <div className="featured-project-background" ref={mediaRef} aria-hidden="true">
                     {backgroundMedia && ((prefersReducedMotion && backgroundMedia.type === "video") ? mainImage && <ProjectMedia src={mainImage} type="image" alt="" imageProps={{fill: true, sizes: "100vw"}} /> : (
                         <ProjectMedia
+                            videoRef={videoRef}
                             src={backgroundMedia.src}
                             type={backgroundMedia.type}
                             alt=""
                             videoProps={{
-                                ref: videoRef,
                                 autoPlay: mediaVisible && !prefersReducedMotion,
                                 loop: true,
                                 muted: true,
