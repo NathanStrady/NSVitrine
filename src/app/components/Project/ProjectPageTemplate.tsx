@@ -16,9 +16,7 @@ const ProjectPageTemplate = ({project}: Props) => {
     const coverMedia = project.coverMedia ?? project.media;
     const coverMediaType = project.coverMediaType ?? project.mediaType;
     const hasPrimaryMedia = Boolean(project.mainVideo || project.gallery?.length);
-    const shouldShowMediaGallery = Boolean(
-        project.showDetailCategories || hasPrimaryMedia,
-    );
+    const shouldShowMediaGallery = hasPrimaryMedia;
     const categories = content.ui.projectDetailsCategories;
 
     return (
@@ -93,18 +91,10 @@ const ProjectPageTemplate = ({project}: Props) => {
                         <article className="project-detail-category">
                             <h2>{categories.collaborators}</h2>
                             {project.teamSize !== undefined && <p>{categories.teamSize(project.teamSize)}</p>}
-                            {project.collaborators
-                                ? <p>{project.collaborators}</p>
-                                : <p>{categories.emptyPrompt}</p>}
+                            {project.collaborators && <p>{project.collaborators}</p>}
                         </article>
-                        <article className="project-detail-category">
-                            <h2>{categories.personalContributions}</h2>
-                            <p>{project.personalContributions || categories.emptyPrompt}</p>
-                        </article>
-                        <article className="project-detail-category">
-                            <h2>{categories.personalNote}</h2>
-                            <p>{project.personalNote || categories.emptyPrompt}</p>
-                        </article>
+                        {project.personalContributions && <article className="project-detail-category"><h2>{categories.personalContributions}</h2><p>{project.personalContributions}</p></article>}
+                        {project.personalNote && <article className="project-detail-category"><h2>{categories.personalNote}</h2><p>{project.personalNote}</p></article>}
                     </section>
                 ) : project.description ? (
                     <p className="max-w-3xl text-base leading-7 text-[var(--muted)] md:text-lg">

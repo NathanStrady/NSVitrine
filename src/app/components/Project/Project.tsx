@@ -1,10 +1,11 @@
 "use client"
 
-import React from "react"
+import React, {useEffect, useRef, useState} from "react"
 import Link from "next/link";
 import Skill, { SkillProps } from "@/app/components/Skills/Skill";
 import ProjectMedia, {type ProjectMediaType} from "@/app/components/Project/ProjectMedia";
 import {useLanguage} from "@/contexts/MainProvider";
+import {useReducedMotion} from "framer-motion";
 
 export type Project = {
     title: string;
@@ -52,6 +53,16 @@ const ProjectCard = ({
     teamSize,
     variant,
 }: ProjectCardProps) => {
+    const mediaRef = useRef<HTMLDivElement>(null);
+    const [mediaVisible, setMediaVisible] = useState(false);
+    const prefersReducedMotion = useReducedMotion();
+    useEffect(() => {
+        const element = mediaRef.current;
+        if (!element || !("IntersectionObserver" in window)) { setMediaVisible(true); return; }
+        const observer = new IntersectionObserver(([entry]) => setMediaVisible(entry.isIntersecting), {rootMargin: "120px"});
+        observer.observe(element);
+        return () => observer.disconnect();
+    }, []);
     const {content} = useLanguage();
     const isSecondary = variant === "grid";
     const renderedSkills = skills.map((skill) => <Skill key={skill.name} {...skill} />);
@@ -92,18 +103,18 @@ const ProjectCard = ({
     if (!isSecondary) {
         const featuredCard = (
             <article className="project-card card featured-project-card">
-                <div className="featured-project-background" aria-hidden="true">
-                    {backgroundMedia && (
+                <div className="featured-project-background" ref={mediaRef} aria-hidden="true">
+                    {backgroundMedia && !(prefersReducedMotion && backgroundMedia.type === "video") && (
                         <ProjectMedia
                             src={backgroundMedia.src}
                             type={backgroundMedia.type}
                             alt=""
                             videoProps={{
-                                autoPlay: true,
+                                autoPlay: mediaVisible && !prefersReducedMotion,
                                 loop: true,
                                 muted: true,
                                 playsInline: true,
-                                preload: "metadata",
+                                preload: mediaVisible ? "metadata" : "none",
                                 tabIndex: -1,
                             }}
                             imageProps={{fill: true, sizes: "(max-width: 639px) 100vw, (max-width: 1099px) 50vw, 33vw"}}
