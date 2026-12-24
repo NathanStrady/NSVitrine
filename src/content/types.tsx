@@ -63,9 +63,7 @@ export type Dictionary = {
         projectDetailsCategories: {
             description: string
             collaborators: string
-            createdBy: string
             collaborationIntro: string
-            imageCredit: string
             personalContributions: string
             personalNote: string
             emptyPrompt: string

@@ -54,9 +54,7 @@ export const fr: Dictionary = {
         projectDetailsCategories: {
             description: "Description du projet",
             collaborators: "Collaborateurs",
-            createdBy: "Fait par",
             collaborationIntro: "Développé en collaboration avec :",
-            imageCredit: "Image faite par",
             personalContributions: "Contributions personnelles",
             personalNote: "Note personnelle",
             emptyPrompt: "À compléter",

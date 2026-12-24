@@ -18,7 +18,6 @@ export type Project = {
     year?: number;
     teamSize?: number;
     collaborators?: string;
-    imageCredit?: string;
     collaboratorGroups?: Array<{
         title: string
         members: Array<{name: string; url: string; role: string}>
@@ -47,7 +46,6 @@ export type Project = {
         src: string
         type: "image" | "gif" | "video"
         alt: string
-        credit?: string
     }>
     skills: SkillProps[];
     knowMore: string;
@@ -74,7 +72,6 @@ const ProjectCard = ({
     year,
     teamSize,
     collaborators,
-    imageCredit,
     variant,
 }: ProjectCardProps) => {
     const mediaRef = useRef<HTMLDivElement>(null);
@@ -170,8 +167,7 @@ const ProjectCard = ({
                             {teamSize !== undefined && content.ui.projectDetailsCategories.teamSize(teamSize)}
                         </p>}
                         <h2 className="projects-section-title">{title}</h2>
-                        {collaborators && <p className="project-meta">{content.ui.projectDetailsCategories.createdBy} {collaborators}</p>}
-                        {imageCredit && <p className="project-meta">{content.ui.projectDetailsCategories.imageCredit} {imageCredit}</p>}
+                        {collaborators && <p className="project-meta">{collaborators}</p>}
                     </div>
                 </div>
             </article>

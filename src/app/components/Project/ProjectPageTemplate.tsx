@@ -92,7 +92,6 @@ const ProjectPageTemplate = ({project}: Props) => {
                         </article>
                         {(project.collaborators || project.collaboratorGroups?.length) && <article className="project-detail-category">
                             <h2>{headings?.collaborators ?? categories.collaborators}</h2>
-                            {project.collaborators && <p>{categories.createdBy} {project.collaborators}</p>}
                             {project.collaboratorGroups?.length ? <div className="project-collaborator-groups">
                                 <p>{categories.collaborationIntro}</p>
                                 {project.collaboratorGroups.map((group) => <div key={group.title}>
