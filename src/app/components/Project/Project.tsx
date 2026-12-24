@@ -10,6 +10,7 @@ import {useReducedMotion} from "framer-motion";
 export type Project = {
     title: string;
     description: string;
+    hideCardDescription?: boolean;
     media: string;
     mediaType: ProjectMediaType;
     slug?: string;
@@ -17,18 +18,36 @@ export type Project = {
     year?: number;
     teamSize?: number;
     collaborators?: string;
+    imageCredit?: string;
+    collaboratorGroups?: Array<{
+        title: string
+        members: Array<{name: string; url: string; role: string}>
+    }>;
+    developmentNote?: string;
     personalContributions?: string;
+    contributionItems?: string[];
+    contributionIntro?: string;
     personalNote?: string;
+    personalNoteParagraphs?: string[];
+    detailHeadings?: {
+        description: string
+        collaborators: string
+        contributions: string
+        personalNote: string
+    };
     showDetailCategories?: boolean;
     mainImage?: string;
     coverMedia?: string;
     coverMediaType?: "video" | "image" | "gif";
+    coverMediaFit?: "cover" | "contain";
+    coverMediaBackground?: string;
     category?: "gameDevelopment" | "other";
     mainVideo?: string;
     gallery?: Array<{
         src: string
         type: "image" | "gif" | "video"
         alt: string
+        credit?: string
     }>
     skills: SkillProps[];
     knowMore: string;
@@ -41,16 +60,21 @@ type ProjectCardProps = Project & {
 const ProjectCard = ({
     title,
     description,
+    hideCardDescription,
     media,
     mediaType,
     mainImage,
     coverMedia,
     coverMediaType,
+    coverMediaFit,
+    coverMediaBackground,
     mainVideo,
     skills,
     knowMore,
     year,
     teamSize,
+    collaborators,
+    imageCredit,
     variant,
 }: ProjectCardProps) => {
     const mediaRef = useRef<HTMLDivElement>(null);
@@ -70,7 +94,9 @@ const ProjectCard = ({
     const {content} = useLanguage();
     const isSecondary = variant === "grid";
     const renderedSkills = skills.map((skill) => <Skill key={skill.name} {...skill} />);
-    const backgroundMedia = mainVideo
+    const backgroundMedia = coverMedia && (coverMediaType === "image" || coverMediaType === "gif")
+        ? {src: coverMedia, type: coverMediaType}
+        : mainVideo
         ? {src: mainVideo, type: "video" as const}
         : media && mediaType === "video"
             ? {src: media, type: "video" as const}
@@ -107,7 +133,7 @@ const ProjectCard = ({
     if (!isSecondary) {
         const featuredCard = (
             <article className="project-card card featured-project-card">
-                <div className="featured-project-background" ref={mediaRef} aria-hidden="true">
+                <div className="featured-project-background" ref={mediaRef} aria-hidden="true" style={coverMediaBackground ? {backgroundColor: coverMediaBackground} : undefined}>
                     {backgroundMedia && ((prefersReducedMotion && backgroundMedia.type === "video") ? mainImage && <ProjectMedia src={mainImage} type="image" alt="" imageProps={{fill: true, sizes: "100vw"}} /> : (
                         <ProjectMedia
                             videoRef={videoRef}
@@ -123,28 +149,29 @@ const ProjectCard = ({
                                 preload: mediaVisible ? "metadata" : "none",
                                 tabIndex: -1,
                             }}
-                            imageProps={{fill: true, sizes: "(max-width: 639px) 100vw, (max-width: 1099px) 50vw, 33vw"}}
+                            imageProps={{fill: true, sizes: "(max-width: 639px) 100vw, (max-width: 1099px) 50vw, 33vw", style: coverMediaFit ? {objectFit: coverMediaFit} : undefined}}
                             unsupportedVideo={content.ui.actions.unsupportedVideo}
                         />
                     ))}
-                    <div className="featured-project-overlay" />
+                    <div className="featured-project-overlay" style={coverMediaBackground ? {background: "none"} : undefined} />
                 </div>
 
                 <div className="featured-project-skills">
                     {renderedSkills}
                 </div>
 
-                {description && <p className="featured-project-description">{description}</p>}
+                {description && !hideCardDescription && <p className="featured-project-description">{description}</p>}
 
                 <div className="project-card-header featured-project-heading">
                     <div className="flex flex-col items-start gap-1">
-                        {year && <p className="project-year">{year}</p>}
+                        {(year || teamSize !== undefined) && <p className="project-year">
+                            {year}
+                            {year && teamSize !== undefined && <span aria-hidden="true"> · </span>}
+                            {teamSize !== undefined && content.ui.projectDetailsCategories.teamSize(teamSize)}
+                        </p>}
                         <h2 className="projects-section-title">{title}</h2>
-                        {teamSize !== undefined && (
-                            <p className="project-meta">
-                                {content.ui.projectDetailsCategories.teamSize(teamSize)}
-                            </p>
-                        )}
+                        {collaborators && <p className="project-meta">{content.ui.projectDetailsCategories.createdBy} {collaborators}</p>}
+                        {imageCredit && <p className="project-meta">{content.ui.projectDetailsCategories.imageCredit} {imageCredit}</p>}
                     </div>
                 </div>
             </article>

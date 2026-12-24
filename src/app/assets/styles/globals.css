@@ -407,6 +407,7 @@ h3 {
   grid-area: art;
   display: flex;
   width: 100%;
+  max-width: 70rem;
   min-width: 0;
   flex-direction: column;
   gap: 0.75rem;
@@ -1127,6 +1128,36 @@ h3 {
 .project-detail-category p {
   color: var(--muted);
   line-height: 1.7;
+}
+
+.project-detail-category > p + p {
+  margin-top: 1rem;
+}
+
+.project-collaborator-groups h3 {
+  margin-top: 1rem;
+  color: var(--foreground);
+  font-weight: 700;
+}
+
+.project-detail-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding-left: 1.5rem;
+  list-style: disc;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.project-detail-list a {
+  color: var(--foreground);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.project-detail-list a:hover {
+  color: var(--primary);
 }
 
 .site-footer {

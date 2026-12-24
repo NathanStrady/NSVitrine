@@ -63,6 +63,9 @@ export type Dictionary = {
         projectDetailsCategories: {
             description: string
             collaborators: string
+            createdBy: string
+            collaborationIntro: string
+            imageCredit: string
             personalContributions: string
             personalNote: string
             emptyPrompt: string
@@ -94,12 +97,62 @@ export type Dictionary = {
     },
     projects: {
         descriptions: {
+            fenrirHealthMockupAlt: string
             chasseurAurore: string
             neuromancer: string
             fenrir: string
             projectSky: string
             superIsland: string
             secom: string
+        }
+        caseStudies: {
+            chasseurAurore: {
+                description: string[]
+                developmentNote?: string
+                detailHeadings: {
+                    description: string
+                    collaborators: string
+                    contributions: string
+                    personalNote: string
+                }
+                collaboratorGroups: Array<{
+                    title: string
+                    members: Array<{name: string; url: string; role: string}>
+                }>
+                contributionItems: string[]
+                personalNoteParagraphs: string[]
+            }
+            neuromancer: {
+                description: string[]
+                detailHeadings: {
+                    description: string
+                    collaborators: string
+                    contributions: string
+                    personalNote: string
+                }
+                collaboratorGroups: Array<{
+                    title: string
+                    members: Array<{name: string; url: string; role: string}>
+                }>
+                contributionItems: string[]
+                personalNoteParagraphs: string[]
+            }
+            fenrir: {
+                description: string[]
+                detailHeadings: {
+                    description: string
+                    collaborators: string
+                    contributions: string
+                    personalNote: string
+                }
+                collaboratorGroups: Array<{
+                    title: string
+                    members: Array<{name: string; url: string; role: string}>
+                }>
+                contributionIntro: string
+                contributionItems: string[]
+                personalNoteParagraphs: string[]
+            }
         }
     },
     parcours: {

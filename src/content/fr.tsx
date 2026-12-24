@@ -54,6 +54,9 @@ export const fr: Dictionary = {
         projectDetailsCategories: {
             description: "Description du projet",
             collaborators: "Collaborateurs",
+            createdBy: "Fait par",
+            collaborationIntro: "Développé en collaboration avec :",
+            imageCredit: "Image faite par",
             personalContributions: "Contributions personnelles",
             personalNote: "Note personnelle",
             emptyPrompt: "À compléter",
@@ -84,6 +87,7 @@ export const fr: Dictionary = {
     },
     projects: {
         descriptions: {
+            fenrirHealthMockupAlt: "Mockup de l'interface de santé de Fenrir",
             chasseurAurore: "Un train cherche à fuir une nuit dangereuse remplie de monstres jusqu'à l'aurore. Projet développé sous Unreal Engine en C++, avec Perforce pour la gestion de version.",
             neuromancer: "Prototype de jeu vidéo développé sous Unreal Engine en C++, avec Perforce pour la gestion de version.",
             fenrir: "Prototype de jeu vidéo développé sous Unreal Engine en C++.",
@@ -92,6 +96,106 @@ export const fr: Dictionary = {
                 "Jeu de plateforme 3D développé en équipe de deux pendant le BUT Informatique, avec des ennemis, des collectibles et des plateformes à effets.",
             secom:
                 "Application web interne réalisée chez SKF Aeroengine pour centraliser les données de l’ERP et simplifier les processus de l’usine.",
+        },
+        caseStudies: {
+            chasseurAurore: {
+                description: [
+                    "Un train de luxe qui ne s’arrête jamais, flirtant avec les abysses de la nuit et la lumière de l’aurore, cherche à fuir une nuit toujours plus dangereuse, remplie de monstres marins. Bienvenue dans le Chasseur d’Aurore.",
+                    "Le Chasseur d’Aurore est un tactical roguelike qui se joue en solo, au clavier et à la souris. Il est développé par Catfish, un studio étudiant, dans le cadre d’un projet de 5e année à Rubika Valenciennes.",
+                    "Ce jeu est inspiré par les cadors du genre, notamment Into the Breach et Darkest Dungeon, le tout saupoudré de l’univers du Transperceneige.",
+                ],
+                developmentNote: "Ce jeu est en cours de développement, les visuels ainsi que les mécaniques de gameplay ne sont absolument pas représentatifs de l’état final que sera le jeu.",
+                detailHeadings: {
+                    description: "Description",
+                    collaborators: "Collaborateur",
+                    contributions: "Contributions",
+                    personalNote: "Remarques personnelles",
+                },
+                collaboratorGroups: [
+                    {title: "Programmeurs gameplay", members: [{name: "Clément LI", url: "https://www.linkedin.com/in/cl%C3%A9ment-li-a793b4222/", role: "Programmeur UI - Aide au développement du comportement de l’IA du jeu"}]},
+                    {title: "Concepteurs de jeu", members: [
+                        {name: "Samuel NAUD", url: "https://www.linkedin.com/in/s-naud/", role: "Responsable de la vision - Lead Game Designer - Coproducteur"},
+                        {name: "Charles DURUY", url: "https://www.linkedin.com/in/charles-duruy-865b4a353/", role: "Concepteur système"},
+                        {name: "Mathys SINNESAEL", url: "https://www.linkedin.com/in/mathys-sinnesael-78396a2b4/", role: "Concepteur de combat et équilibrage"},
+                        {name: "Aiden ROMAND", url: "https://www.linkedin.com/in/aiden-romand/", role: "Concepteur narratif et combat"},
+                    ]},
+                    {title: "Artistes du jeu", members: [
+                        {name: "Camille DARDOIZE", url: "https://www.linkedin.com/in/camilledardoize/", role: "Productrice - Lead Game Artist - Artiste personnages et créatures"},
+                        {name: "Lou'ann MINIOU", url: "https://www.linkedin.com/in/lou-ann-miniou/", role: "Artiste VFX"},
+                        {name: "Guillaume AUFFRET", url: "https://www.linkedin.com/in/guillaume-auffret-851465343/", role: "Artiste environnement"},
+                        {name: "Maëlann LAFAILLETTE", url: "https://www.linkedin.com/in/ma%C3%ABlann-lafaillette-a67a21369/", role: "Animateur key framer - Artiste personnages"},
+                        {name: "Inès TRIBOTE", url: "https://www.linkedin.com/in/in%C3%A8s-tribote-a168122a4/", role: "Généraliste 3D"},
+                    ]},
+                ],
+                contributionItems: [
+                    "Conceptualisation de l’architecture du projet, allant de la gestion d’un combat jusqu’à la gestion d’une run générée procéduralement.",
+                    "Développement d’un plugin nommé le Turn based battle system, qui s’inspire du Gameplay Ability System développé par Epic Games, mais pour un usage en tour par tour solo.",
+                    "Développement d’un plugin nommé le Grid System, qui permet le support d’une grille tactique dans un monde en 3D, avec la possibilité de personnaliser le visuel des cases et d’interagir avec la grille.",
+                    "Développement de la génération procédurale d’une run dans le train, inspirée par la génération de Slay The Spire.",
+                ],
+                personalNoteParagraphs: [
+                    "C’est le véritable premier projet dans lequel j’ai travaillé avec une aussi grosse équipe de personnes. J’ai toujours voulu travailler sur un tactical, qui fait partie de mes jeux de cœur depuis toujours (Fire Emblem, XCOM et j’en passe…), et je suis très heureux de faire partie de cette équipe pour développer ce jeu.",
+                    "J’essaie de me rendre utile tous les jours en développant des outils facilement utilisables et documentés pour les Game Designers et les Game Artists, tout en me rendant disponible pour les voir s’il y a des problèmes.",
+                    "Parmi mes contributions dans le projet, celle dont je suis le plus fier est le système de grille tactique, qui est entièrement configurable et paramétrable pour s’adapter aux besoins de l’équipe, avec des fonctionnalités comme le pathfinding, le paramétrage du style et de la sélection des cases, et j’en passe… Le jeu étant en cours de développement, j’espère pouvoir l’améliorer encore plus dans le futur, tout comme le reste des systèmes auxquels j’ai contribué.",
+                ],
+            },
+            neuromancer: {
+                description: [
+                    "Neuromancer (titre non définitif), inspiré du roman du même nom de William Gibson, est un survival horror avec des mécaniques de RPG. Développé à deux avec Liam Lougrada, c’est un projet personnel.",
+                    "Inspiré de Resident Evil ou encore de Cyberpunk, l’objectif était de réaliser un prototype du jeu avec toutes les mécaniques core de ce dernier.",
+                ],
+                detailHeadings: {
+                    description: "Description",
+                    collaborators: "Collaborateur",
+                    contributions: "Contributions",
+                    personalNote: "Remarques personnelles",
+                },
+                collaboratorGroups: [
+                    {title: "", members: [{name: "Liam Lougrada", url: "https://www.linkedin.com/in/liam-lougrada/", role: "Responsable de la vision et Game Artist sur le projet"}]},
+                ],
+                contributionItems: [
+                    "Développement d’un système de roue d’armes basique permettant d’avoir plusieurs armes et d’en conserver l’état.",
+                    "Développement du système de hack avec l’aide du Gameplay Ability System d’Unreal Engine, permettant d’enclencher des effets sur des ennemis ou des alliés et d’interagir avec les éléments du décor (comme hacker une porte).",
+                    "Développement d’un contrôleur Twin-Stick Shooter.",
+                    "Développement d’un système de caméra fixe inspiré de Resident Evil.",
+                ],
+                personalNoteParagraphs: [
+                    "C’était un projet qui m’a permis de découvrir tout un pan supplémentaire d’Unreal Engine avec le Gameplay Ability System. J’ai pu découvrir comment Epic Games faisait pour gérer les jeux d’action avec de nombreux effets pouvant interagir avec le contrôleur.",
+                    "Leur manière de faire est très inspirante au niveau de l’architecture, notamment avec les Gameplay Abilities, les Gameplay Effects et l’Ability System Component, pour permettre aux Designers d’être complètement autonomes dans la réalisation des compétences et des effets qui y sont liés.",
+                    "C’est grâce à ce système que j’ai pu implémenter toute la partie de hacking, avec des effets qui buffent ou debuffent les entités, ou qui interagissent avec le décor. D’ailleurs, pour détecter les entités et leur appliquer ces effets, j’ai dû ruser avec les caméras à la Resident Evil. J’y ai ajouté toute une zone de détection qui permet de repérer les entités si elles ne sont pas cachées par un élément du décor.",
+                    "J’ai aussi utilisé les Gameplay Tags d’Unreal pour filtrer les entités détectées (Interactibles, Ennemies, Alliés) et afficher les compétences adaptées à l’entité ciblée. Il y a donc deux types de tags : les tags d’entité, qui permettent de filtrer les cibles, et les tags de compétence, qui permettent de proposer les compétences correspondantes. Par exemple, une porte peut porter un tag « objet » ainsi que les tags « open » et « close » pour permettre de l’ouvrir ou de la fermer. Elle peut aussi recevoir un tag « self destruct » pour être détruite dans le monde. Les compétences elles-mêmes sont taguées avec les Gameplay Tags pour que je puisse afficher et déclencher celles qui correspondent à l’entité ciblée.",
+                    "Ce système était grisant à mettre en place, car j’ai dû trouver plein de manières de contourner ces contraintes.",
+                ],
+            },
+            fenrir: {
+                description: [
+                    "Fenrir est un jeu d’action nerveux se passant dans une ville cyberpunk dystopique. Inspiré d’Ultrakill et de Sonic pour son côté nerveux, ainsi que de l’univers de Cyberpunk, ce prototype avait pour but de montrer les mécaniques de déplacement du personnage dans le jeu.",
+                    "Ce prototype a été développé dans le cadre d’une candidature pour les projets de 5e année à Rubika Valenciennes.",
+                ],
+                detailHeadings: {
+                    description: "Description",
+                    collaborators: "Collaborateurs",
+                    contributions: "Contributions",
+                    personalNote: "Remarques personnelles",
+                },
+                collaboratorGroups: [
+                    {title: "", members: [
+                        {name: "Tess LALANDE", url: "https://www.linkedin.com/in/tess-lalande/", role: "Game Artist"},
+                        {name: "Madina Diop", url: "https://www.linkedin.com/in/madina-diop-a09808341/", role: "Responsable de la vision - Game Artist"},
+                    ]},
+                ],
+                contributionIntro: "Développement du contrôleur avec des capacités de déplacement diverses et variées, comme :",
+                contributionItems: [
+                    "Wall Run qui suit toutes les surfaces, inspiré de Lucio d’Overwatch et de Titanfall.",
+                    "Sprint automatique pour simuler la course d’un animal sauvage.",
+                    "Dash et contrôle aérien pour le parcours et le combat.",
+                    "Implémentation d’un mantle climb pour grimper sur des surfaces plus rapidement.",
+                ],
+                personalNoteParagraphs: [
+                    "Ce prototype avait pour but de passer la sélection d’un panel de jury comme projet de fin d’études à Rubika. Bien qu’il n’ait pas réussi à passer cette phase de sélection, ce projet m’a grandement apporté en compétences, notamment sur l’aspect mathématique et physique d’un contrôleur nerveux.",
+                    "Pour son développement, j’ai dû créer un Character Movement Component custom dans Unreal Engine afin de supporter les mécaniques de déplacement core du contrôleur, comme le Wall Run, le Dash ou encore le Mantle Climb. J’ai aussi dû utiliser des principes mathématiques et physiques pour pouvoir développer un contrôleur nerveux, notamment sur la rétention de la vitesse pour courir de plus en plus vite ou les calculs de trigonométrie pour le Wall Run (comme la détection ou le fait de se scotcher aux murs).",
+                ],
+            },
         },
     },
     parcours: {

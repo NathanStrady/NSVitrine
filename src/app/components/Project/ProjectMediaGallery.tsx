@@ -88,7 +88,10 @@ const ProjectMediaGallery = ({title, mainVideo, gallery, previewPlaceholder = fa
                     </div>
                 )}
                 <figcaption className="project-gallery-caption">
-                    <span>{item.kind === "preview" ? typeLabel : item.media.alt || title}</span>
+                    <span>
+                        {item.kind === "preview" ? typeLabel : item.media.alt || title}
+                        {item.kind === "media" && item.media.credit && <small className="block">{content.ui.projectDetailsCategories.imageCredit} {item.media.credit}</small>}
+                    </span>
                     <span>{item.index + 1}</span>
                 </figcaption>
             </motion.figure>

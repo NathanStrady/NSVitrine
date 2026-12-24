@@ -18,6 +18,7 @@ const ProjectPageTemplate = ({project}: Props) => {
     const hasPrimaryMedia = Boolean(project.mainVideo || project.gallery?.length);
     const shouldShowMediaGallery = hasPrimaryMedia;
     const categories = content.ui.projectDetailsCategories;
+    const headings = project.detailHeadings;
 
     return (
         <main className="simple-project-page">
@@ -85,16 +86,32 @@ const ProjectPageTemplate = ({project}: Props) => {
                 {project.showDetailCategories ? (
                     <section className="project-detail-categories" aria-label={content.ui.contentTitle}>
                         <article className="project-detail-category">
-                            <h2>{categories.description}</h2>
-                            <p>{project.description}</p>
+                            <h2>{headings?.description ?? categories.description}</h2>
+                            {project.description.split("\n\n").map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+                            {project.developmentNote && <p><em>{project.developmentNote}</em></p>}
                         </article>
-                        {(project.teamSize !== undefined || project.collaborators) && <article className="project-detail-category">
-                            <h2>{categories.collaborators}</h2>
-                            {project.teamSize !== undefined && <p>{categories.teamSize(project.teamSize)}</p>}
-                            {project.collaborators && <p>{project.collaborators}</p>}
+                        {(project.collaborators || project.collaboratorGroups?.length) && <article className="project-detail-category">
+                            <h2>{headings?.collaborators ?? categories.collaborators}</h2>
+                            {project.collaborators && <p>{categories.createdBy} {project.collaborators}</p>}
+                            {project.collaboratorGroups?.length ? <div className="project-collaborator-groups">
+                                <p>{categories.collaborationIntro}</p>
+                                {project.collaboratorGroups.map((group) => <div key={group.title}>
+                                    {group.title && <h3>{group.title} :</h3>}
+                                    <ul className="project-detail-list">{group.members.map((member) => <li key={member.name}>
+                                        <a href={member.url} target="_blank" rel="noopener noreferrer">{member.name}</a> — {member.role}
+                                    </li>)}</ul>
+                                </div>)}
+                            </div> : null}
                         </article>}
-                        {project.personalContributions && <article className="project-detail-category"><h2>{categories.personalContributions}</h2><p>{project.personalContributions}</p></article>}
-                        {project.personalNote && <article className="project-detail-category"><h2>{categories.personalNote}</h2><p>{project.personalNote}</p></article>}
+                        {(project.contributionItems?.length || project.personalContributions) && <article className="project-detail-category">
+                            <h2>{headings?.contributions ?? categories.personalContributions}</h2>
+                            {project.contributionIntro && <p>{project.contributionIntro}</p>}
+                            {project.contributionItems?.length ? <ul className="project-detail-list">{project.contributionItems.map((item) => <li key={item}>{item}</li>)}</ul> : <p>{project.personalContributions}</p>}
+                        </article>}
+                        {(project.personalNoteParagraphs?.length || project.personalNote) && <article className="project-detail-category">
+                            <h2>{headings?.personalNote ?? categories.personalNote}</h2>
+                            {project.personalNoteParagraphs?.length ? project.personalNoteParagraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>) : <p>{project.personalNote}</p>}
+                        </article>}
                     </section>
                 ) : project.description ? (
                     <p className="max-w-3xl text-base leading-7 text-[var(--muted)] md:text-lg">

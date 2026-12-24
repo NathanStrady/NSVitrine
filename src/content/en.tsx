@@ -54,6 +54,7 @@ export const en: Dictionary = {
         projectDetailsCategories: {
             description: "Project description",
             collaborators: "Collaborators",
+            collaborationIntro: "Developed in collaboration with:",
             personalContributions: "Personal contributions",
             personalNote: "Personal note",
             emptyPrompt: "To be completed",
@@ -84,6 +85,7 @@ export const en: Dictionary = {
     },
     projects: {
         descriptions: {
+            fenrirHealthMockupAlt: "Fenrir health interface mockup",
             chasseurAurore: "A train seeks to flee a dangerous night filled with monsters until dawn. Developed with Unreal Engine and C++, using Perforce for version control.",
             neuromancer: "Video game prototype developed with Unreal Engine and C++, using Perforce for version control.",
             fenrir: "Video game prototype developed with Unreal Engine and C++.",
@@ -92,6 +94,106 @@ export const en: Dictionary = {
                 "A 3D platformer made by a two-person team during my computer science degree, featuring enemies, collectibles and interactive platforms.",
             secom:
                 "Internal web application developed at SKF Aeroengine to centralize ERP data and simplify factory workflows.",
+        },
+        caseStudies: {
+            chasseurAurore: {
+                description: [
+                    "A luxury train that never stops, flirting with the abysses of the night and the light of dawn, seeks to escape an ever more dangerous night filled with sea monsters. Welcome aboard Le Chasseur d’Aurore.",
+                    "Le Chasseur d’Aurore is a single-player tactical roguelike played with a keyboard and mouse. It is developed by Catfish, a student studio, as part of a fifth-year project at Rubika Valenciennes.",
+                    "The game takes inspiration from the genre’s greats, notably Into the Breach and Darkest Dungeon, with a touch of the world of Snowpiercer.",
+                ],
+                developmentNote: "This game is currently in development. Its visuals and gameplay mechanics are not representative of the final game.",
+                detailHeadings: {
+                    description: "Description",
+                    collaborators: "Collaborators",
+                    contributions: "Contributions",
+                    personalNote: "Personal notes",
+                },
+                collaboratorGroups: [
+                    {title: "Gameplay Programmers", members: [{name: "Clément LI", url: "https://www.linkedin.com/in/cl%C3%A9ment-li-a793b4222/", role: "UI Programmer - Helps develop the game’s AI behaviour"}]},
+                    {title: "Game Designers", members: [
+                        {name: "Samuel NAUD", url: "https://www.linkedin.com/in/s-naud/", role: "Vision Owner - Lead Game Designer - Co-Producer"},
+                        {name: "Charles DURUY", url: "https://www.linkedin.com/in/charles-duruy-865b4a353/", role: "Systems Designer"},
+                        {name: "Mathys SINNESAEL", url: "https://www.linkedin.com/in/mathys-sinnesael-78396a2b4/", role: "Combat Designer & Balancing"},
+                        {name: "Aiden ROMAND", url: "https://www.linkedin.com/in/aiden-romand/", role: "Narrative & Combat Designer"},
+                    ]},
+                    {title: "Game Artists", members: [
+                        {name: "Camille DARDOIZE", url: "https://www.linkedin.com/in/camilledardoize/", role: "Producer - Lead Game Artist - Character & Creature Artist"},
+                        {name: "Lou'ann MINIOU", url: "https://www.linkedin.com/in/lou-ann-miniou/", role: "VFX Artist"},
+                        {name: "Guillaume AUFFRET", url: "https://www.linkedin.com/in/guillaume-auffret-851465343/", role: "Environment Artist"},
+                        {name: "Maëlann LAFAILLETTE", url: "https://www.linkedin.com/in/ma%C3%ABlann-lafaillette-a67a21369/", role: "Keyframe Animator - Character Artist"},
+                        {name: "Inès TRIBOTE", url: "https://www.linkedin.com/in/in%C3%A8s-tribote-a168122a4/", role: "3D Generalist"},
+                    ]},
+                ],
+                contributionItems: [
+                    "Conceptualisation of the project architecture, from combat management to the management of a procedurally generated run.",
+                    "Development of a plugin called Turn based battle system, inspired by Epic Games’ Gameplay Ability System, but designed for solo turn-based gameplay.",
+                    "Development of a plugin called Grid System, which supports a tactical grid in a 3D world and allows its tiles’ visuals to be customized and interacted with.",
+                    "Development of procedural run generation aboard the train, inspired by Slay the Spire’s generation system.",
+                ],
+                personalNoteParagraphs: [
+                    "This is the first project where I have worked with such a large team. I have always wanted to work on a tactical game, since it has always been one of my favourite genres (Fire Emblem, XCOM, and many more…), and I am very happy to be part of this team developing the game.",
+                    "I try to be useful every day by developing tools that are easy to use and well documented for the Game Designers and Game Artists, while making myself available when they run into problems.",
+                    "Of my contributions to the project, I am proudest of the tactical grid system. It is fully configurable and customizable to fit the team’s needs, with features such as pathfinding and configurable tile styles and selection, among others. Since the game is still in development, I hope to keep improving it in the future, along with the other systems I have contributed to.",
+                ],
+            },
+            neuromancer: {
+                description: [
+                    "Neuromancer (working title), inspired by William Gibson’s novel of the same name, is a survival horror game with RPG mechanics. Developed by Liam Lougrada and me, it is a personal project.",
+                    "Inspired by Resident Evil and Cyberpunk, the goal was to create a prototype of the game with all of its core mechanics.",
+                ],
+                detailHeadings: {
+                    description: "Description",
+                    collaborators: "Collaborators",
+                    contributions: "Contributions",
+                    personalNote: "Personal notes",
+                },
+                collaboratorGroups: [
+                    {title: "", members: [{name: "Liam Lougrada", url: "https://www.linkedin.com/in/liam-lougrada/", role: "Vision Owner and Game Artist on the project"}]},
+                ],
+                contributionItems: [
+                    "Development of a basic weapon wheel system that supports multiple weapons and preserves their state.",
+                    "Development of the hacking system with Unreal Engine’s Gameplay Ability System, allowing effects to be triggered on enemies or allies and enabling interaction with the environment (such as hacking a door).",
+                    "Development of a Twin-Stick Shooter controller.",
+                    "Development of a fixed-camera system inspired by Resident Evil.",
+                ],
+                personalNoteParagraphs: [
+                    "This project allowed me to discover another whole area of Unreal Engine through the Gameplay Ability System. I learned how Epic Games handled action games with many effects that can interact with the controller.",
+                    "Their approach is very inspiring from an architecture standpoint, especially Gameplay Abilities, Gameplay Effects, and the Ability System Component. They allow Designers to work completely independently when creating abilities and their related effects.",
+                    "Thanks to this system, I was able to implement the entire hacking feature, with effects that buff or debuff entities, or interact with the environment. To detect entities and apply these effects, I had to get creative with the Resident Evil-style cameras. I added a detection area that can spot entities as long as they aren’t hidden behind an object in the environment.",
+                    "I also used Unreal’s Gameplay Tags to filter the detected entities (Interactibles, Enemies, Allies) and display abilities suited to the targeted entity. There are two types of tags: entity tags, which filter targets, and ability tags, which identify the matching abilities to offer. For example, a door can have an “object” tag as well as “open” and “close” tags, allowing it to be opened or closed. It can also receive a “self destruct” tag so it can be destroyed in the world. The abilities themselves are tagged with Gameplay Tags so I can display and trigger the ones that match the targeted entity.",
+                    "Setting up this system was exhilarating, because I had to find plenty of ways to work around these constraints.",
+                ],
+            },
+            fenrir: {
+                description: [
+                    "Fenrir is a fast-paced action game set in a dystopian cyberpunk city. Inspired by Ultrakill and Sonic for its high-speed feel, as well as the world of Cyberpunk, this prototype was meant to showcase the character’s movement mechanics.",
+                    "This prototype was developed as part of an application for the fifth-year projects at Rubika Valenciennes.",
+                ],
+                detailHeadings: {
+                    description: "Description",
+                    collaborators: "Collaborators",
+                    contributions: "Contributions",
+                    personalNote: "Personal notes",
+                },
+                collaboratorGroups: [
+                    {title: "", members: [
+                        {name: "Tess LALANDE", url: "https://www.linkedin.com/in/tess-lalande/", role: "Game Artist"},
+                        {name: "Madina Diop", url: "https://www.linkedin.com/in/madina-diop-a09808341/", role: "Vision Owner - Game Artist"},
+                    ]},
+                ],
+                contributionIntro: "Development of the character controller with a variety of movement abilities, such as:",
+                contributionItems: [
+                    "Wall Run that follows all surfaces, inspired by Lucio from Overwatch and Titanfall.",
+                    "Automatic sprint to simulate the run of a wild animal.",
+                    "Dash and air control for traversal and combat.",
+                    "Implementation of a mantle climb to get over surfaces more quickly.",
+                ],
+                personalNoteParagraphs: [
+                    "The goal of this prototype was to pass a jury selection for a final-year project at Rubika. Although it did not pass this selection phase, the project greatly improved my skills, especially in the mathematical and physical aspects of a fast-paced controller.",
+                    "To develop it, I had to create a custom Character Movement Component in Unreal Engine to support the controller’s core movement mechanics, such as Wall Run, Dash, and Mantle Climb. I also had to apply mathematical and physical principles to create a fast-paced controller, including speed retention to build up more speed and trigonometric calculations for Wall Run (such as detection and sticking to walls).",
+                ],
+            },
         },
     },
     parcours: {
