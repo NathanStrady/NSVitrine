@@ -213,12 +213,12 @@ export const fr: Dictionary = {
         academic: {
             rubika: {
                 title: "Rubika : Game Programmer",
-                description: "Formation spécialisée en programmation de jeux vidéo. Développement de systèmes de jeu en C++ sous Unreal Engine, au sein d’équipes étudiantes.",
+                description: "Game Programming & Management Supinfogame Rubika.",
                 date: "Septembre 2025 - Aujourd’hui",
             },
             but: {
                 title: "BUT Informatique : Campus Universitaire de Maubeuge",
-                description: "Diplôme obtenu. Formation au cours de laquelle j’ai approfondi mes compétences en développement informatique, notamment à travers des projets en équipe : création de sites web, développement de logiciels spécifiques et conception de jeux vidéo.",
+                description: "Parcours A : Réalisation d’applications (conception, développement et validation).",
                 date: "Septembre 2022 - Juillet 2025",
             },
         },

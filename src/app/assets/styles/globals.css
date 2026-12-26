@@ -133,7 +133,7 @@ h3 {
 }
 
 .cv-download-button {
-  color: var(--foreground);
+  color: var(--primary);
   background: transparent;
   text-underline-offset: 0.2em;
 }
@@ -952,6 +952,17 @@ h3 {
 
 .portfolio-skill-item span {
   min-width: 0;
+}
+
+.portfolio-skill-icon-attribution {
+  display: block;
+  width: fit-content;
+  color: var(--primary);
+  font-size: 0.625rem;
+  font-weight: 400;
+  line-height: 1.2;
+  text-decoration: underline;
+  text-underline-offset: 0.12em;
 }
 
 .portfolio-skill-item-text-only {
@@ -1787,7 +1798,7 @@ h3,
 }
 
 .project-source-link {
-  color: #8f6b00;
+  color: var(--primary);
 }
 
 .project-source-link:hover {

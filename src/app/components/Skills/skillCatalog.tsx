@@ -15,8 +15,10 @@ export const createSkills = (t: Dictionary["skills"]) => ({
     fastLearner: { icon: "/icons/fast-learner-icon.png", name: t.fastLearner },
     autonomy: { icon: "/icons/autonomy-icon.png", name: t.autonomy },
     curious: { icon: "/icons/curious.png", name: t.curious },
-    flexible: { name: t.flexible },
-
+    flexible: {
+        icon: "/icons/la-flexibilite.png",
+        name: t.flexible,
+    },
     unity: { icon: "/icons/unity-icon.svg", name: "Unity" },
     unreal: {
         icon: "/icons/unreal-engine.svg",

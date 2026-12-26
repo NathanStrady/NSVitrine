@@ -213,12 +213,12 @@ export const en: Dictionary = {
         academic: {
             rubika: {
                 title: "Rubika: Game Programmer",
-                description: "Specialized video game programming program. Development of gameplay systems in C++ with Unreal Engine, within student teams.",
+                description: "Game Programming & Management at Supinfogame Rubika.",
                 date: "September 2025 - Present",
             },
             but: {
                 title: "BUT Informatique (Computer Science): Maubeuge University Campus",
-                description: "Degree obtained. A program during which I deepened my software development skills, notably through team projects: building websites, developing custom software and designing video games.",
+                description: "Parcours A : Application Development (design, development, and validation).",
                 date: "September 2022 - July 2025",
             },
         },
@@ -248,7 +248,7 @@ export const en: Dictionary = {
         subtitle: "I grew up playing strategy games like StarCraft II and JRPGs from the Tales series; the depth of their systems led me to focus on designing and implementing gameplay systems. After earning a BUT in Computer Science at the IUT de Maubeuge, I’m now specializing in game programming at Rubika, where I work in C++ with Unreal Engine.",
         sourceCode: "View source code",
         photoAlt: "Nathan Strady",
-        downloadCv: "Download my CV",
+        downloadCv: "Download my Resume",
         cvUnavailable: "CV coming soon",
         contactMe: "Contact me",
     },
