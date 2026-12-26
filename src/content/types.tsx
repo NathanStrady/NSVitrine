@@ -96,6 +96,15 @@ export type Dictionary = {
     projects: {
         descriptions: {
             fenrirHealthMockupAlt: string
+            fenrirDashAlt: string
+            fenrirWallRunAlt: string
+            fenrirMantleAlt: string
+            chasseurAuroreUseEnvironmentAlt: string
+            chasseurAuroreAttackPatternAlt: string
+            chasseurAuroreReachableTilesAlt: string
+            chasseurAuroreDebugAlt: string
+            chasseurAuroreBaseAttackAlt: string
+            chasseurAurorePathfindingAlt: string
             chasseurAurore: string
             neuromancer: string
             fenrir: string

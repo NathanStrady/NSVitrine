@@ -86,6 +86,15 @@ export const fr: Dictionary = {
     projects: {
         descriptions: {
             fenrirHealthMockupAlt: "Mockup de l'interface de santé de Fenrir",
+            fenrirDashAlt: "Fenrir — démonstration de l'animation de dash",
+            fenrirWallRunAlt: "Fenrir — démonstration de la course sur un mur",
+            fenrirMantleAlt: "Fenrir — démonstration de l'escalade d'un obstacle",
+            chasseurAuroreUseEnvironmentAlt: "Le Chasseur d’Aurore — utilisation de l’environnement par le système de grille",
+            chasseurAuroreAttackPatternAlt: "Le Chasseur d’Aurore — affichage d’un pattern d’attaque sur la grille tactique",
+            chasseurAuroreReachableTilesAlt: "Le Chasseur d’Aurore — affichage des cases atteignables sur la grille tactique",
+            chasseurAuroreDebugAlt: "Le Chasseur d’Aurore — outils de débogage du système de grille",
+            chasseurAuroreBaseAttackAlt: "Le Chasseur d’Aurore — attaque de base pendant un combat tactique",
+            chasseurAurorePathfindingAlt: "Le Chasseur d’Aurore — déplacement d’un personnage par pathfinding sur la grille",
             chasseurAurore: "Un train cherche à fuir une nuit dangereuse remplie de monstres jusqu'à l'aurore. Projet développé sous Unreal Engine en C++, avec Perforce pour la gestion de version.",
             neuromancer: "Prototype de jeu vidéo développé sous Unreal Engine en C++, avec Perforce pour la gestion de version.",
             fenrir: "Prototype de jeu vidéo développé sous Unreal Engine en C++.",

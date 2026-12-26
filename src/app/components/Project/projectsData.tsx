@@ -19,7 +19,38 @@ export const createProjectsData = (t: Dictionary["projects"], skills: Skills) =>
             coverMediaFit: "contain",
             coverMediaBackground: "#bda77f",
             mainVideo: "/videos/ChasseurAurore/CA_Proto_2.mp4",
-            gallery: [],
+            gallery: [
+                {
+                    src: "/videos/ChasseurAurore/GP_GridSystem_UseEnvironment.mp4",
+                    type: "video",
+                    alt: t.descriptions.chasseurAuroreUseEnvironmentAlt,
+                },
+                {
+                    src: "/videos/ChasseurAurore/GP_GridSystem_ShowAttackPattern.mp4",
+                    type: "video",
+                    alt: t.descriptions.chasseurAuroreAttackPatternAlt,
+                },
+                {
+                    src: "/videos/ChasseurAurore/GP_GridSystem_ReachableTiles.mp4",
+                    type: "video",
+                    alt: t.descriptions.chasseurAuroreReachableTilesAlt,
+                },
+                {
+                    src: "/videos/ChasseurAurore/GP_GridSystem_Debug.mp4",
+                    type: "video",
+                    alt: t.descriptions.chasseurAuroreDebugAlt,
+                },
+                {
+                    src: "/videos/ChasseurAurore/GP_GridSystem_and_BattleSystem_BaseAttack.mp4",
+                    type: "video",
+                    alt: t.descriptions.chasseurAuroreBaseAttackAlt,
+                },
+                {
+                    src: "/videos/ChasseurAurore/Pathfinding.mp4",
+                    type: "video",
+                    alt: t.descriptions.chasseurAurorePathfindingAlt,
+                },
+            ],
             slug: "le-chasseur-d-aurore",
             sourceUrl: "https://github.com/NathanStrady/ChasseurAurore_SourceCode",
             year: 2026,
@@ -65,7 +96,28 @@ export const createProjectsData = (t: Dictionary["projects"], skills: Skills) =>
             coverMedia: "/videos/Fenrir/Mockup_Health2.png",
             coverMediaType: "image",
             mainVideo: "/videos/Fenrir/Parkours_Without_Debug_Cut.mp4",
-            gallery: [{src: "/videos/Fenrir/Mockup_Health2.png", type: "image", alt: t.descriptions.fenrirHealthMockupAlt}],
+            gallery: [
+                {
+                    src: "/videos/Fenrir/Mockup_Health2.png",
+                    type: "image",
+                    alt: t.descriptions.fenrirHealthMockupAlt,
+                },
+                {
+                    src: "/videos/Fenrir/Dash.gif",
+                    type: "gif",
+                    alt: t.descriptions.fenrirDashAlt,
+                },
+                {
+                    src: "/videos/Fenrir/WallRun.gif",
+                    type: "gif",
+                    alt: t.descriptions.fenrirWallRunAlt,
+                },
+                {
+                    src: "/videos/Fenrir/MANTLE_WITH_CAPSULE.gif",
+                    type: "gif",
+                    alt: t.descriptions.fenrirMantleAlt,
+                },
+            ],
             slug: "fenrir",
             sourceUrl: "https://github.com/NathanStrady/Fenrir_SourceCode",
             year: 2026,
