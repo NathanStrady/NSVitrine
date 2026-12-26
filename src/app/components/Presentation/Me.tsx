@@ -27,14 +27,13 @@ const Me = () => {
                                     {t.subtitle}
                                 </p>
                                 <div className="flex flex-wrap items-center gap-6">
-                                    <button
-                                        type="button"
-                                        disabled
-                                        title={t.cvUnavailable}
-                                        className="cv-download-button cursor-not-allowed font-bold underline opacity-70"
+                                    <a
+                                        href="/Downloadable/CV%20-%20Nathan%20Strady.pdf"
+                                        download="CV - Nathan Strady.pdf"
+                                        className="cv-download-button font-bold underline"
                                     >
                                         {t.downloadCv}
-                                    </button>
+                                    </a>
                                     <a
                                         href="mailto:nathan.strady.tra@gmail.com"
                                         className="font-bold text-[var(--primary)] underline underline-offset-[0.2em]"

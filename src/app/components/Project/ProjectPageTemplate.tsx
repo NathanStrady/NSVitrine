@@ -73,7 +73,7 @@ const ProjectPageTemplate = ({project}: Props) => {
                     <div className="flex justify-center">
                         <a
                             href={project.sourceUrl}
-                            className="inline-flex items-center gap-2 font-bold text-[var(--primary)] underline underline-offset-[0.2em] transition-colors hover:text-[var(--foreground)]"
+                            className="project-source-link inline-flex items-center gap-2 font-bold underline underline-offset-[0.2em] transition-colors"
                             target="_blank"
                             rel="noopener noreferrer"
                         >

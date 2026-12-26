@@ -60,6 +60,10 @@ export type Dictionary = {
             gameDevelopment: string
             other: string
         }
+        projectTypes: {
+            professional: string
+            personal: string
+        }
         projectDetailsCategories: {
             description: string
             collaborators: string

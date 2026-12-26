@@ -51,6 +51,10 @@ export const fr: Dictionary = {
             gameDevelopment: "Développement de jeux vidéo",
             other: "Autres projets informatiques",
         },
+        projectTypes: {
+            professional: "Professionnel",
+            personal: "Personnel",
+        },
         projectDetailsCategories: {
             description: "Description du projet",
             collaborators: "Collaborateurs",
@@ -85,16 +89,16 @@ export const fr: Dictionary = {
     },
     projects: {
         descriptions: {
-            fenrirHealthMockupAlt: "Mockup de l'interface de santé de Fenrir",
-            fenrirDashAlt: "Fenrir — démonstration de l'animation de dash",
-            fenrirWallRunAlt: "Fenrir — démonstration de la course sur un mur",
-            fenrirMantleAlt: "Fenrir — démonstration de l'escalade d'un obstacle",
-            chasseurAuroreUseEnvironmentAlt: "Le Chasseur d’Aurore — utilisation de l’environnement par le système de grille",
-            chasseurAuroreAttackPatternAlt: "Le Chasseur d’Aurore — affichage d’un pattern d’attaque sur la grille tactique",
-            chasseurAuroreReachableTilesAlt: "Le Chasseur d’Aurore — affichage des cases atteignables sur la grille tactique",
-            chasseurAuroreDebugAlt: "Le Chasseur d’Aurore — outils de débogage du système de grille",
-            chasseurAuroreBaseAttackAlt: "Le Chasseur d’Aurore — attaque de base pendant un combat tactique",
-            chasseurAurorePathfindingAlt: "Le Chasseur d’Aurore — déplacement d’un personnage par pathfinding sur la grille",
+            fenrirHealthMockupAlt: "Interface de santé",
+            fenrirDashAlt: "Dash",
+            fenrirWallRunAlt: "Wall run",
+            fenrirMantleAlt: "Mantle",
+            chasseurAuroreUseEnvironmentAlt: "Utilisation de l’environnement",
+            chasseurAuroreAttackPatternAlt: "Pattern d’attaque",
+            chasseurAuroreReachableTilesAlt: "Cases atteignables",
+            chasseurAuroreDebugAlt: "Outils de debug",
+            chasseurAuroreBaseAttackAlt: "Attaque de base",
+            chasseurAurorePathfindingAlt: "Pathfinding solo sans déplacement",
             chasseurAurore: "Un train cherche à fuir une nuit dangereuse remplie de monstres jusqu'à l'aurore. Projet développé sous Unreal Engine en C++, avec Perforce pour la gestion de version.",
             neuromancer: "Prototype de jeu vidéo développé sous Unreal Engine en C++, avec Perforce pour la gestion de version.",
             fenrir: "Prototype de jeu vidéo développé sous Unreal Engine en C++.",
@@ -107,7 +111,7 @@ export const fr: Dictionary = {
         caseStudies: {
             chasseurAurore: {
                 description: [
-                    "Un train de luxe qui ne s’arrête jamais, flirtant avec les abysses de la nuit et la lumière de l’aurore, cherche à fuir une nuit toujours plus dangereuse, remplie de monstres marins. Bienvenue dans le Chasseur d’Aurore.",
+                    "Un train de luxe qui ne s’arrête jamais, flirtant avec les abysses de la nuit et la lumière de l’aurore, cherchant à fuir une nuit toujours plus dangereuse remplie de monstres marins. Bienvenue dans le Chasseur d’Aurore.",
                     "Le Chasseur d’Aurore est un tactical roguelike qui se joue en solo, au clavier et à la souris. Il est développé par Catfish, un studio étudiant, dans le cadre d’un projet de 5e année à Rubika Valenciennes.",
                     "Ce jeu est inspiré par les cadors du genre, notamment Into the Breach et Darkest Dungeon, le tout saupoudré de l’univers du Transperceneige.",
                 ],
@@ -119,14 +123,14 @@ export const fr: Dictionary = {
                     personalNote: "Remarques personnelles",
                 },
                 collaboratorGroups: [
-                    {title: "Programmeurs gameplay", members: [{name: "Clément LI", url: "https://www.linkedin.com/in/cl%C3%A9ment-li-a793b4222/", role: "Programmeur UI - Aide au développement du comportement de l’IA du jeu"}]},
-                    {title: "Concepteurs de jeu", members: [
+                    {title: "Game Programmers", members: [{name: "Clément LI", url: "https://www.linkedin.com/in/cl%C3%A9ment-li-a793b4222/", role: "Programmeur UI - Aide au développement du comportement de l’IA du jeu"}]},
+                    {title: "Game Designers", members: [
                         {name: "Samuel NAUD", url: "https://www.linkedin.com/in/s-naud/", role: "Responsable de la vision - Lead Game Designer - Coproducteur"},
                         {name: "Charles DURUY", url: "https://www.linkedin.com/in/charles-duruy-865b4a353/", role: "Concepteur système"},
                         {name: "Mathys SINNESAEL", url: "https://www.linkedin.com/in/mathys-sinnesael-78396a2b4/", role: "Concepteur de combat et équilibrage"},
                         {name: "Aiden ROMAND", url: "https://www.linkedin.com/in/aiden-romand/", role: "Concepteur narratif et combat"},
                     ]},
-                    {title: "Artistes du jeu", members: [
+                    {title: "Game Artists", members: [
                         {name: "Camille DARDOIZE", url: "https://www.linkedin.com/in/camilledardoize/", role: "Productrice - Lead Game Artist - Artiste personnages et créatures"},
                         {name: "Lou'ann MINIOU", url: "https://www.linkedin.com/in/lou-ann-miniou/", role: "Artiste VFX"},
                         {name: "Guillaume AUFFRET", url: "https://www.linkedin.com/in/guillaume-auffret-851465343/", role: "Artiste environnement"},

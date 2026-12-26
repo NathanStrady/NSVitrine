@@ -16,6 +16,7 @@ export type Project = {
     slug?: string;
     sourceUrl?: string;
     year?: number;
+    projectType?: "professional" | "personal";
     teamSize?: number;
     collaborators?: string;
     collaboratorGroups?: Array<{
@@ -70,6 +71,7 @@ const ProjectCard = ({
     skills,
     knowMore,
     year,
+    projectType,
     teamSize,
     collaborators,
     variant,
@@ -90,7 +92,14 @@ const ProjectCard = ({
     }, []);
     const {content} = useLanguage();
     const isSecondary = variant === "grid";
-    const renderedSkills = skills.map((skill) => <Skill key={skill.name} {...skill} />);
+    const projectTypeLabel = content.ui.projectTypes[projectType ?? "professional"];
+    const renderedSkills = skills.map(({iconOnDark, ...skill}) => (
+        <Skill
+            key={skill.name}
+            {...skill}
+            icon={!isSecondary ? iconOnDark ?? skill.icon : skill.icon}
+        />
+    ));
     const backgroundMedia = coverMedia && (coverMediaType === "image" || coverMediaType === "gif")
         ? {src: coverMedia, type: coverMediaType}
         : mainVideo
@@ -130,6 +139,7 @@ const ProjectCard = ({
     if (!isSecondary) {
         const featuredCard = (
             <article className="project-card card featured-project-card">
+                <span className="project-type-badge project-type-badge-featured">{projectTypeLabel}</span>
                 <div className="featured-project-background" ref={mediaRef} aria-hidden="true" style={coverMediaBackground ? {backgroundColor: coverMediaBackground} : undefined}>
                     {backgroundMedia && ((prefersReducedMotion && backgroundMedia.type === "video") ? mainImage && <ProjectMedia src={mainImage} type="image" alt="" imageProps={{fill: true, sizes: "100vw"}} /> : (
                         <ProjectMedia
@@ -186,6 +196,7 @@ const ProjectCard = ({
 
     return (
         <article className="secondary-project-grid-item">
+            <span className="project-type-badge project-type-badge-grid">{projectTypeLabel}</span>
             <div className="secondary-project-header">
                 <div className="flex flex-col items-center gap-1">
                     {year && <p className="project-year">{year}</p>}

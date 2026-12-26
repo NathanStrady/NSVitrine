@@ -3,6 +3,7 @@ import Image from "next/image"
 
 export type SkillProps = {
     icon?: string;
+    iconOnDark?: string;
     name: string;
 };
 

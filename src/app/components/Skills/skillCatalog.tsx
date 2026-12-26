@@ -18,7 +18,11 @@ export const createSkills = (t: Dictionary["skills"]) => ({
     flexible: { name: t.flexible },
 
     unity: { icon: "/icons/unity-icon.svg", name: "Unity" },
-    unreal: { icon: "/icons/unreal-engine-icon.svg", name: "Unreal Engine" },
+    unreal: {
+        icon: "/icons/unreal-engine.svg",
+        iconOnDark: "/icons/unreal-engine-dark.svg",
+        name: "Unreal Engine",
+    },
     git: { icon: "/icons/git-vcs-color.svg", name: "Git" },
     perforce: { icon: "/icons/Logo-perforce-icon-reg.svg", name: "Perforce" },
     rider: { icon: "/icons/ryder-icon.svg", name: "Rider" },

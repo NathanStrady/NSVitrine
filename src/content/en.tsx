@@ -51,6 +51,10 @@ export const en: Dictionary = {
             gameDevelopment: "Game development",
             other: "Other software projects",
         },
+        projectTypes: {
+            professional: "Professional",
+            personal: "Personal",
+        },
         projectDetailsCategories: {
             description: "Project description",
             collaborators: "Collaborators",
@@ -85,16 +89,16 @@ export const en: Dictionary = {
     },
     projects: {
         descriptions: {
-            fenrirHealthMockupAlt: "Fenrir health interface mockup",
-            fenrirDashAlt: "Fenrir — dash animation demonstration",
-            fenrirWallRunAlt: "Fenrir — wall-running demonstration",
-            fenrirMantleAlt: "Fenrir — mantle climb demonstration",
-            chasseurAuroreUseEnvironmentAlt: "Le Chasseur d’Aurore — grid system using the environment",
-            chasseurAuroreAttackPatternAlt: "Le Chasseur d’Aurore — attack pattern displayed on the tactical grid",
-            chasseurAuroreReachableTilesAlt: "Le Chasseur d’Aurore — reachable tiles displayed on the tactical grid",
-            chasseurAuroreDebugAlt: "Le Chasseur d’Aurore — grid system debugging tools",
-            chasseurAuroreBaseAttackAlt: "Le Chasseur d’Aurore — basic attack during tactical combat",
-            chasseurAurorePathfindingAlt: "Le Chasseur d’Aurore — character pathfinding across the grid",
+            fenrirHealthMockupAlt: "Health interface",
+            fenrirDashAlt: "Dash",
+            fenrirWallRunAlt: "Wall run",
+            fenrirMantleAlt: "Mantle",
+            chasseurAuroreUseEnvironmentAlt: "Environment use",
+            chasseurAuroreAttackPatternAlt: "Attack pattern",
+            chasseurAuroreReachableTilesAlt: "Reachable tiles",
+            chasseurAuroreDebugAlt: "Debug tools",
+            chasseurAuroreBaseAttackAlt: "Basic attack",
+            chasseurAurorePathfindingAlt: "Solo pathfinding without movement",
             chasseurAurore: "A train seeks to flee a dangerous night filled with monsters until dawn. Developed with Unreal Engine and C++, using Perforce for version control.",
             neuromancer: "Video game prototype developed with Unreal Engine and C++, using Perforce for version control.",
             fenrir: "Video game prototype developed with Unreal Engine and C++.",
@@ -107,7 +111,7 @@ export const en: Dictionary = {
         caseStudies: {
             chasseurAurore: {
                 description: [
-                    "A luxury train that never stops, flirting with the abysses of the night and the light of dawn, seeks to escape an ever more dangerous night filled with sea monsters. Welcome aboard Le Chasseur d’Aurore.",
+                    "A luxury train that never stops, flirting with the abysses of the night and the light of dawn, seeks to escape an ever more dangerous night filled with sea monsters. Welcome on the Chasseur d’Aurore.",
                     "Le Chasseur d’Aurore is a single-player tactical roguelike played with a keyboard and mouse. It is developed by Catfish, a student studio, as part of a fifth-year project at Rubika Valenciennes.",
                     "The game takes inspiration from the genre’s greats, notably Into the Breach and Darkest Dungeon, with a touch of the world of Snowpiercer.",
                 ],
@@ -119,7 +123,7 @@ export const en: Dictionary = {
                     personalNote: "Personal notes",
                 },
                 collaboratorGroups: [
-                    {title: "Gameplay Programmers", members: [{name: "Clément LI", url: "https://www.linkedin.com/in/cl%C3%A9ment-li-a793b4222/", role: "UI Programmer - Helps develop the game’s AI behaviour"}]},
+                    {title: "Game Programmers", members: [{name: "Clément LI", url: "https://www.linkedin.com/in/cl%C3%A9ment-li-a793b4222/", role: "UI Programmer - Helps develop the game’s AI behaviour"}]},
                     {title: "Game Designers", members: [
                         {name: "Samuel NAUD", url: "https://www.linkedin.com/in/s-naud/", role: "Vision Owner - Lead Game Designer - Co-Producer"},
                         {name: "Charles DURUY", url: "https://www.linkedin.com/in/charles-duruy-865b4a353/", role: "Systems Designer"},
@@ -137,7 +141,7 @@ export const en: Dictionary = {
                 contributionItems: [
                     "Conceptualisation of the project architecture, from combat management to the management of a procedurally generated run.",
                     "Development of a plugin called Turn based battle system, inspired by Epic Games’ Gameplay Ability System, but designed for solo turn-based gameplay.",
-                    "Development of a plugin called Grid System, which supports a tactical grid in a 3D world and allows its tiles’ visuals to be customized and interacted with.",
+                    "Development of a plugin called Grid System, which supports a tactical grid in a 3D world and allows it's tiles visuals to be customized and interacted with.",
                     "Development of procedural run generation aboard the train, inspired by Slay the Spire’s generation system.",
                 ],
                 personalNoteParagraphs: [
