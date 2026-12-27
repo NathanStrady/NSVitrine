@@ -16,7 +16,7 @@ export const createSkillsGroupsData = (
         softSkillsTitle: sections.softSkills,
         softSkills: [skills.teamwork, skills.fastLearner, skills.autonomy, skills.curious, skills.flexible],
         hardSkillsTitle: sections.hardSkills,
-        hardSkills: [skills.ui, skills.threeC, skills.systemArchitecture, skills.debugging, skills.integration],
+        hardSkills: [skills.ui, skills.threeC, skills.systemArchitecture, skills.toolProgramming, skills.debugging, skills.integration],
     },
     languagesAndFrameworks: {
         title: sections.languagesAndFrameworks,

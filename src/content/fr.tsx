@@ -79,6 +79,7 @@ export const fr: Dictionary = {
     skills: {
         systemArchitecture: "Programmation système et architecture",
         gameplay3C: "Programmation 3C",
+        toolProgramming: "Programmation de tools",
         debugging: "Débogage",
         integration: "Intégration d’assets",
         teamwork: "Esprit d'équipe",
@@ -123,19 +124,19 @@ export const fr: Dictionary = {
                     personalNote: "Remarques personnelles",
                 },
                 collaboratorGroups: [
-                    {title: "Game Programmers", members: [{name: "Clément LI", url: "https://www.linkedin.com/in/cl%C3%A9ment-li-a793b4222/", role: "Programmeur UI - Aide au développement du comportement de l’IA du jeu"}]},
+                    {title: "Game Programmers", members: [{name: "Clément LI", url: "https://www.linkedin.com/in/cl%C3%A9ment-li-a793b4222/", role: "UI Programmer - Aide au développement du comportement de l’IA du jeu"}]},
                     {title: "Game Designers", members: [
-                        {name: "Samuel NAUD", url: "https://www.linkedin.com/in/s-naud/", role: "Responsable de la vision - Lead Game Designer - Coproducteur"},
-                        {name: "Charles DURUY", url: "https://www.linkedin.com/in/charles-duruy-865b4a353/", role: "Concepteur système"},
-                        {name: "Mathys SINNESAEL", url: "https://www.linkedin.com/in/mathys-sinnesael-78396a2b4/", role: "Concepteur de combat et équilibrage"},
-                        {name: "Aiden ROMAND", url: "https://www.linkedin.com/in/aiden-romand/", role: "Concepteur narratif et combat"},
+                        {name: "Samuel NAUD", url: "https://www.linkedin.com/in/s-naud/", role: "Vision Owner - Lead Game Designer - Co-producer"},
+                        {name: "Charles DURUY", url: "https://www.linkedin.com/in/charles-duruy-865b4a353/", role: "System Designer"},
+                        {name: "Mathys SINNESAEL", url: "https://www.linkedin.com/in/mathys-sinnesael-78396a2b4/", role: "System Designer and Balancing"},
+                        {name: "Aiden ROMAND", url: "https://www.linkedin.com/in/aiden-romand/", role: "Narrative and Combat Designer"},
                     ]},
                     {title: "Game Artists", members: [
-                        {name: "Camille DARDOIZE", url: "https://www.linkedin.com/in/camilledardoize/", role: "Productrice - Lead Game Artist - Artiste personnages et créatures"},
-                        {name: "Lou'ann MINIOU", url: "https://www.linkedin.com/in/lou-ann-miniou/", role: "Artiste VFX"},
-                        {name: "Guillaume AUFFRET", url: "https://www.linkedin.com/in/guillaume-auffret-851465343/", role: "Artiste environnement"},
-                        {name: "Maëlann LAFAILLETTE", url: "https://www.linkedin.com/in/ma%C3%ABlann-lafaillette-a67a21369/", role: "Animateur key framer - Artiste personnages"},
-                        {name: "Inès TRIBOTE", url: "https://www.linkedin.com/in/in%C3%A8s-tribote-a168122a4/", role: "Généraliste 3D"},
+                        {name: "Camille DARDOIZE", url: "https://www.linkedin.com/in/camilledardoize/", role: "Lead Producer - Lead Game Artist - Chara and Creature Artist"},
+                        {name: "Lou'ann MINIOU", url: "https://www.linkedin.com/in/lou-ann-miniou/", role: "VFX Artist"},
+                        {name: "Guillaume AUFFRET", url: "https://www.linkedin.com/in/guillaume-auffret-851465343/", role: "Enviro Artist"},
+                        {name: "Maëlann LAFAILLETTE", url: "https://www.linkedin.com/in/ma%C3%ABlann-lafaillette-a67a21369/", role: "Animator Key Framer - Chara Artist"},
+                        {name: "Inès TRIBOTE", url: "https://www.linkedin.com/in/in%C3%A8s-tribote-a168122a4/", role: "3D Generalist"},
                     ]},
                 ],
                 contributionItems: [
@@ -143,6 +144,7 @@ export const fr: Dictionary = {
                     "Développement d’un plugin nommé le Turn based battle system, qui s’inspire du Gameplay Ability System développé par Epic Games, mais pour un usage en tour par tour solo.",
                     "Développement d’un plugin nommé le Grid System, qui permet le support d’une grille tactique dans un monde en 3D, avec la possibilité de personnaliser le visuel des cases et d’interagir avec la grille.",
                     "Développement de la génération procédurale d’une run dans le train, inspirée par la génération de Slay The Spire.",
+                    "Mise en place d’un serveur Perforce ainsi que d’un serveur Horde pour la gestion de versions, les tests et la CI/CD.",
                 ],
                 personalNoteParagraphs: [
                     "C’est le véritable premier projet dans lequel j’ai travaillé avec une aussi grosse équipe de personnes. J’ai toujours voulu travailler sur un tactical, qui fait partie de mes jeux de cœur depuis toujours (Fire Emblem, XCOM et j’en passe…), et je suis très heureux de faire partie de cette équipe pour développer ce jeu.",
@@ -245,7 +247,10 @@ export const fr: Dictionary = {
         heroGreeting: "Salut, je suis",
         heroRoleLeadIn: "et je suis",
         role: "Gameplay Programmer",
-        subtitle: "J’ai grandi avec les jeux de stratégie comme StarCraft II et les JRPG de la série Tales of ; la profondeur de leurs systèmes m’a orienté vers leur conception et leur implémentation. Diplômé du BUT Informatique à l’IUT de Maubeuge, je poursuis aujourd’hui ma spécialisation en programmation de jeux vidéo à Rubika, où je travaille en C++ avec Unreal Engine.",
+        subtitle: "J’ai grandi avec des jeux de stratégie comme StarCraft II et des JRPG comme la série Tales of. Je considère que les systèmes de jeu sont au cœur du plaisir." +
+            " Ce qui me passionne aussi, ce sont les émotions qu’un jeu vidéo peut transmettre : " +
+            "elles passent autant par le game feel d’un contrôleur que par l’écriture de l’histoire. C’est cette capacité à faire vivre des émotions qui me fait aimer de tout cœur le monde du jeu vidéo." +
+            " C'est pour retransmettre à fond ces emotions, que je suis Gameplay Programmer.",
         sourceCode: "Voir le code source",
         photoAlt: "Nathan Strady",
         downloadCv: "Télécharger mon CV",

@@ -5,11 +5,12 @@ export const createSkills = (t: Dictionary["skills"]) => ({
     csharp: { icon: "/icons/csharp-icon.svg", name: "C#" },
     cpp: { icon: "/icons/cpp-icon.png", name: "C++" },
     ui: { icon: "/icons/tap-svgrepo-com.svg", name: "UI" },
-    blueprints: { name: "Blueprints" },
+    blueprints: { icon: "/icons/blueprint-svgrepo-com.svg", name: "Blueprints" },
     threeC: { icon: "/icons/gamepad.svg", name: t.gameplay3C },
     systemArchitecture: { icon: "/icons/architecture.svg", name: t.systemArchitecture },
     debugging: { icon: "/icons/debug-svgrepo-com.svg", name: t.debugging },
     integration: { icon: "/icons/integration-testing-svgrepo-com.svg", name: t.integration },
+    toolProgramming: { icon: "/icons/gear.svg", name: t.toolProgramming },
 
     teamwork: { icon: "/icons/teamwork-icon.svg", name: t.teamwork },
     fastLearner: { icon: "/icons/fast-learner-icon.png", name: t.fastLearner },

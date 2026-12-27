@@ -413,6 +413,26 @@ h3 {
   background: var(--card);
 }
 
+.project-page-classification {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  text-align: center;
+}
+
+.project-type-badge-detail {
+  color: var(--foreground);
+  background: var(--card);
+}
+
+.project-development-note {
+  max-width: 60rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-style: italic;
+}
+
 .featured-project-card .project-placeholder {
   grid-area: art;
   min-height: 13rem;
@@ -1037,9 +1057,12 @@ h3 {
   text-align: left;
 }
 
-.project-detail-category h2,
-.simple-project-page h1 {
+.project-detail-category h2 {
   text-align: left;
+}
+
+.simple-project-page h1 {
+  text-align: center;
 }
 
 .site-footer h2 {

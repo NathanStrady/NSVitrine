@@ -79,6 +79,7 @@ export const en: Dictionary = {
     skills: {
         systemArchitecture: "Systems Programming & Architecture",
         gameplay3C: "3C Programming",
+        toolProgramming: "Tools Programming",
         debugging: "Debugging",
         integration: "Asset Integration",
         teamwork: "Team Spirit",
@@ -143,6 +144,7 @@ export const en: Dictionary = {
                     "Development of a plugin called Turn based battle system, inspired by Epic Games’ Gameplay Ability System, but designed for solo turn-based gameplay.",
                     "Development of a plugin called Grid System, which supports a tactical grid in a 3D world and allows it's tiles visuals to be customized and interacted with.",
                     "Development of procedural run generation aboard the train, inspired by Slay the Spire’s generation system.",
+                    "Set up a Perforce server and a Horde server for version control, testing, and CI/CD.",
                 ],
                 personalNoteParagraphs: [
                     "This is the first project where I have worked with such a large team. I have always wanted to work on a tactical game, since it has always been one of my favourite genres (Fire Emblem, XCOM, and many more…), and I am very happy to be part of this team developing the game.",
@@ -245,7 +247,7 @@ export const en: Dictionary = {
         heroGreeting: "Hi, I'm",
         heroRoleLeadIn: "and I'm a",
         role: "Gameplay Programmer",
-        subtitle: "I grew up playing strategy games like StarCraft II and JRPGs from the Tales series; the depth of their systems led me to focus on designing and implementing gameplay systems. After earning a BUT in Computer Science at the IUT de Maubeuge, I’m now specializing in game programming at Rubika, where I work in C++ with Unreal Engine.",
+        subtitle: "I grew up playing strategy games like StarCraft II and JRPGs like the Tales series. I believe game systems are at the heart of what makes games fun. What also excites me are the emotions a video game can convey: they come as much from a controller’s game feel as from the writing of the story. This ability to evoke emotions is what makes me love the world of video games with all my heart. That’s why I’m a gameplay programmer: to bring those emotions to life as fully as possible.",
         sourceCode: "View source code",
         photoAlt: "Nathan Strady",
         downloadCv: "Download my Resume",

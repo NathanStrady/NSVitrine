@@ -19,6 +19,7 @@ const ProjectPageTemplate = ({project}: Props) => {
     const shouldShowMediaGallery = hasPrimaryMedia;
     const categories = content.ui.projectDetailsCategories;
     const headings = project.detailHeadings;
+    const projectType = project.projectType ?? "professional";
 
     return (
         <main className="simple-project-page">
@@ -28,6 +29,14 @@ const ProjectPageTemplate = ({project}: Props) => {
                 </Link>
                 {project.year && <p className="project-year">{project.year}</p>}
                 <h1 className="text-3xl font-bold tracking-tight md:text-5xl">{project.title}</h1>
+                <div className="project-page-classification">
+                    <span className="project-type-badge project-type-badge-detail">
+                        {content.ui.projectTypes[projectType]}
+                    </span>
+                    {project.developmentNote && (
+                        <p className="project-development-note">{project.developmentNote}</p>
+                    )}
+                </div>
                 {!project.showDetailCategories && project.teamSize !== undefined && (
                     <p className="project-meta">
                         {content.ui.projectDetailsCategories.teamSize(project.teamSize)}
@@ -88,7 +97,6 @@ const ProjectPageTemplate = ({project}: Props) => {
                         <article className="project-detail-category">
                             <h2>{headings?.description ?? categories.description}</h2>
                             {project.description.split("\n\n").map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-                            {project.developmentNote && <p><em>{project.developmentNote}</em></p>}
                         </article>
                         {(project.collaborators || project.collaboratorGroups?.length) && <article className="project-detail-category">
                             <h2>{headings?.collaborators ?? categories.collaborators}</h2>

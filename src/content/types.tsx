@@ -180,6 +180,7 @@ export type Dictionary = {
     skills: {
         systemArchitecture: string
         gameplay3C: string
+        toolProgramming: string
         debugging: string
         integration: string
         teamwork: string
