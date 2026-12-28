@@ -3,7 +3,7 @@ import type { Dictionary } from "./types"
 export const fr: Dictionary = {
     meta: {
         title: "Nathan Strady — Développeur gameplay",
-        description: "Portfolio de Nathan Strady, programmeur gameplay diplômé du BUT Informatique et en spécialisation à Rubika.",
+        description: "Portfolio de Nathan Strady, programmeur gameplay.",
     },
     ui: {
         navigation: {
