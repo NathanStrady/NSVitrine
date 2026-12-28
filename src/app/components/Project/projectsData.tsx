@@ -148,6 +148,7 @@ export const createProjectsData = (t: Dictionary["projects"], skills: Skills) =>
         },
         {
             title: "Project Sky",
+            projectType: "personal",
             description: t.descriptions.projectSky,
             media: "/videos/projectsky.webm",
             mediaType: "video",

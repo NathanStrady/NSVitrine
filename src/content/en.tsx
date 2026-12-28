@@ -141,8 +141,39 @@ export const en: Dictionary = {
                 ],
                 contributionItems: [
                     "Conceptualisation of the project architecture, from combat management to the management of a procedurally generated run.",
-                    "Development of a plugin called Turn based battle system, inspired by Epic Games’ Gameplay Ability System, but designed for solo turn-based gameplay.",
-                    "Development of a plugin called Grid System, which supports a tactical grid in a 3D world and allows it's tiles visuals to be customized and interacted with.",
+                    {
+                        title: "Development of a plugin called Turn-Based Battle System",
+                        items: [
+                            "Effect and ability management allowing Game Designers to implement and balance them independently",
+                            "Management of effect Gameplay Tags",
+                            "Management of effect activation",
+                        ],
+                    },
+                    {
+                        title: "Game input management",
+                        items: [
+                            "Input management using Unreal Gameplay Tags",
+                            "Input configuration through Data Assets",
+                        ],
+                    },
+                    {
+                        title: "Combat loop development",
+                        items: [
+                            "Mob spawning",
+                            "Mid-round events",
+                            "Character abilities",
+                            "Character movement",
+                            "Turn flow inspired by Sea of Stars",
+                        ],
+                    },
+                    {
+                        title: "Development of a plugin called Grid System",
+                        items: [
+                            "Development of a 3D tactical grid that supports obstacles",
+                            "Development of a grid debugging tool to change its size, test features, and more",
+                            "Development of pathfinding algorithms for searching targets and selectable tiles (A* and Dijkstra)",
+                        ],
+                    },
                     "Development of procedural run generation aboard the train, inspired by Slay the Spire’s generation system.",
                     "Set up a Perforce server and a Horde server for version control, testing, and CI/CD.",
                 ],

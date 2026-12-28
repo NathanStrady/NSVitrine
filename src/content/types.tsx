@@ -130,7 +130,10 @@ export type Dictionary = {
                     title: string
                     members: Array<{name: string; url: string; role: string}>
                 }>
-                contributionItems: string[]
+                contributionItems: Array<string | {
+                    title: string
+                    items: string[]
+                }>
                 personalNoteParagraphs: string[]
             }
             neuromancer: {
@@ -145,7 +148,10 @@ export type Dictionary = {
                     title: string
                     members: Array<{name: string; url: string; role: string}>
                 }>
-                contributionItems: string[]
+                contributionItems: Array<string | {
+                    title: string
+                    items: string[]
+                }>
                 personalNoteParagraphs: string[]
             }
             fenrir: {
@@ -161,7 +167,10 @@ export type Dictionary = {
                     members: Array<{name: string; url: string; role: string}>
                 }>
                 contributionIntro: string
-                contributionItems: string[]
+                contributionItems: Array<string | {
+                    title: string
+                    items: string[]
+                }>
                 personalNoteParagraphs: string[]
             }
         }

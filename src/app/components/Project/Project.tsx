@@ -25,7 +25,10 @@ export type Project = {
     }>;
     developmentNote?: string;
     personalContributions?: string;
-    contributionItems?: string[];
+    contributionItems?: Array<string | {
+        title: string;
+        items: string[];
+    }>;
     contributionIntro?: string;
     personalNote?: string;
     personalNoteParagraphs?: string[];

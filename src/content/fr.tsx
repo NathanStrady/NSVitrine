@@ -79,7 +79,7 @@ export const fr: Dictionary = {
     skills: {
         systemArchitecture: "Programmation système et architecture",
         gameplay3C: "Programmation 3C",
-        toolProgramming: "Programmation de tools",
+        toolProgramming: "Programmation d’outils",
         debugging: "Débogage",
         integration: "Intégration d’assets",
         teamwork: "Esprit d'équipe",
@@ -105,7 +105,7 @@ export const fr: Dictionary = {
             fenrir: "Prototype de jeu vidéo développé sous Unreal Engine en C++.",
             projectSky: "Jeu de plateforme 2D réalisé sous Unity, axé sur la physique et la fluidité des déplacements.",
             superIsland:
-                "Jeu de plateforme 3D développé en équipe de deux pendant le BUT Informatique, avec des ennemis, des collectibles et des plateformes à effets.",
+                "Jeu de plateforme 3D développé en équipe de deux pendant mon BUT Informatique, avec des ennemis, des collectibles et des plateformes à effets.",
             secom:
                 "Application web interne réalisée chez SKF Aeroengine pour centraliser les données de l’ERP et simplifier les processus de l’usine.",
         },
@@ -141,9 +141,40 @@ export const fr: Dictionary = {
                 ],
                 contributionItems: [
                     "Conceptualisation de l’architecture du projet, allant de la gestion d’un combat jusqu’à la gestion d’une run générée procéduralement.",
-                    "Développement d’un plugin nommé le Turn based battle system, qui s’inspire du Gameplay Ability System développé par Epic Games, mais pour un usage en tour par tour solo.",
-                    "Développement d’un plugin nommé le Grid System, qui permet le support d’une grille tactique dans un monde en 3D, avec la possibilité de personnaliser le visuel des cases et d’interagir avec la grille.",
-                    "Développement de la génération procédurale d’une run dans le train, inspirée par la génération de Slay The Spire.",
+                    {
+                        title: "Développement d’un plugin nommé Turn-Based Battle System",
+                        items: [
+                            "Gestion des effets et des compétences pour permettre aux Game Designers de les implémenter et de les équilibrer eux-mêmes",
+                            "Gestion des Gameplay Tags d’effets",
+                            "Gestion du déclenchement des effets",
+                        ],
+                    },
+                    {
+                        title: "Gestion des inputs du jeu",
+                        items: [
+                            "Gestion des inputs via les Gameplay Tags d’Unreal",
+                            "Paramétrage des inputs via des Data Assets",
+                        ],
+                    },
+                    {
+                        title: "Développement de la boucle de combat",
+                        items: [
+                            "Apparition des mobs",
+                            "Événements au milieu des rounds",
+                            "Compétences des personnages",
+                            "Mouvement des personnages",
+                            "Déroulement des tours inspiré de Sea of Stars",
+                        ],
+                    },
+                    {
+                        title: "Développement d’un plugin nommé le Grid System",
+                        items: [
+                            "Développement d’une grille tactique en 3D qui supporte les obstacles",
+                            "Développement d’un outil de debug de la grille pour modifier sa taille et ses propriétés, tester des fonctionnalités, etc.",
+                            "Développement d’algorithmes de pathfinding pour la recherche de cibles et de cases sélectionnables (A*, Dijkstra)",
+                        ],
+                    },
+                    "Développement de la génération procédurale d’une run dans le train, inspirée par celle de Slay the Spire.",
                     "Mise en place d’un serveur Perforce ainsi que d’un serveur Horde pour la gestion de versions, les tests et la CI/CD.",
                 ],
                 personalNoteParagraphs: [

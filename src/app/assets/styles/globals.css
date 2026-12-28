@@ -1238,6 +1238,15 @@ h3 {
   color: var(--primary);
 }
 
+.project-detail-sublist {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-top: 0.35rem;
+  padding-left: 1.25rem;
+  list-style-type: circle;
+}
+
 .site-footer {
   color: var(--foreground);
   background:

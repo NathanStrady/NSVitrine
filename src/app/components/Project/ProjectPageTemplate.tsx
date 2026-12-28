@@ -113,7 +113,22 @@ const ProjectPageTemplate = ({project}: Props) => {
                         {(project.contributionItems?.length || project.personalContributions) && <article className="project-detail-category">
                             <h2>{headings?.contributions ?? categories.personalContributions}</h2>
                             {project.contributionIntro && <p>{project.contributionIntro}</p>}
-                            {project.contributionItems?.length ? <ul className="project-detail-list">{project.contributionItems.map((item) => <li key={item}>{item}</li>)}</ul> : <p>{project.personalContributions}</p>}
+                            {project.contributionItems?.length ? (
+                                <ul className="project-detail-list">
+                                    {project.contributionItems.map((item) => typeof item === "string" ? (
+                                        <li key={item}>{item}</li>
+                                    ) : (
+                                        <li key={item.title}>
+                                            {item.title}
+                                            <ul className="project-detail-sublist">
+                                                {item.items.map((subItem) => (
+                                                    <li key={subItem}>{subItem}</li>
+                                                ))}
+                                            </ul>
+                                        </li>
+                                    ))}
+                                </ul>
+                            ) : <p>{project.personalContributions}</p>}
                         </article>}
                         {(project.personalNoteParagraphs?.length || project.personalNote) && <article className="project-detail-category">
                             <h2>{headings?.personalNote ?? categories.personalNote}</h2>
