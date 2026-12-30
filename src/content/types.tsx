@@ -61,6 +61,7 @@ export type Dictionary = {
             other: string
         }
         projectTypes: {
+            student: string
             professional: string
             personal: string
         }

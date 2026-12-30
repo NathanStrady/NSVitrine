@@ -52,6 +52,7 @@ export const en: Dictionary = {
             other: "Other software projects",
         },
         projectTypes: {
+            student: "Student",
             professional: "Professional",
             personal: "Personal",
         },
@@ -127,9 +128,9 @@ export const en: Dictionary = {
                     {title: "Game Programmers", members: [{name: "Clément LI", url: "https://www.linkedin.com/in/cl%C3%A9ment-li-a793b4222/", role: "UI Programmer - Helps develop the game’s AI behaviour"}]},
                     {title: "Game Designers", members: [
                         {name: "Samuel NAUD", url: "https://www.linkedin.com/in/s-naud/", role: "Vision Owner - Lead Game Designer - Co-Producer"},
-                        {name: "Charles DURUY", url: "https://www.linkedin.com/in/charles-duruy-865b4a353/", role: "Systems Designer"},
-                        {name: "Mathys SINNESAEL", url: "https://www.linkedin.com/in/mathys-sinnesael-78396a2b4/", role: "Combat Designer & Balancing"},
-                        {name: "Aiden ROMAND", url: "https://www.linkedin.com/in/aiden-romand/", role: "Narrative & Combat Designer"},
+                        {name: "Charles DURUY", url: "https://www.linkedin.com/in/charles-duruy-865b4a353/", role: "System Designer & Balancing"},
+                        {name: "Mathys SINNESAEL", url: "https://www.linkedin.com/in/mathys-sinnesael-78396a2b4/", role: "Combat Designer"},
+                        {name: "Aiden ROMAND", url: "https://www.linkedin.com/in/aiden-romand/", role: "Narrative & System Designer"},
                     ]},
                     {title: "Game Artists", members: [
                         {name: "Camille DARDOIZE", url: "https://www.linkedin.com/in/camilledardoize/", role: "Producer - Lead Game Artist - Character & Creature Artist"},

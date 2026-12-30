@@ -9,8 +9,14 @@ import SectionHeader from "@/app/components/Sections/SectionHeader";
 import Skills from "@/app/components/Skills/Skills";
 
 const Me = () => {
-    const {content} = useLanguage();
+    const {content, lang} = useLanguage();
     const t = content.me;
+    const cvFile = lang === "fr"
+        ? "/Downloadable/CV%20-%20Nathan%20Strady%20-%20FR.pdf"
+        : "/Downloadable/CV%20-%20Nathan%20Strady%20-%20EN.pdf";
+    const cvDownloadName = lang === "fr"
+        ? "CV - Nathan Strady.pdf"
+        : "Resume - Nathan Strady.pdf";
 
     return (
         <SectionContainer id="About" tone={1}>
@@ -28,8 +34,8 @@ const Me = () => {
                                 </p>
                                 <div className="flex flex-wrap items-center gap-6">
                                     <a
-                                        href="/Downloadable/CV%20-%20Nathan%20Strady.pdf"
-                                        download="CV - Nathan Strady.pdf"
+                                        href={cvFile}
+                                        download={cvDownloadName}
                                         className="cv-download-button font-bold underline"
                                     >
                                         {t.downloadCv}

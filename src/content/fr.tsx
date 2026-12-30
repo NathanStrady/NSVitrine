@@ -2,8 +2,8 @@ import type { Dictionary } from "./types"
 
 export const fr: Dictionary = {
     meta: {
-        title: "Nathan Strady — Développeur gameplay",
-        description: "Portfolio de Nathan Strady, programmeur gameplay.",
+        title: "Nathan Strady — Gameplay Programmer",
+        description: "Portfolio de Nathan Strady, Gameplay Programmer.",
     },
     ui: {
         navigation: {
@@ -52,6 +52,7 @@ export const fr: Dictionary = {
             other: "Autres projets informatiques",
         },
         projectTypes: {
+            student: "Étudiant",
             professional: "Professionnel",
             personal: "Personnel",
         },
@@ -126,10 +127,10 @@ export const fr: Dictionary = {
                 collaboratorGroups: [
                     {title: "Game Programmers", members: [{name: "Clément LI", url: "https://www.linkedin.com/in/cl%C3%A9ment-li-a793b4222/", role: "UI Programmer - Aide au développement du comportement de l’IA du jeu"}]},
                     {title: "Game Designers", members: [
-                        {name: "Samuel NAUD", url: "https://www.linkedin.com/in/s-naud/", role: "Vision Owner - Lead Game Designer - Co-producer"},
-                        {name: "Charles DURUY", url: "https://www.linkedin.com/in/charles-duruy-865b4a353/", role: "System Designer"},
-                        {name: "Mathys SINNESAEL", url: "https://www.linkedin.com/in/mathys-sinnesael-78396a2b4/", role: "System Designer and Balancing"},
-                        {name: "Aiden ROMAND", url: "https://www.linkedin.com/in/aiden-romand/", role: "Narrative and Combat Designer"},
+                            {name: "Samuel NAUD", url: "https://www.linkedin.com/in/s-naud/", role: "Vision Owner - Lead Game Designer - Co-Producer"},
+                            {name: "Charles DURUY", url: "https://www.linkedin.com/in/charles-duruy-865b4a353/", role: "System Designer & Balancing"},
+                            {name: "Mathys SINNESAEL", url: "https://www.linkedin.com/in/mathys-sinnesael-78396a2b4/", role: "Combat Designer"},
+                            {name: "Aiden ROMAND", url: "https://www.linkedin.com/in/aiden-romand/", role: "Narrative & System Designer"},
                     ]},
                     {title: "Game Artists", members: [
                         {name: "Camille DARDOIZE", url: "https://www.linkedin.com/in/camilledardoize/", role: "Lead Producer - Lead Game Artist - Chara and Creature Artist"},

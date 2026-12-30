@@ -16,7 +16,7 @@ export type Project = {
     slug?: string;
     sourceUrl?: string;
     year?: number;
-    projectType?: "professional" | "personal";
+    projectType?: "student" | "professional" | "personal";
     teamSize?: number;
     collaborators?: string;
     collaboratorGroups?: Array<{
@@ -95,7 +95,7 @@ const ProjectCard = ({
     }, []);
     const {content} = useLanguage();
     const isSecondary = variant === "grid";
-    const projectTypeLabel = content.ui.projectTypes[projectType ?? "professional"];
+    const projectTypeLabel = content.ui.projectTypes[projectType ?? "student"];
     const renderedSkills = skills.map(({iconOnDark, ...skill}) => (
         <Skill
             key={skill.name}

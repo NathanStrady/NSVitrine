@@ -161,6 +161,7 @@ export const createProjectsData = (t: Dictionary["projects"], skills: Skills) =>
         },
         {
             title: "Secom",
+            projectType: "professional",
             description: t.descriptions.secom,
             media: "/images/LoginSecom.png",
             mediaType: "image",

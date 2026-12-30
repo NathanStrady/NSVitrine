@@ -19,7 +19,7 @@ const ProjectPageTemplate = ({project}: Props) => {
     const shouldShowMediaGallery = hasPrimaryMedia;
     const categories = content.ui.projectDetailsCategories;
     const headings = project.detailHeadings;
-    const projectType = project.projectType ?? "professional";
+    const projectType = project.projectType ?? "student";
 
     return (
         <main className="simple-project-page">
