@@ -91,7 +91,7 @@ export const en: Dictionary = {
     },
     projects: {
         descriptions: {
-            fenrirHealthMockupAlt: "Health interface",
+            fenrirHealthMockupAlt: "Health interface created by Tess Lalande and Madina Diop",
             fenrirDashAlt: "Dash",
             fenrirWallRunAlt: "Wall run",
             fenrirMantleAlt: "Mantle",

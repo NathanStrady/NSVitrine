@@ -9,7 +9,7 @@ export const createSkillsGroupsData = (
 ) => ({
     software: {
         title: sections.software,
-        skills: [skills.unity, skills.unreal, skills.git, skills.perforce, skills.rider, skills.visualStudio, skills.webstorm],
+        skills: [skills.unreal, skills.git, skills.perforce, skills.rider, skills.visualStudio, skills.webstorm],
     },
     skillsCategory: {
         title: sections.skillsCategory,
@@ -20,6 +20,6 @@ export const createSkillsGroupsData = (
     },
     languagesAndFrameworks: {
         title: sections.languagesAndFrameworks,
-        skills: [skills.csharp, skills.cpp, skills.blueprints, skills.javascript, skills.vue, skills.sql, skills.typescript, skills.nextjs],
+        skills: [skills.csharp, skills.cpp, skills.blueprints, skills.unity, skills.javascript, skills.vue, skills.sql, skills.typescript, skills.nextjs],
     },
 });
